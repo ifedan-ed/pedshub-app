@@ -1,0 +1,86 @@
+{
+ "format": 1,
+ "name": "535-eisenmenger",
+ "article": 535,
+ "title": "Eisenmenger syndrome with a VSD",
+ "alt": "Schematic of a large ventricular septal defect left open for years, with illustrative values. The small arteries of the lungs are narrowed by disease of their walls and their resistance now exceeds the body's. Systolic pressure is the same, about 100 mmHg, in both ventricles and both great arteries. Oxygen-poor blood (65%) crosses the defect from the thick-walled right ventricle into the left ventricle and aorta, so aortic blood is a mixture (85%) and the patient is cyanosed. Less blood than normal passes through the lungs.",
+ "caption": "Pressure is equal on the two sides and oxygen-poor blood crosses the defect into the aorta. The defect is now the right ventricle's outlet. Illustrative values, as in the VSD article.",
+ "blood": {
+  "LV": "mixed",
+  "Ao": "mixed"
+ },
+ "values": {
+  "SVC": {
+   "sat": 65,
+   "note": "Venous blood returns at about 65%, lower than the usual 70%, because the arterial blood the tissues draw on is itself desaturated."
+  },
+  "IVC": {
+   "sat": 65,
+   "note": "Blood returning from the lower body, about 65%: the tissues have taken their usual share of oxygen from arterial blood that started at 85%."
+  },
+  "RA": {
+   "sat": 65,
+   "note": "Right atrial blood is the venous return, unchanged: nothing crosses at atrial level in this heart."
+  },
+  "RV": {
+   "sat": 65,
+   "p": "100 syst",
+   "note": "The defect is large, so both ventricles reach the same systolic pressure, about 100 mmHg. What the right ventricle cannot force through the lungs it empties across the defect into the aorta."
+  },
+  "PA": {
+   "sat": 65,
+   "p": "100 syst",
+   "note": "The pulmonary artery is at systemic pressure, now because of high resistance and no longer because of high flow: less blood than normal passes through the lungs."
+  },
+  "PVs": {
+   "sat": 98,
+   "note": "The blood that does pass through the lungs returns fully oxygenated. There is less of it than normal, which is why the mixture in the aorta is desaturated."
+  },
+  "LA": {
+   "sat": 98,
+   "note": "The left atrium receives only the reduced return from the lungs, fully oxygenated. The mixing happens one chamber further on, in the ventricle."
+  },
+  "LV": {
+   "p": "100 syst",
+   "note": "Left ventricular systolic pressure equals the right's because the large defect joins them. No saturation is printed here: oxygen-rich blood from the left atrium is being joined by oxygen-poor blood crossing the defect."
+  },
+  "Ao": {
+   "sat": 85,
+   "p": "100 syst",
+   "note": "Aortic blood is a mixture of oxygen-rich blood from the lungs and oxygen-poor blood crossing the defect, so the whole body is equally blue. Cardiac output is kept up, paid for in blueness."
+  }
+ },
+ "features": [
+  {
+   "kind": "vsd",
+   "id": "vsd",
+   "size": "large",
+   "flow": "RL",
+   "note": "A large ventricular septal defect left open for years. The shunt began left to right; now that resistance in the lungs exceeds the body's, oxygen-poor blood crosses right to left. The defect has become the right ventricle's outlet and must not be closed at this stage."
+  },
+  {
+   "kind": "hypertrophy",
+   "id": "rvh",
+   "of": "RV",
+   "note": "The right ventricle is thick-walled because it pumps at systemic pressure. Right ventricular hypertrophy on the ECG and a loud second heart sound are the only clues while the shrinking shunt makes the child seem to improve."
+  },
+  {
+   "kind": "hypoplasia",
+   "id": "rpa-narrow",
+   "of": "RPA",
+   "factor": 0.7,
+   "note": "The small arteries of the lungs are narrowed by disease of their walls: first thickened muscle, which can still regress, then scar and blocked vessels, which cannot. Their resistance now exceeds the body's, so less blood than normal passes through the lungs."
+  },
+  {
+   "kind": "hypoplasia",
+   "id": "lpa-narrow",
+   "of": "LPA",
+   "factor": 0.7,
+   "note": "Both lungs are affected alike. Years of high flow at high pressure through the open defect injured the lining of these arteries and set off the thickening and scarring of their walls."
+  }
+ ],
+ "sources": [
+  "Nelson 22e ch. 482.2: systolic pressure generally equal in the systemic and pulmonary circulations; arterial saturation decreased according to the right-to-left shunt",
+  "Saturations: the illustrative worked example of articles 419 and 126"
+ ]
+}

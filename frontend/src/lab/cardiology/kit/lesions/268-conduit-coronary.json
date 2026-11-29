@@ -1,0 +1,121 @@
+{
+ "format": 1,
+ "name": "268-conduit-coronary",
+ "article": 268,
+ "extends": "268-unrepaired",
+ "drop": [
+  "vsd",
+  "small-pa",
+  "rvh"
+ ],
+ "title": "Repair with a conduit past an anomalous coronary artery",
+ "alt": "Schematic of tetralogy of Fallot in which a coronary artery arising from the wrong side crosses the front of the narrowed outflow from the right ventricle, where a surgeon would normally cut. The ventricular septal defect is closed with a patch. Instead of cutting across the coronary artery, a valved tube, the conduit, is sewn from the right ventricle below the artery to the pulmonary arteries above it. Blood reaches the lungs through the conduit and through whatever passes the native outflow. Saturations are normal.",
+ "blood": {
+  "Ao": "arterial"
+ },
+ "values": {
+  "SVC": {
+   "sat": 70,
+   "note": "Blood returning from the upper body, about 70% as in a normal circulation. The tissues are now supplied with fully saturated blood, so the venous saturation is no longer pulled down."
+  },
+  "IVC": {
+   "sat": ""
+  },
+  "RA": {
+   "sat": 70,
+   "note": "The right atrium collects the venous return from the body, about 70% saturated."
+  },
+  "RV": {
+   "sat": 70,
+   "p": "",
+   "note": "After the repair the right ventricle holds venous blood only. It reaches the lungs through the conduit and through whatever the narrowed native outflow admits."
+  },
+  "PA": {
+   "sat": "",
+   "p": ""
+  },
+  "PVs": {
+   "sat": 98,
+   "note": "Blood returning from the lungs is fully saturated, about 98%."
+  },
+  "LA": {
+   "sat": 98,
+   "note": "The left atrium receives only the blood returning from the lungs, so it is fully saturated."
+  },
+  "LV": {
+   "sat": 98,
+   "p": "100/8",
+   "note": "The left ventricle pumps fully saturated blood at 100 mmHg, and after the repair it is the only ventricle that opens into the aorta."
+  },
+  "Ao": {
+   "sat": 98,
+   "p": "100/60",
+   "note": "With the hole patched the aorta receives only left ventricular blood, so its saturation is normal, about 98%."
+  }
+ },
+ "features": [
+  {
+   "kind": "vsd",
+   "id": "vsd-patch",
+   "type": "outlet",
+   "size": "large",
+   "closure": "patch",
+   "label": "Patch",
+   "note": "A patch sewn over the ventricular septal defect from the right ventricular side. It is set at an angle so that the whole aortic valve lies on the left ventricular side, and the aorta then receives only left ventricular blood."
+  },
+  {
+   "kind": "vessel",
+   "id": "lad",
+   "name": "coronary",
+   "path": [
+    [
+     203,
+     332
+    ],
+    [
+     150,
+     332
+    ],
+    [
+     142,
+     344
+    ]
+   ],
+   "width": 5,
+   "blood": "arterial",
+   "layer": "over",
+   "halo": true,
+   "radius": 4,
+   "note": "An anomalous coronary artery, here a left anterior descending artery that arises from the right coronary artery. It crosses the front of the outflow tract exactly where a surgeon would cut to widen it, and dividing it would cause a heart attack."
+  },
+  {
+   "kind": "sano",
+   "id": "conduit",
+   "label": "Conduit",
+   "note": "Conduit: a tube with a valve inside it, sewn from the right ventricle below the coronary artery to the pulmonary arteries above it, bridging over the vessel. Blood reaches the lungs through the conduit and through whatever the native outflow admits."
+  }
+ ],
+ "notes": [
+  {
+   "text": "Anomalous|coronary",
+   "at": [
+    240,
+    268
+   ],
+   "anchor": "start",
+   "to": [
+    198,
+    330
+   ],
+   "on_blood": true
+  }
+ ],
+ "labels": {
+  "LA": {
+   "at": [
+    292,
+    314
+   ]
+  }
+ }
+}

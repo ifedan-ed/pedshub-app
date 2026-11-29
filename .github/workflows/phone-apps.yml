@@ -1,0 +1,259 @@
+# Store builds of PedsHub: an iPhone build on macOS, an Android bundle on
+# Linux, each signed with the app's store keys and, when asked, uploaded
+# (TestFlight; a Google Play track). Started by hand only (Actions, "Phone
+# apps", Run workflow, or `gh workflow run`); nothing runs on a push.
+#
+# The steps are the ones an EAS build took: install, compute the runtime
+# version (the Expo fingerprint, which over-the-air updates are matched
+# on), expo prebuild, then mobile/fastlane/Fastfile's lane for the
+# platform, which picks the build number from the store, writes the update
+# channel, signs, builds and uploads.
+#
+# Every uploaded build is recorded as a release of this repository, named
+# <platform>-<build number>: its runtime version, channel, build number,
+# store version and the commit of the app's own repository it was made from
+# (SOURCE_COMMIT) in the release's text, and the whole fingerprint as the
+# asset fingerprint.json. That record is how the over-the-air update script
+# (scripts/safe-update.mjs, which runs where the app is developed) knows of
+# the builds made here: it targets them as it targets EAS's.
+#
+# Secrets (repository secrets; never in this repository):
+#   ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8      App Store Connect API key
+#   IOS_DIST_P12_BASE64, IOS_DIST_P12_PASSWORD the distribution certificate
+#   IOS_PROFILE_BASE64                         the App Store profile
+#   ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD,
+#   ANDROID_KEY_ALIAS, ANDROID_KEY_PASSWORD    the Play upload key
+#   PLAY_SERVICE_ACCOUNT_JSON                  Google Play's API key
+#   GOOGLE_SERVICES_JSON_BASE64                Firebase's file (Android push)
+#   SENTRY_AUTH_TOKEN                          the crash collector's source-map upload
+name: Phone apps
+
+on:
+  workflow_dispatch:
+    inputs:
+      platform:
+        description: Which platform
+        type: choice
+        options: [ios, android, both]
+        default: both
+      upload:
+        description: Upload to the store (TestFlight; the Play track below)
+        type: boolean
+        default: true
+      android_track:
+        description: Google Play track
+        type: choice
+        options: [internal, alpha, beta, production]
+        default: internal
+      android_release_status:
+        description: Google Play release status (draft waits in Play Console)
+        type: choice
+        options: [draft, completed]
+        default: draft
+      version:
+        description: Store version instead of the app config's (e.g. 1.3.1), for a new TestFlight build once the config's is out; empty keeps it
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+# One run at a time: two runs would both read the store's highest build
+# number and pick the same next one.
+concurrency:
+  group: phone-apps
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      matrix: ${{ steps.matrix.outputs.matrix }}
+    steps:
+      - id: matrix
+        env:
+          PLATFORM: ${{ inputs.platform }}
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os
+          platforms = ["ios", "android"] if os.environ["PLATFORM"] == "both" else [os.environ["PLATFORM"]]
+          runner = {"ios": "macos-26", "android": "ubuntu-24.04"}
+          include = [{"platform": p, "runner": runner[p]} for p in platforms]
+          print("matrix=" + json.dumps({"include": include}))
+          PY
+
+  build:
+    needs: plan
+    name: ${{ matrix.platform }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 120
+    # contents: write for the build's record (a release of this repository).
+    permissions:
+      contents: write
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    defaults:
+      run:
+        working-directory: mobile
+    env:
+      UPLOAD: ${{ inputs.upload }}
+      STORE_VERSION: ${{ inputs.version }}
+      EXPO_NO_TELEMETRY: "1"
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: mobile/package-lock.json
+
+      - if: matrix.platform == 'android'
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+          bundler-cache: true
+          working-directory: mobile
+
+      - run: npm ci
+
+      # Keys as files in the runner's temporary folder, readable by this
+      # user only; the runner and the folder are thrown away after the job.
+      - name: Keys
+        env:
+          PLATFORM: ${{ matrix.platform }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          IOS_DIST_P12_BASE64: ${{ secrets.IOS_DIST_P12_BASE64 }}
+          IOS_PROFILE_BASE64: ${{ secrets.IOS_PROFILE_BASE64 }}
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+        run: |
+          umask 077
+          keys="$RUNNER_TEMP/keys"
+          mkdir -p "$keys"
+          # iOS needs the App Store Connect key, the certificate and the
+          # profile; Android the upload key and Play's key.
+          if [ "$PLATFORM" = ios ]; then
+            printf '%s\n' "$ASC_KEY_P8" > "$keys/asc.p8"
+            printf '%s' "$IOS_DIST_P12_BASE64" | base64 --decode > "$keys/dist.p12"
+            printf '%s' "$IOS_PROFILE_BASE64" | base64 --decode > "$keys/appstore.mobileprovision"
+            {
+              echo "ASC_KEY_PATH=$keys/asc.p8"
+              echo "IOS_P12_PATH=$keys/dist.p12"
+              echo "IOS_PROFILE_PATH=$keys/appstore.mobileprovision"
+            } >> "$GITHUB_ENV"
+          else
+            printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$keys/upload.jks"
+            printf '%s' "$PLAY_SERVICE_ACCOUNT_JSON" > "$keys/play.json"
+            {
+              echo "ANDROID_KEYSTORE_PATH=$keys/upload.jks"
+              echo "PLAY_JSON_KEY_PATH=$keys/play.json"
+            } >> "$GITHUB_ENV"
+          fi
+
+      # Firebase's google-services.json (Android push), where EAS Build puts
+      # a file variable (eas-environment-secrets/). The Android runtime
+      # version counts this file's contents (app.config.js), so it is the
+      # very file EAS's builds had, kept base64 so not a byte changes.
+      - name: Firebase file
+        if: matrix.platform == 'android'
+        env:
+          GOOGLE_SERVICES_BASE64: ${{ secrets.GOOGLE_SERVICES_JSON_BASE64 }}
+        run: |
+          umask 077
+          mkdir -p "$RUNNER_TEMP/eas-environment-secrets"
+          printf '%s' "$GOOGLE_SERVICES_BASE64" | base64 --decode > "$RUNNER_TEMP/eas-environment-secrets/google-services.json"
+          echo "GOOGLE_SERVICES_JSON=$RUNNER_TEMP/eas-environment-secrets/google-services.json" >> "$GITHUB_ENV"
+      # The runtime version, computed before prebuild makes the native
+      # folder (which would otherwise count), and handed to expo-updates'
+      # build step the way EAS Build hands it. The whole fingerprint is kept
+      # for the build's record.
+      - name: Runtime version
+        id: fingerprint
+        run: |
+          npx expo-updates fingerprint:generate --platform "${{ matrix.platform }}" > "$RUNNER_TEMP/fingerprint.json"
+          hash=$(node -e 'console.log(JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")).hash)' "$RUNNER_TEMP/fingerprint.json")
+          echo "EXPO_UPDATES_FINGERPRINT_OVERRIDE=$hash" >> "$GITHUB_ENV"
+          echo "runtime=$hash" >> "$GITHUB_OUTPUT"
+          echo "Runtime version: $hash"
+
+      - run: npx expo prebuild --platform "${{ matrix.platform }}" --clean
+
+      - name: Build and upload (fastlane)
+        id: lane
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          IOS_P12_PASSWORD: ${{ secrets.IOS_DIST_P12_PASSWORD }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          PLAY_TRACK: ${{ inputs.android_track }}
+          PLAY_RELEASE_STATUS: ${{ inputs.android_release_status }}
+          SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
+        run: bundle exec fastlane "${{ matrix.platform }}" release
+
+      # The record of an uploaded build (see the top of this file). Made
+      # only once the upload went through: a build that never reached a
+      # store is no phone's.
+      - name: Record the build
+        if: inputs.upload && steps.lane.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PLATFORM: ${{ matrix.platform }}
+          NUMBER: ${{ steps.lane.outputs.build_number }}
+          STORE_VERSION_BUILT: ${{ steps.lane.outputs.version }}
+          RUNTIME: ${{ steps.fingerprint.outputs.runtime }}
+          TRACK: ${{ matrix.platform == 'android' && format('{0} ({1})', inputs.android_track, inputs.android_release_status) || 'TestFlight' }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          tag="$PLATFORM-$NUMBER"
+          python3 - "$RUNNER_TEMP/record.md" <<'PY'
+          import json, os, sys, datetime
+          record = {
+              "schema": 1,
+              "platform": os.environ["PLATFORM"],
+              "profile": "production",
+              "channel": "production",
+              "number": os.environ["NUMBER"],
+              "version": os.environ["STORE_VERSION_BUILT"],
+              "runtime": os.environ["RUNTIME"],
+              "commit": open(os.path.join(os.environ["GITHUB_WORKSPACE"], "SOURCE_COMMIT")).read().strip(),
+              "mirrorCommit": os.environ["GITHUB_SHA"],
+              "createdAt": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z"),
+              "store": os.environ["TRACK"],
+              "run": os.environ["RUN_URL"],
+          }
+          with open(sys.argv[1], "w") as f:
+              f.write(f"{record['platform']} build {record['number']} ({record['version']}), runtime {record['runtime']}, uploaded to {record['store']}.\n\n")
+              f.write("```json\n" + json.dumps(record, indent=2) + "\n```\n")
+          PY
+          gh release create "$tag" --target "$GITHUB_SHA" --title "$PLATFORM build $NUMBER" \
+            --notes-file "$RUNNER_TEMP/record.md" --latest=false \
+            "$RUNNER_TEMP/fingerprint.json"
+
+      - name: Summary
+        if: always()
+        run: |
+          {
+            echo "### ${{ matrix.platform }}"
+            echo "- build number: ${{ steps.lane.outputs.build_number || 'none' }}"
+            echo "- store version: ${{ steps.lane.outputs.version || 'none' }}"
+            echo "- runtime version: ${{ steps.fingerprint.outputs.runtime || 'none' }}"
+            echo "- uploaded: ${{ inputs.upload && steps.lane.outcome == 'success' }}"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      # A build that was not uploaded is kept for three days, to install by
+      # hand; an uploaded one is in the store already.
+      - if: ${{ !inputs.upload }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.platform }}
+          path: mobile/build/
+          retention-days: 3

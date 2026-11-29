@@ -1,0 +1,14 @@
+{
+  "format": 1,
+  "name": "normal",
+  "title": "Normal circulation after birth",
+  "alt": "Schematic of the normal heart seen from the front. Oxygen-poor blood (saturation about 70%) returns through the superior and inferior venae cavae to the right atrium (mean pressure 3 mmHg), passes to the right ventricle (25/3) and the pulmonary artery (25/10) and on to both lungs. Oxygen-rich blood (about 98%) returns through the pulmonary veins to the left atrium (mean 8), passes to the left ventricle (100/8) and the aorta (100/60) and on to the body. The two sides are separate: the atrial and ventricular septa are intact and the ductus arteriosus is closed.",
+  "values": {
+    "SVC": {"sat": 70, "note": "The superior vena cava returns oxygen-poor blood from the head and arms. It is about 70% saturated because the tissues take roughly a quarter to a third of the oxygen out on each pass."}, "IVC": {"sat": 70, "note": "The inferior vena cava returns oxygen-poor blood from the lower body to the right atrium, at about 70% saturation."},
+    "RA": {"sat": 70, "p": "m 3", "note": "The right atrium collects the venous blood from both venae cavae. Its pressure is low, a mean of about 3 mmHg, which is enough to fill the thin-walled right ventricle."}, "RV": {"sat": 70, "p": "25/3", "note": "The right ventricle pumps venous blood to the lungs. It needs only about 25 mmHg when it contracts, because the lungs offer about a tenth of the body's resistance; when it relaxes its pressure falls to the filling pressure of about 3."}, "PA": {"sat": 70, "p": "25/10", "note": "The pulmonary artery carries oxygen-poor blood to the lungs. Its peak pressure is the right ventricle's 25 mmHg; between beats the closed pulmonary valve holds it at about 10."},
+    "PVs": {"sat": 98, "note": "Blood leaving the lungs has taken up oxygen and is about 98% saturated. The pulmonary veins return it to the left atrium."},
+    "LA": {"sat": 98, "p": "m 8", "note": "The left atrium receives the oxygen-rich blood from the lungs. Its mean pressure, about 8 mmHg, is a little higher than the right atrium's because the thicker left ventricle is harder to fill than the right."}, "LV": {"sat": 98, "p": "100/8", "note": "The left ventricle pumps oxygen-rich blood to the whole body, so it generates about 100 mmHg when it contracts against the right ventricle's 25. When it relaxes its pressure falls to the filling pressure of about 8."}, "Ao": {"sat": 98, "p": "100/60", "note": "The aorta carries oxygen-rich blood to the body. Its peak pressure is the left ventricle's 100 mmHg; between beats the closed aortic valve holds it at about 60, the diastolic pressure that fills the coronary arteries."}
+  },
+  "features": [],
+  "sources": ["Fuhrman & Zimmerman's Pediatric Critical Care, 6th ed., Fig. 30.1 (normal pressures and saturations in children and adolescents)"]
+}

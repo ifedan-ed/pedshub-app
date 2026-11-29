@@ -1,0 +1,62 @@
+{
+ "format": 1,
+ "name": "lab-glenn-1",
+ "based_on": "new-single-ventricle-and-fontan-circulation-glenn",
+ "title": "Glenn operation: shunt tied, pulmonary trunk closed",
+ "alt": "Schematic of a single left ventricle (tricuspid atresia) part-way through the bidirectional Glenn operation, on cardiopulmonary bypass. The shunt placed in the newborn period has been tied off and the pulmonary trunk closed, so for the moment nothing supplies the pulmonary arteries, which remain joined to each other. The superior vena cava still enters the right atrium. No values are printed.",
+ "blood": {
+  "LA": "mixed",
+  "LV": "mixed",
+  "RV": "mixed",
+  "Ao": "mixed",
+  "PA": "mixed"
+ },
+ "labels": {
+  "PA": {
+   "hide": true
+  },
+  "RV": {
+   "at": [
+    154,
+    394
+   ]
+  }
+ },
+ "features": [
+  {
+   "kind": "atresia",
+   "id": "tricuspid-atresia",
+   "at": "tricuspid",
+   "note": "Tricuspid atresia: the valve between the right atrium and the right ventricle never formed an opening. Blood from the inferior vena cava still enters the right atrium and can leave only across the atrial septum, so it mixes with lung blood on the left side."
+  },
+  {
+   "kind": "hypoplasia",
+   "id": "small-rv",
+   "of": "RV",
+   "note": "Hypoplastic (small) right ventricle: with no inlet valve of its own it fills only through the hole in the ventricular septum and never grew. It cannot pump the lungs' circulation, which is why the veins are being joined directly to the pulmonary arteries."
+  },
+  {
+   "kind": "divide",
+   "id": "pa-divided",
+   "of": "MPA",
+   "note": "The pulmonary trunk has been closed (drawn dashed) and the shunt tied off, so the ventricle sends no blood to the lungs. Its volume load falls from about twice normal to normal: it now pumps only the body's flow."
+  },
+  {
+   "kind": "asd",
+   "id": "asd",
+   "size": "large",
+   "flow": "RL",
+   "blood": "venous",
+   "note": "Atrial septal defect: the hole between the atria. Oxygen-poor blood from the lower body still returns to the right atrium and crosses here to mix with oxygenated blood from the lungs. This blood bypasses the lungs, which is why the child is still blue."
+  },
+  {
+   "kind": "vsd",
+   "id": "vsd",
+   "type": "outlet",
+   "size": "moderate",
+   "flow": "LR",
+   "blood": "mixed",
+   "note": "Ventricular septal defect: the hole between the ventricles. Mixed blood from the left ventricle moves in and out of the small right ventricle through it; that chamber is now blind, because the pulmonary trunk above it is closed."
+  }
+ ]
+}

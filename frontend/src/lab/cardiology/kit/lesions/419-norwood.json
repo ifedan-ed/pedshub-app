@@ -1,0 +1,52 @@
+{
+ "format": 1,
+ "name": "419-norwood",
+ "article": 419,
+ "title": "Stage 1: Norwood operation with a Blalock-Taussig-Thomas shunt",
+ "alt": "Schematic of hypoplastic left heart syndrome after the Norwood operation. The pulmonary trunk has been cut off from the branch pulmonary arteries and joined to the tiny aorta and an enlarged, patched arch, so the right ventricle pumps mixed blood through this new aorta to the body. The atrial septum has been removed so that blood from the lungs reaches the right atrium freely. The duct has gone; the lungs are supplied by a Blalock-Taussig-Thomas shunt from an arch branch to the right pulmonary artery. Aortic saturation is typically 75 to 85%.",
+ "blood": {
+  "RA": "mixed",
+  "RV": "mixed",
+  "Ao": "mixed",
+  "PA": "mixed"
+ },
+ "values": {
+  "Ao": {
+   "sat": "75–85%",
+   "note": "One ventricle still feeds the lungs and the body in parallel with complete mixing, so about 75 to 85% means the two flows are balanced. A reading in the 90s means the lungs are taking flow from the body."
+  }
+ },
+ "features": [
+  {
+   "kind": "norwood",
+   "id": "norwood",
+   "note": "Norwood operation: the pulmonary artery is cut from its branches and joined to the tiny aorta and a patched arch to make a new aorta (neo-aorta), and the atrial septum is cut out. The right ventricle then supplies the whole body without the duct."
+  },
+  {
+   "kind": "bt_shunt",
+   "id": "bt",
+   "note": "Blalock-Taussig-Thomas shunt: a small synthetic tube from an arch branch to the right pulmonary artery. The lungs, now disconnected from the heart, get a measured supply fixed by the size of the tube."
+  },
+  {
+   "kind": "atresia",
+   "id": "mitral-atresia",
+   "at": "mitral",
+   "note": "Mitral atresia: the valve between the left atrium and left ventricle never formed an opening. Oxygen-rich blood returning from the lungs cannot go forward, so it crosses the atrial septum to the right atrium."
+  },
+  {
+   "kind": "atresia",
+   "id": "aortic-atresia",
+   "at": "aortic",
+   "note": "Aortic atresia: the outlet valve of the left ventricle never formed an opening, so the left ventricle sends nothing to the body. The right ventricle has to supply the body, and the coronary arteries are filled backwards through the tiny original aorta."
+  },
+  {
+   "kind": "hypoplasia",
+   "id": "small-lv",
+   "of": "LV",
+   "note": "The left ventricle is tiny (hypoplasia: too small) and cannot pump. The right ventricle is the only working pump, and a second ventricle cannot be built."
+  }
+ ],
+ "sources": [
+  "Typical saturation after the Norwood operation: 75-85%"
+ ]
+}

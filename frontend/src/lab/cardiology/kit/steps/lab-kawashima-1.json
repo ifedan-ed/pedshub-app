@@ -1,0 +1,57 @@
+{
+ "format": 1,
+ "name": "lab-kawashima-1",
+ "based_on": "555-kawashima",
+ "title": "Left isomerism, single ventricle, before the Kawashima operation",
+ "alt": "Schematic of a single-ventricle heart with left isomerism after a pulmonary artery band and before the Kawashima operation; the saturation shown is the target after banding. The inferior vena cava is interrupted: blood from the lower body climbs the azygos vein and joins the superior vena cava, so nearly all systemic venous blood enters the atrium from above, and only the hepatic veins enter from below. Venous blood and blood from the lungs mix in a common atrium and cross a common valve, and the ventricles pump the mixture to the aorta and, past the band, to the lungs.",
+ "blood": {
+  "RA": "mixed",
+  "LA": "mixed",
+  "RV": "mixed",
+  "LV": "mixed",
+  "Ao": "mixed",
+  "PA": "mixed"
+ },
+ "values": {
+  "Ao": {
+   "sat": "75–80%",
+   "note": "Complete mixing with flow to the lungs held back by the band. The band is tightened until the saturation comes down to this range, which means the lungs are no longer taking flow from the body."
+  }
+ },
+ "labels": {
+  "PA": {},
+  "RA": {
+   "name": "Atrium"
+  },
+  "LA": {
+   "name": "Atrium"
+  }
+ },
+ "features": [
+  {
+   "kind": "azygos_continuation",
+   "id": "azygos",
+   "note": "The inferior vena cava is interrupted: its segment between the kidneys and the liver never formed. Lower-body blood climbs the azygos vein beside the spine and joins the superior vena cava, which then carries nearly all the body's venous blood. Only the liver's veins enter the atrium from below."
+  },
+  {
+   "kind": "asd",
+   "id": "common-atrium",
+   "size": "large",
+   "flow": "both",
+   "label": false,
+   "note": "The two atria act as one chamber. Oxygen-poor blood from the hepatic veins mixes here with oxygen-rich blood from the pulmonary veins, which is why the aorta is not fully saturated after this stage."
+  },
+  {
+   "kind": "avsd",
+   "id": "common-valve",
+   "flow": "both",
+   "label": "Common valve",
+   "note": "A single common valve in place of separate tricuspid and mitral valves. Through it the mixed blood of the atrium reaches the ventricles, which work as one pump for the body."
+  },
+  {
+   "kind": "pa_band",
+   "id": "band",
+   "note": "A band tied round the pulmonary trunk in the first weeks. With unobstructed flow, falling lung resistance would send too much blood to the lungs and dilate the ventricle; the band adds a fixed resistance."
+  }
+ ]
+}

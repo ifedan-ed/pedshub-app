@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "name": "new-ebstein-anomaly-glenn",
+ "title": "One-and-a-half ventricle repair",
+ "alt": "Schematic of a one-and-a-half ventricle repair after tricuspid valve repair for Ebstein anomaly. The superior vena cava has been cut from the right atrium and joined to the right pulmonary artery (a bidirectional Glenn), so blood from the upper body flows to the lungs without passing through the heart. Blood from the lower body returns through the inferior vena cava to the right atrium, crosses the repaired tricuspid valve and is pumped by the right ventricle to the pulmonary artery. The atrial septal defect is closed with a patch, so the left heart and aorta carry fully oxygen-rich blood.",
+ "caption": "Upper-body blood goes straight to the lungs through the Glenn; the right ventricle pumps only the lower-body return through the repaired valve.",
+ "features": [
+  {
+   "kind": "glenn",
+   "id": "glenn",
+   "note": "A bidirectional Glenn: the superior vena cava is divided from the right atrium and sewn to the right pulmonary artery, so upper-body blood reaches both lungs under venous pressure alone. The right ventricle is left to pump only the lower-body return, a share that a poor ventricle can manage."
+  },
+  {
+   "kind": "asd",
+   "id": "asd",
+   "type": "secundum",
+   "size": "moderate",
+   "closure": "patch",
+   "label": "",
+   "note": "The atrial septal defect is closed with a patch. All venous blood now passes through the lungs, by the Glenn or through the right ventricle, so the saturation is normal."
+  }
+ ],
+ "article": 678
+}

@@ -1,0 +1,63 @@
+{
+ "format": 1,
+ "name": "new-atrial-septal-defect-patch",
+ "title": "After patch closure",
+ "alt": "Circulation diagram after surgical patch closure of an atrial septal defect, with typical values. A patch, drawn in amber, is sewn over the hole in the atrial septum. No blood crosses between the atria, so the right heart and pulmonary artery carry only oxygen-poor blood at 70% saturation, lung flow equals body flow, and the aorta carries 98% saturated blood at 100/60 mmHg.",
+ "values": {
+  "SVC": {
+   "sat": 70,
+   "note": "Blood returning from the upper body at about 70%. With the defect closed the right atrium reads the same: the step up in saturation has gone."
+  },
+  "IVC": {
+   "sat": 70,
+   "note": "Blood returning from the lower body at about 70%, the same as in the right atrium now that nothing crosses the septum."
+  },
+  "RA": {
+   "sat": 70,
+   "note": "No oxygen-rich blood crosses the septum any longer, so the right atrium holds only blood from the body at 70%. The loop of extra blood round the right heart and lungs stopped as soon as the hole was closed."
+  },
+  "RV": {
+   "sat": 70,
+   "p": "25/3",
+   "note": "The right ventricle now pumps only the blood returning from the body, at 70% and at normal pressure. Relieved of the extra volume, it shrinks over the following weeks and months."
+  },
+  "PA": {
+   "sat": 70,
+   "p": "25/10",
+   "note": "Lung flow again equals body flow, and the pulmonary artery carries oxygen-poor blood at 70% and normal pressure. The flow murmur over the pulmonary valve goes."
+  },
+  "PVs": {
+   "sat": 98,
+   "note": "Blood leaves the lungs fully oxygenated at 98%, as it did before closure. All of it now goes on to the body."
+  },
+  "LA": {
+   "sat": 98,
+   "note": "All the blood from the lungs now leaves the left atrium through the mitral valve, because the way across the septum is blocked."
+  },
+  "LV": {
+   "sat": 98,
+   "p": "100/8",
+   "note": "The left ventricle fills with 98% blood and pumps at normal pressure, as it did before. It always received the body's full share, so closure changes little here."
+  },
+  "Ao": {
+   "sat": 98,
+   "p": "100/60",
+   "note": "The aorta carries 98% blood at normal pressure, just as before closure. The body's supply was never short; closing the defect protects the right heart and the lungs."
+  }
+ },
+ "features": [
+  {
+   "kind": "asd",
+   "id": "asd-patch",
+   "type": "secundum",
+   "size": "large",
+   "closure": "patch",
+   "label": "Patch",
+   "note": "A patch, usually cut from the child's own pericardium (the sac round the heart), sewn to the rim of the defect at open heart surgery. It closes the hole at once and completely, and is used when a defect is too large for a device or lacks the rim a device needs."
+  }
+ ],
+ "sources": [
+  "Normal saturations and pressures: Fuhrman & Zimmerman's Pediatric Critical Care, 6th ed., Fig. 30.1 (kit normal set)"
+ ],
+ "article": 677
+}

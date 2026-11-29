@@ -1,0 +1,43 @@
+{
+ "format": 1,
+ "name": "new-pulmonary-atresia-with-intact-ventricular-septum-shunt",
+ "extends": "new-pulmonary-atresia-with-intact-ventricular-septum-unrepaired",
+ "drop": [
+  "ductus",
+  "tr",
+  "lpa-flow"
+ ],
+ "title": "Single-ventricle route, stage 1: shunt",
+ "alt": "Circulation diagram of the first stage of the single-ventricle route in pulmonary atresia with intact ventricular septum and a right ventricle-dependent coronary circulation. The pulmonary valve is left closed and the small right ventricle is left at high pressure, so that it goes on supplying the coronary arteries through the channels in its wall. A Blalock-Taussig-Thomas shunt, a small tube from the innominate artery to the right pulmonary artery, replaces the duct as the supply of blood to the lungs. All venous blood still crosses the atrial septum and the left ventricle pumps the mixture, about 80% saturated, to the body and through the shunt to the lungs. Values are typical.",
+ "caption": "The valve is left shut and the right ventricle left at high pressure, because part of the heart muscle is fed from it. A shunt (or a ductal stent) replaces the duct. Typical saturations.",
+ "values": {
+  "RV": {
+   "sat": "",
+   "p": ""
+  },
+  "LV": {
+   "sat": ""
+  },
+  "PA": {
+   "sat": ""
+  },
+  "Ao": {
+   "sat": 80,
+   "note": "Complete mixing, as before the operation: the shunt has only replaced the duct."
+  }
+ },
+ "features": [
+  {
+   "kind": "bt_shunt",
+   "id": "shunt",
+   "blood": "mixed",
+   "label": "BTT shunt",
+   "note": "A tube of Gore-Tex 3.5 to 4 mm wide from the innominate artery to the right pulmonary artery. Blood runs through it in systole and diastole, which lowers the aortic diastolic pressure."
+  }
+ ],
+ "sources": [
+  "Guleserian KJ et al. Ann Thorac Surg 2006;81:2250-7.",
+  "Typical complete-mixing saturations as in the single-ventricle article (676)."
+ ],
+ "article": 682
+}

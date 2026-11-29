@@ -1,0 +1,21 @@
+{
+ "format": 1,
+ "name": "253-norwood-sano",
+ "article": 253,
+ "extends": "253-norwood-bt",
+ "drop": [
+  "bt-shunt"
+ ],
+ "title": "Norwood operation with a Sano conduit",
+ "alt": "Schematic of the circulation after a Norwood operation with a Sano right ventricle to pulmonary artery conduit; saturations are typical values. The neo-aorta, made from the pulmonary trunk, the small native aorta and an arch patch, carries the right ventricle's mixed blood (about 80%) to the body. The atrial septum has been removed. The lungs are supplied by a tube sewn into the front wall of the right ventricle that runs outside the heart to the branch pulmonary arteries; it is drawn leaving the ventricle, crossing in front of the inferior vena cava and climbing beside the right atrium. Blood enters the lungs only while the ventricle contracts, and nothing drains out of the aorta between beats.",
+ "features": [
+  {
+   "kind": "sano",
+   "id": "sano",
+   "note": "Sano conduit: a tube from a small cut in the front wall of the right ventricle to the pulmonary arteries. Blood enters it only while the ventricle contracts, so nothing drains from the aorta in diastole and coronary filling is better protected, at the price of a scar in the only ventricle."
+  }
+ ],
+ "sources": [
+  "Saturations: typical values. Arterial 75-85% before and after stage 1 (SPA case guide 2023; Texas Children's single-ventricle chapter); arteriovenous difference 20-25% (Feinstein et al., JACC 2012); pulmonary veins 98% (kit normal set)."
+ ]
+}

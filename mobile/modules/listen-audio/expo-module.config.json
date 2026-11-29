@@ -1,0 +1,9 @@
+{
+  "platforms": ["apple", "android"],
+  "apple": {
+    "modules": ["ListenAudioModule"]
+  },
+  "android": {
+    "modules": ["expo.modules.listenaudio.ListenAudioModule"]
+  }
+}

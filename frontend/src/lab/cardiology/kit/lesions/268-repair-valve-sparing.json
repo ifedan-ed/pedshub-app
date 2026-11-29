@@ -1,0 +1,76 @@
+{
+ "format": 1,
+ "name": "268-repair-valve-sparing",
+ "article": 268,
+ "extends": "268-unrepaired",
+ "drop": [
+  "vsd",
+  "infundibular",
+  "valvar",
+  "small-pa",
+  "rvh"
+ ],
+ "title": "Complete repair keeping the pulmonary valve",
+ "alt": "Schematic of tetralogy of Fallot after a valve-sparing complete repair. A patch closes the ventricular septal defect, the obstructing muscle below the pulmonary valve has been cut away, the fused valve leaflets have been opened, and a patch widens the outflow below the valve only. The valve ring is intact, so the valve still closes in diastole and blood flows one way from the right ventricle to the lungs. Saturations are normal.",
+ "blood": {
+  "Ao": "arterial"
+ },
+ "values": {
+  "SVC": {
+   "sat": 70,
+   "note": "Blood returning from the upper body, about 70% as in a normal circulation. The tissues are now supplied with fully saturated blood, so the venous saturation is no longer pulled down."
+  },
+  "IVC": {
+   "sat": ""
+  },
+  "RA": {
+   "sat": 70,
+   "note": "The right atrium collects the venous return from the body, about 70% saturated."
+  },
+  "RV": {
+   "sat": 70,
+   "p": "",
+   "note": "After the repair the right ventricle holds venous blood only, and all of its output goes forward to the lungs."
+  },
+  "PA": {
+   "sat": 70,
+   "p": "",
+   "note": "The pulmonary artery carries venous blood only, about 70%. The valve still closes, so blood flows one way, from the right ventricle to the lungs."
+  },
+  "PVs": {
+   "sat": 98,
+   "note": "Blood returning from the lungs is fully saturated, about 98%."
+  },
+  "LA": {
+   "sat": 98,
+   "note": "The left atrium receives only the blood returning from the lungs, so it is fully saturated."
+  },
+  "LV": {
+   "sat": 98,
+   "p": "100/8",
+   "note": "The left ventricle pumps fully saturated blood at 100 mmHg, and after the repair it is the only ventricle that opens into the aorta."
+  },
+  "Ao": {
+   "sat": 98,
+   "p": "100/60",
+   "note": "With the hole patched the aorta receives only left ventricular blood, so its saturation is normal, about 98%."
+  }
+ },
+ "features": [
+  {
+   "kind": "vsd",
+   "id": "vsd-patch",
+   "type": "outlet",
+   "size": "large",
+   "closure": "patch",
+   "label": "Patch",
+   "note": "A patch sewn over the ventricular septal defect from the right ventricular side. It is set at an angle so that the whole aortic valve lies on the left ventricular side, and the aorta then receives only left ventricular blood."
+  },
+  {
+   "kind": "rvot_patch",
+   "id": "infundibular-patch",
+   "transannular": false,
+   "note": "A patch that widens the outflow below the pulmonary valve only, after the obstructing muscle bands have been cut away. The valve ring (annulus) was large enough to leave intact, so the leaflets still meet and the valve closes in diastole."
+  }
+ ]
+}

@@ -1,0 +1,61 @@
+{
+ "format": 1,
+ "name": "new-tricuspid-atresia-glenn",
+ "extends": "new-tricuspid-atresia-type-ib",
+ "drop": [
+  "ps",
+  "small-pa",
+  "shunt"
+ ],
+ "title": "After the Glenn",
+ "alt": "A heart with tricuspid atresia and normally related great arteries after the bidirectional Glenn operation, with typical saturations. The superior vena cava has been cut from the right atrium and sewn to the right pulmonary artery, so oxygen-poor blood from the upper body flows straight to both lungs without being pumped. The shunt has been removed and the pulmonary trunk closed. Blood from the lower body still returns to the right atrium, crosses the atrial septum and mixes with oxygen-rich blood in the left atrium, so the aortic saturation is about 82%.",
+ "caption": "Upper-body blood reaches the lungs without a pump; lower-body blood still crosses the atrial septum and mixes. The left ventricle now pumps a single output. Typical values.",
+ "blood": {
+  "PA": "venous"
+ },
+ "labels": {
+  "PA": {
+   "hide": true
+  },
+  "RV": {
+   "at": [
+    154,
+    394
+   ]
+  }
+ },
+ "values": {
+  "SVC": {
+   "sat": 57,
+   "note": "Venous blood returns about 25 points below the arterial saturation, which is roughly what the tissues extract when the output is adequate. With 82% in the aorta that gives about 57%."
+  },
+  "IVC": {
+   "sat": 57,
+   "note": "Venous blood returns about 25 points below the arterial saturation, which is roughly what the tissues extract when the output is adequate. With 82% in the aorta that gives about 57%."
+  },
+  "PA": {
+   "sat": ""
+  },
+  "Ao": {
+   "sat": 82,
+   "note": "Only the upper body's venous blood, about half of the venous return in an infant, passes through the lungs. The lower body's blood still mixes into the left atrium, so the saturation settles at 75 to 85%."
+  }
+ },
+ "features": [
+  {
+   "kind": "divide",
+   "id": "pa-divided",
+   "of": "MPA",
+   "note": "The pulmonary trunk is closed (dashed) in most children at the Glenn, so the left ventricle no longer sends blood to the lungs through the septal defect."
+  },
+  {
+   "kind": "glenn",
+   "id": "glenn",
+   "note": "Bidirectional Glenn: the superior vena cava is divided at the right atrium and sewn end-to-side to the right pulmonary artery. Blood from the head and arms flows to both lungs driven by venous pressure alone, and the left ventricle's output falls from about double to about normal."
+  }
+ ],
+ "sources": [
+  "Saturation 75-85%, usually low 80s, after bidirectional Glenn (as in the single-ventricle article; Rudolph's Pediatrics); systemic venous saturation about 25 points below arterial when output is adequate (Feinstein et al., JACC 2012); pulmonary veins 98% (kit normal set, Fuhrman & Zimmerman Fig. 30.1)"
+ ],
+ "article": 680
+}

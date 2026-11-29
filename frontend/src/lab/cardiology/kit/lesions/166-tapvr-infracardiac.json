@@ -1,0 +1,60 @@
+{
+ "format": 1,
+ "name": "166-tapvr-infracardiac",
+ "article": 166,
+ "title": "TAPVR: infracardiac, obstructed",
+ "alt": "Schematic of infracardiac total anomalous pulmonary venous return. The pulmonary veins join behind the heart and drain down a long vein through the diaphragm to the portal vein and liver, and only then to the inferior vena cava and right atrium. The vein is narrowed on the way (wedges), so blood dams back into the lungs. What does return mixes in the right atrium; part crosses the atrial septum to the left heart. All chambers carry the same mixed blood.",
+ "blood": {
+  "RA": "mixed",
+  "RV": "mixed",
+  "PA": "mixed",
+  "LA": "mixed",
+  "LV": "mixed",
+  "Ao": "mixed",
+  "IVC": "mixed"
+ },
+ "features": [
+  {
+   "kind": "tapvr",
+   "id": "veins",
+   "type": "infracardiac",
+   "note": "Total anomalous pulmonary venous return, infracardiac type: none of the pulmonary veins reaches the left atrium. They join behind the heart and drain down a long vein through the diaphragm to the portal vein and liver, and only then to the right atrium."
+  },
+  {
+   "kind": "stenosis",
+   "id": "obstruction",
+   "at": [
+    357,
+    455,
+    "v",
+    9
+   ],
+   "note": "The long vein is squeezed at the diaphragm, and when the ductus venosus (the fetal channel through the liver) closes, its blood must seep through the liver. The pulmonary veins cannot empty, pressure rises in the lung capillaries and pulmonary edema follows within hours of birth."
+  },
+  {
+   "kind": "asd",
+   "id": "asd",
+   "size": "moderate",
+   "flow": "RL",
+   "blood": "mixed",
+   "note": "The mixture that crosses the atrial septum from right to left is the only blood the left heart and aorta receive, so life depends on this opening. With obstructed veins little oxygenated blood joins the mixture, so the baby is deeply blue and the output to the body is low."
+  }
+ ],
+ "notes": [
+  {
+   "text": "Obstruction",
+   "at": [
+    326,
+    459
+   ],
+   "anchor": "end",
+   "bold": true,
+   "on_blood": true,
+   "to": [
+    350,
+    455
+   ]
+  }
+ ],
+ "caption": "The pulmonary veins drain down through the diaphragm to the portal vein; the route is narrow, so blood dams back into the lungs."
+}

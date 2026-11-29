@@ -1,0 +1,117 @@
+{
+ "format": 1,
+ "name": "268-repair-tap",
+ "article": 268,
+ "extends": "268-unrepaired",
+ "drop": [
+  "vsd",
+  "infundibular",
+  "valvar",
+  "small-pa",
+  "rvh"
+ ],
+ "title": "Complete repair with a transannular patch",
+ "alt": "Schematic of tetralogy of Fallot after complete repair with a transannular patch. A patch closes the ventricular septal defect so that the aorta receives only left ventricular blood, and aortic saturation is normal at about 98%. The muscle narrowing the outflow has been cut away and a second patch widens the outflow across the pulmonary valve ring into the pulmonary trunk. With the ring cut the valve can no longer close, so in diastole blood falls back from the pulmonary artery into the right ventricle: free pulmonary regurgitation.",
+ "blood": {
+  "Ao": "arterial"
+ },
+ "values": {
+  "SVC": {
+   "sat": 70,
+   "note": "Blood returning from the upper body, about 70% as in a normal circulation. The tissues are now supplied with fully saturated blood, so the venous saturation is no longer pulled down."
+  },
+  "IVC": {
+   "sat": ""
+  },
+  "RA": {
+   "sat": 70,
+   "note": "The right atrium collects the venous return from the body, about 70% saturated."
+  },
+  "RV": {
+   "sat": 70,
+   "p": "",
+   "note": "After the repair the right ventricle holds venous blood only, and all of its output goes forward to the lungs."
+  },
+  "PA": {
+   "sat": 70,
+   "p": "",
+   "note": "The pulmonary artery carries venous blood only, about 70%. None of the right ventricle's blood escapes to the aorta any more, so all of it passes through the lungs."
+  },
+  "PVs": {
+   "sat": 98,
+   "note": "Blood returning from the lungs is fully saturated, about 98%."
+  },
+  "LA": {
+   "sat": 98,
+   "note": "The left atrium receives only the blood returning from the lungs, so it is fully saturated."
+  },
+  "LV": {
+   "sat": 98,
+   "p": "100/8",
+   "note": "The left ventricle pumps fully saturated blood at 100 mmHg, and after the repair it is the only ventricle that opens into the aorta."
+  },
+  "Ao": {
+   "sat": 98,
+   "p": "100/60",
+   "note": "With the hole patched the aorta receives only left ventricular blood, so its saturation is normal, about 98%."
+  }
+ },
+ "features": [
+  {
+   "kind": "vsd",
+   "id": "vsd-patch",
+   "type": "outlet",
+   "size": "large",
+   "closure": "patch",
+   "label": "Patch",
+   "note": "A patch sewn over the ventricular septal defect from the right ventricular side. It is set at an angle so that the whole aortic valve lies on the left ventricular side, and the aorta then receives only left ventricular blood."
+  },
+  {
+   "kind": "rvot_patch",
+   "id": "tap",
+   "transannular": true,
+   "note": "Transannular patch: a patch that widens the outflow from the infundibulum across the valve ring (annulus) into the pulmonary trunk. It is used when the ring is too small to leave. Once the ring is split the native leaflets no longer meet, so that valve cannot close in diastole."
+  },
+  {
+   "kind": "flow",
+   "id": "pr",
+   "of": "MPA",
+   "arrows": [
+    [
+     165,
+     216,
+     270
+    ],
+    [
+     165,
+     268,
+     90
+    ]
+   ]
+  },
+  {
+   "kind": "note",
+   "id": "pr-note",
+   "text": "Diastolic|backflow",
+   "at": [
+    149,
+    229
+   ],
+   "anchor": "end",
+   "on_blood": false,
+   "to": [
+    160,
+    262
+   ]
+  }
+ ],
+ "notes": [],
+ "labels": {
+  "RA": {
+   "at": [
+    110,
+    314
+   ]
+  }
+ }
+}

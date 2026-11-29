@@ -1,0 +1,54 @@
+{
+ "format": 1,
+ "name": "555-kawashima-completed",
+ "article": 555,
+ "extends": "555-kawashima",
+ "title": "Hepatic veins added to the circuit",
+ "alt": "The same heart after the completion operation; the saturation shown is typical. The hepatic veins have been detached from the atrium and connected by a tube of synthetic material that runs outside the heart up to the right pulmonary artery, so liver blood now also passes through the lungs. All systemic venous blood reaches the lungs without a pump, the atrium receives only oxygen-rich blood from the pulmonary veins, and the ventricles pump it to the aorta at a saturation of about 90%, which in many children rises further over the following years (some blood from the heart's own veins still reaches the atrium).",
+ "caption": "A conduit carries hepatic venous blood to the pulmonary artery, completing the Fontan circulation and returning liver blood to the lungs; typical saturation shown.",
+ "blood": {
+  "RA": "arterial",
+  "LA": "arterial",
+  "RV": "arterial",
+  "LV": "arterial",
+  "Ao": "arterial"
+ },
+ "values": {
+  "Ao": {
+   "sat": "90%",
+   "note": "With liver blood now passing through the lungs, the atrium receives almost only oxygen-rich blood and saturation is about 90%. In many children it rises further over the following years; a little blood from the heart's own veins still reaches the atrium."
+  }
+ },
+ "features": [
+  {
+   "kind": "asd",
+   "id": "common-atrium",
+   "size": "large",
+   "flow": "both",
+   "blood": "arterial",
+   "label": false,
+   "note": "The common atrium now receives only oxygen-rich blood from the pulmonary veins, apart from a little from the heart's own veins. The liver blood that used to mix here has been led away to the lungs."
+  },
+  {
+   "kind": "avsd",
+   "id": "common-valve",
+   "flow": "both",
+   "blood": "arterial",
+   "label": "Common valve",
+   "note": "A single common valve in place of separate tricuspid and mitral valves. It now passes oxygen-rich blood to the ventricles, which work as one pump for the body."
+  },
+  {
+   "kind": "fontan",
+   "id": "hepatic-conduit",
+   "label": "Hepatic conduit",
+   "note": "A tube of synthetic material carries hepatic venous blood outside the heart to the pulmonary artery, completing the Fontan circulation. Liver blood carries a hepatic factor that keeps the lungs' small vessels normal; deprived of it they form direct artery-to-vein channels that bypass gas exchange."
+  }
+ ],
+ "sources": [
+  "After hepatic vein inclusion: 90% or more within a year in 11 of 15, 93% or more at 2.8-10 years (McElhinney DB et al., Ann Thorac Surg 2005;80:1597-603); mean 88.7 +/- 7.6% after Fontan completion following Kawashima, rising with time (Kutty S et al., Ann Thorac Surg 2010;90:1609-13)"
+ ],
+ "drop": [
+  "common-atrium",
+  "common-valve"
+ ]
+}

@@ -1,0 +1,1460 @@
+{
+ "format": 1,
+ "about": "Index of the hearts the cardiology lab's explorer can show. Each entry is one lesion file (figures/kit/lesions/<lesion>.json) with the article it belongs to, and the operations (lab/operations.json) and slider models (lab/models.json) that apply to it. A model is linked only where lab/models.json has a binding for that heart. 'title' repeats the lesion file's own title; several files share short titles such as 'After device closure', so show the description with it. Step files (figures/kit/steps) are reached through operations and are not listed.",
+ "not_listed": {
+  "reason": "Samples with unchecked numbers.",
+  "lesions": [
+   "sample-fontan",
+   "sample-tga",
+   "sample-tof"
+  ]
+ },
+ "groups": [
+  {
+   "id": "normal-fetal",
+   "title": "Normal and fetal",
+   "description": "The normal heart after birth, the circulation before birth and the change between them.",
+   "entries": [
+    {
+     "lesion": "normal",
+     "title": "Normal circulation after birth",
+     "description": "The circulation every other figure is compared with: two pumps in series, with normal saturations and pressures.",
+     "operations": [],
+     "models": [
+      "pvr-fall"
+     ]
+    },
+    {
+     "lesion": "fetal",
+     "title": "Fetal circulation",
+     "description": "Before birth: oxygen comes from the placenta and blood bypasses the lungs through the foramen ovale and the duct.",
+     "operations": [],
+     "models": []
+    },
+    {
+     "lesion": "535-newborn-normal",
+     "title": "Newborn: normal transition",
+     "description": "A healthy newborn after the lung resistance has fallen and the fetal channels have closed.",
+     "article": 535,
+     "operations": [],
+     "models": [
+      "pvr-fall"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "left-to-right",
+   "title": "Left-to-right shunts",
+   "description": "A hole or a duct lets oxygenated blood go round the lungs a second time; how much depends on the resistances.",
+   "entries": [
+    {
+     "lesion": "126-small",
+     "title": "Small (restrictive) VSD",
+     "description": "A small hole restricts the flow: the ventricles keep their own pressures and the shunt is small.",
+     "article": 126,
+     "operations": [],
+     "models": [
+      "pvr-fall"
+     ]
+    },
+    {
+     "lesion": "126-large",
+     "title": "Large (nonrestrictive) VSD at 2 months",
+     "description": "A large hole at two months: both ventricles at one pressure and the lungs flooded.",
+     "article": 126,
+     "operations": [
+      "vsd-patch",
+      "pa-band"
+     ],
+     "models": [
+      "pvr-fall"
+     ]
+    },
+    {
+     "lesion": "126-muscular",
+     "title": "Large muscular VSD",
+     "description": "A large defect in the muscular septum, the kind suited to a device.",
+     "article": 126,
+     "operations": [
+      "vsd-device"
+     ],
+     "models": [
+      "pvr-fall"
+     ]
+    },
+    {
+     "lesion": "126-swiss",
+     "title": "Multiple muscular VSDs",
+     "description": "Several muscular defects together, hard to close in a small baby.",
+     "article": 126,
+     "operations": [
+      "pa-band"
+     ],
+     "models": [
+      "pvr-fall"
+     ]
+    },
+    {
+     "lesion": "126-band",
+     "title": "After pulmonary artery banding",
+     "description": "The same heart with a band on the pulmonary trunk: less flow and lower pressure in the lungs.",
+     "article": 126,
+     "operations": [
+      "pa-band"
+     ],
+     "models": []
+    },
+    {
+     "lesion": "126-debanded",
+     "title": "Band removed, defects closed",
+     "description": "The band removed and the defects closed at a second operation.",
+     "article": 126,
+     "operations": [
+      "pa-band",
+      "vsd-patch",
+      "vsd-device"
+     ],
+     "models": []
+    },
+    {
+     "lesion": "126-patch",
+     "title": "After patch closure",
+     "description": "A ventricular septal defect closed with a patch: a normal circulation.",
+     "article": 126,
+     "operations": [
+      "vsd-patch"
+     ],
+     "models": []
+    },
+    {
+     "lesion": "126-device",
+     "title": "After device closure",
+     "description": "A muscular defect closed with a double-disc device.",
+     "article": 126,
+     "operations": [
+      "vsd-device"
+     ],
+     "models": []
+    },
+    {
+     "lesion": "126-eisenmenger",
+     "title": "Eisenmenger syndrome",
+     "description": "Years of high flow and pressure have raised lung resistance above the body's, and the shunt has reversed.",
+     "article": 126,
+     "operations": [],
+     "models": []
+    },
+    {
+     "lesion": "419-vsd-shunt",
+     "title": "Large ventricular septal defect: left-to-right shunt",
+     "description": "The worked example of a left-to-right shunt: the step-up in pulmonary artery saturation gives the Qp:Qs.",
+     "article": 419,
+     "operations": [
+      "vsd-patch"
+     ],
+     "models": [
+      "pvr-fall"
+     ]
+    },
+    {
+     "lesion": "419-vsd-closed",
+     "title": "Complete repair: the defect closed with a patch",
+     "description": "The same heart after the defect is closed with a patch.",
+     "article": 419,
+     "operations": [
+      "vsd-patch"
+     ],
+     "models": []
+    },
+    {
+     "lesion": "419-pa-band",
+     "title": "Pulmonary artery band",
+     "description": "A band on the pulmonary trunk limits flow through a large defect.",
+     "article": 419,
+     "operations": [
+      "pa-band"
+     ],
+     "models": []
+    },
+    {
+     "lesion": "419-eisenmenger",
+     "title": "Eisenmenger syndrome: the shunt reversed",
+     "description": "Eisenmenger syndrome: the shunt reversed, with the worked saturations.",
+     "article": 419,
+     "operations": [],
+     "models": []
+    },
+    {
+     "lesion": "535-eisenmenger",
+     "title": "Eisenmenger syndrome with a VSD",
+     "description": "Eisenmenger syndrome with a VSD, as an example of pulmonary hypertension from a shunt.",
+     "article": 535,
+     "operations": [],
+     "models": []
+    },
+    {
+     "lesion": "196-partial",
+     "title": "Partial AVSD (primum ASD)",
+     "description": "Partial AVSD: a primum atrial defect with two valve rings; the shunt is at atrial level.",
+     "article": 196,
+     "operations": [
+      "avsd-repair"
+     ],
+     "models": []
+    },
+    {
+     "lesion": "196-complete",
+     "title": "Complete AVSD, unrepaired",
+     "description": "Complete AVSD: one hole at atrial and ventricular level bridged by a common valve.",
+     "article": 196,
+     "operations": [
+      "avsd-repair",
+      "pa-band"
+     ],
+     "models": [
+      "pvr-fall"
+     ]
+    },
+    {
+     "lesion": "196-pa-band",
+     "title": "Complete AVSD after a pulmonary artery band",
+     "description": "Complete AVSD with a band on the pulmonary trunk, when repair has to wait.",
+     "article": 196,
+     "operations": [
+      "pa-band"
+     ],
+     "models": []
+    },
+    {
+     "lesion": "196-repaired",
+     "title": "Complete AVSD after repair",
+     "description": "Complete AVSD after two-patch repair, the common valve divided in two.",
+     "article": 196,
+     "operations": [
+      "avsd-repair"
+     ],
+     "models": []
+    },
+    {
+     "lesion": "259-preterm-pda",
+     "title": "Preterm PDA: left-to-right shunt",
+     "description": "A large duct in a preterm baby: aortic blood runs off into the lungs.",
+     "article": 259,
+     "operations": [
+      "pda-ligation",
+      "pda-device"
+     ],
+     "models": [
+      "pvr-fall"
+     ]
+    },
+    {
+     "lesion": "259-device-closure",
+     "title": "PDA closed with a device",
+     "description": "The duct closed with a plug placed through a catheter.",
+     "article": 259,
+     "operations": [
+      "pda-device"
+     ],
+     "models": []
+    },
+    {
+     "lesion": "259-ligation",
+     "title": "PDA ligated",
+     "description": "The duct closed from outside with a clip or ties.",
+     "article": 259,
+     "operations": [
+      "pda-ligation"
+     ],
+     "models": []
+    },
+    {
+     "lesion": "259-eisenmenger",
+     "title": "Eisenmenger PDA: differential cyanosis",
+     "description": "A duct with reversed flow: blue feet and pink hands (differential cyanosis).",
+     "article": 259,
+     "operations": [],
+     "models": []
+    },
+    {
+     "lesion": "new-atrial-septal-defect-secundum",
+     "title": "Secundum ASD, unrepaired",
+     "description": "A hole in the middle of the atrial septum: blood crosses from left to right and the right heart carries the extra volume.",
+     "article": 677,
+     "operations": [],
+     "models": []
+    },
+    {
+     "lesion": "new-atrial-septal-defect-sinus-venosus",
+     "title": "Sinus venosus defect with PAPVR",
+     "description": "A defect high in the septum beside the superior vena cava, with a right pulmonary vein draining to the wrong side.",
+     "article": 677,
+     "operations": [],
+     "models": []
+    },
+    {
+     "lesion": "new-atrial-septal-defect-device",
+     "title": "After device closure",
+     "description": "A secundum defect closed with a double-disc device through a catheter.",
+     "article": 677,
+     "operations": [],
+     "models": []
+    },
+    {
+     "lesion": "new-atrial-septal-defect-patch",
+     "title": "After patch closure",
+     "description": "An atrial septal defect closed with a patch at operation.",
+     "article": 677,
+     "operations": [],
+     "models": []
+    }
+   ]
+  },
+  {
+   "id": "cyanotic",
+   "title": "Cyanotic lesions",
+   "description": "Venous blood reaches the aorta: through a hole past an obstruction, by transposition, or by mixing.",
+   "entries": [
+    {
+     "lesion": "268-mild",
+     "title": "Tetralogy of Fallot: mild obstruction (\"pink tet\")",
+     "description": "Tetralogy with little obstruction: the shunt is left to right and the child is pink.",
+     "article": 268,
+     "operations": [
+      "tof-repair-valve-sparing"
+     ],
+     "models": [
+      "tet-spell"
+     ]
+    },
+    {
+     "lesion": "268-unrepaired",
+     "title": "Tetralogy of Fallot: moderate obstruction",
+     "description": "Tetralogy with moderate obstruction, the usual case: half the body's flow reaches the lungs.",
+     "article": 268,
+     "operations": [
+      "tof-repair-valve-sparing",
+      "tof-repair-transannular"
+     ],
+     "models": [
+      "tet-spell"
+     ]
+    },
+    {
+     "lesion": "268-severe",
+     "title": "Tetralogy of Fallot: severe obstruction",
+     "description": "Tetralogy with severe obstruction: little lung flow and deep cyanosis, as in a spell.",
+     "article": 268,
+     "operations": [
+      "bt-shunt",
+      "tof-repair-transannular"
+     ],
+     "models": [
+      "tet-spell"
+     ]
+    },
+    {
+     "lesion": "268-bt-shunt",
+     "title": "Modified Blalock-Taussig-Thomas shunt",
+     "description": "A shunt from the innominate artery adds lung flow until repair.",
+     "article": 268,
+     "operations": [
+      "bt-shunt"
+     ],
+     "models": []
+    },
+    {
+     "lesion": "268-rvot-stent",
+     "title": "Right ventricular outflow tract stent",
+     "description": "A stent holds the narrowed outflow tract open, an alternative to a shunt.",
+     "article": 268,
+     "operations": [],
+     "models": []
+    },
+    {
+     "lesion": "268-repair-valve-sparing",
+     "title": "Complete repair keeping the pulmonary valve",
+     "description": "Complete repair with the pulmonary valve ring left intact.",
+     "article": 268,
+     "operations": [
+      "tof-repair-valve-sparing"
+     ],
+     "models": []
+    },
+    {
+     "lesion": "268-repair-tap",
+     "title": "Complete repair with a transannular patch",
+     "description": "Complete repair with a transannular patch: obstruction gone, valve leaking freely.",
+     "article": 268,
+     "operations": [
+      "tof-repair-transannular"
+     ],
+     "models": []
+    },
+    {
+     "lesion": "268-pvr",
+     "title": "Pulmonary valve replacement",
+     "description": "A pulmonary valve put in years after a transannular patch.",
+     "article": 268,
+     "operations": [
+      "tof-repair-transannular"
+     ],
+     "models": []
+    },
+    {
+     "lesion": "268-conduit-coronary",
+     "title": "Repair with a conduit past an anomalous coronary artery",
+     "description": "Repair with a conduit that bridges a coronary artery crossing the outflow tract.",
+     "article": 268,
+     "operations": [],
+     "models": []
+    },
+    {
+     "lesion": "268-pa-mapcas",
+     "title": "Pulmonary atresia: lungs fed by collaterals",
+     "description": "Pulmonary atresia with the lungs fed by collateral arteries from the aorta.",
+     "article": 268,
+     "operations": [],
+     "models": []
+    },
+    {
+     "lesion": "268-conduit-atresia",
+     "title": "Repair of pulmonary atresia with a conduit",
+     "description": "Pulmonary atresia repaired: defect closed and a conduit from right ventricle to pulmonary arteries.",
+     "article": 268,
+     "operations": [],
+     "models": []
+    },
+    {
+     "lesion": "166-tga",
+     "title": "Transposition before treatment",
+     "description": "Transposition before treatment: two circuits side by side, joined only at the foramen and the duct.",
+     "article": 166,
+     "operations": [
+      "balloon-septostomy",
+      "arterial-switch"
+     ],
+     "models": []
+    },
+    {
+     "lesion": "166-tga-septostomy",
+     "title": "Transposition after septostomy",
+     "description": "Transposition after balloon septostomy: free mixing at atrial level.",
+     "article": 166,
+     "operations": [
+      "balloon-septostomy"
+     ],
+     "models": []
+    },
+    {
+     "lesion": "166-tga-switch",
+     "title": "After the arterial switch",
+     "description": "After the arterial switch: each artery on its proper ventricle.",
+     "article": 166,
+     "operations": [
+      "arterial-switch"
+     ],
+     "models": []
+    },
+    {
+     "lesion": "166-tga-atrial-switch",
+     "title": "After an atrial switch",
+     "description": "After an atrial switch: a baffle crosses the venous returns; the right ventricle pumps to the body.",
+     "article": 166,
+     "operations": [
+      "atrial-switch"
+     ],
+     "models": []
+    },
+    {
+     "lesion": "166-tga-vsd-ps",
+     "title": "Transposition with VSD and pulmonary stenosis",
+     "description": "Transposition with a septal defect and pulmonary stenosis, where the switch cannot be used.",
+     "article": 166,
+     "operations": [
+      "rastelli"
+     ],
+     "models": []
+    },
+    {
+     "lesion": "166-tga-rastelli",
+     "title": "After the Rastelli operation",
+     "description": "After the Rastelli operation: tunnel to the aorta, conduit to the lungs.",
+     "article": 166,
+     "operations": [
+      "rastelli"
+     ],
+     "models": []
+    },
+    {
+     "lesion": "419-tga-septostomy",
+     "title": "Transposition after balloon atrial septostomy",
+     "description": "Transposition after septostomy, as an example of a mixing lesion.",
+     "article": 419,
+     "operations": [
+      "balloon-septostomy"
+     ],
+     "models": []
+    },
+    {
+     "lesion": "419-arterial-switch",
+     "title": "After the arterial switch",
+     "description": "After the arterial switch, as an example of anatomical correction.",
+     "article": 419,
+     "operations": [
+      "arterial-switch"
+     ],
+     "models": []
+    },
+    {
+     "lesion": "new-transposition-of-the-great-arteries-intact",
+     "title": "Transposition, intact septum",
+     "description": "Transposition with an intact septum: the baby depends on a small foramen ovale and a closing duct.",
+     "article": 674,
+     "operations": [
+      "balloon-septostomy",
+      "arterial-switch"
+     ],
+     "models": []
+    },
+    {
+     "lesion": "new-transposition-of-the-great-arteries-septostomy",
+     "title": "After balloon septostomy",
+     "description": "After balloon septostomy the atria mix freely and the saturation rises.",
+     "article": 674,
+     "operations": [
+      "balloon-septostomy",
+      "arterial-switch"
+     ],
+     "models": []
+    },
+    {
+     "lesion": "new-transposition-of-the-great-arteries-vsd",
+     "title": "Transposition with a large VSD",
+     "description": "Transposition with a large VSD: better mixing, more lung flow, and less time before the lungs are harmed.",
+     "article": 674,
+     "operations": [
+      "arterial-switch"
+     ],
+     "models": []
+    },
+    {
+     "lesion": "new-transposition-of-the-great-arteries-vsd-ps",
+     "title": "Transposition, VSD and pulmonary stenosis",
+     "description": "Transposition with a VSD and a narrow outlet to the lungs.",
+     "article": 674,
+     "operations": [
+      "rastelli",
+      "bt-shunt"
+     ],
+     "models": []
+    },
+    {
+     "lesion": "new-transposition-of-the-great-arteries-switch",
+     "title": "After the arterial switch",
+     "description": "After the arterial switch: a circulation in series with normal saturation.",
+     "article": 674,
+     "operations": [
+      "arterial-switch"
+     ],
+     "models": []
+    },
+    {
+     "lesion": "new-transposition-of-the-great-arteries-atrial-switch",
+     "title": "After an atrial switch",
+     "description": "After a Senning or Mustard operation.",
+     "article": 674,
+     "operations": [
+      "atrial-switch"
+     ],
+     "models": []
+    },
+    {
+     "lesion": "new-transposition-of-the-great-arteries-rastelli",
+     "title": "After the Rastelli operation",
+     "description": "After the Rastelli operation.",
+     "article": 674,
+     "operations": [
+      "rastelli"
+     ],
+     "models": []
+    },
+    {
+     "lesion": "new-transposition-of-the-great-arteries-retraining",
+     "title": "Retraining the left ventricle",
+     "description": "A band and a shunt to retrain a left ventricle that has waited too long for a switch.",
+     "article": 674,
+     "operations": [
+      "pa-band",
+      "bt-shunt",
+      "arterial-switch"
+     ],
+     "models": []
+    },
+    {
+     "lesion": "new-transposition-of-the-great-arteries-cctga",
+     "title": "Congenitally corrected transposition",
+     "description": "Congenitally corrected transposition: two wrong connections that cancel out.",
+     "article": 674,
+     "operations": [],
+     "models": []
+    },
+    {
+     "lesion": "166-truncus",
+     "title": "Truncus arteriosus before repair",
+     "description": "Truncus arteriosus: one trunk from both ventricles supplies body, lungs and coronary arteries.",
+     "article": 166,
+     "operations": [],
+     "models": [
+      "mixing"
+     ]
+    },
+    {
+     "lesion": "166-truncus-repair",
+     "title": "Truncus arteriosus after repair",
+     "description": "Truncus repaired: defect closed and the pulmonary arteries moved onto a conduit.",
+     "article": 166,
+     "operations": [],
+     "models": []
+    },
+    {
+     "lesion": "new-truncus-arteriosus-unrepaired",
+     "title": "Truncus arteriosus: complete mixing",
+     "description": "Truncus arteriosus as complete mixing: body and lungs are fed from one trunk with the same blood at the same pressure.",
+     "article": 679,
+     "operations": [],
+     "models": [
+      "mixing"
+     ]
+    },
+    {
+     "lesion": "new-truncus-arteriosus-regurgitation",
+     "title": "Truncus with a leaking truncal valve",
+     "description": "Truncus with a leaking truncal valve: in diastole blood runs off to the lungs and back into the ventricles.",
+     "article": 679,
+     "operations": [],
+     "models": [
+      "mixing"
+     ]
+    },
+    {
+     "lesion": "new-truncus-arteriosus-repair",
+     "title": "After repair of truncus arteriosus",
+     "description": "Truncus after repair: the trunk becomes the aorta and a valved conduit feeds the pulmonary arteries.",
+     "article": 679,
+     "operations": [],
+     "models": []
+    },
+    {
+     "lesion": "166-tapvr-supracardiac",
+     "title": "TAPVR: supracardiac",
+     "description": "All pulmonary veins drain upward to the superior vena cava; the body is fed across the atrial septum.",
+     "article": 166,
+     "operations": [],
+     "models": []
+    },
+    {
+     "lesion": "166-tapvr-infracardiac",
+     "title": "TAPVR: infracardiac, obstructed",
+     "description": "All pulmonary veins drain below the diaphragm through an obstructed channel.",
+     "article": 166,
+     "operations": [],
+     "models": []
+    },
+    {
+     "lesion": "166-tapvr-repair",
+     "title": "TAPVR after repair",
+     "description": "The pulmonary venous confluence joined to the left atrium.",
+     "article": 166,
+     "operations": [],
+     "models": []
+    },
+    {
+     "lesion": "new-total-anomalous-pulmonary-venous-return-supracardiac",
+     "title": "Supracardiac TAPVR",
+     "description": "Supracardiac TAPVR: the veins drain up a vertical vein, and every chamber holds the same mixture.",
+     "article": 681,
+     "operations": [],
+     "models": [
+      "mixing"
+     ]
+    },
+    {
+     "lesion": "new-total-anomalous-pulmonary-venous-return-cardiac",
+     "title": "Cardiac TAPVR",
+     "description": "Cardiac TAPVR: the veins open into the coronary sinus and so into the right atrium.",
+     "article": 681,
+     "operations": [],
+     "models": [
+      "mixing"
+     ]
+    },
+    {
+     "lesion": "new-total-anomalous-pulmonary-venous-return-infracardiac",
+     "title": "Obstructed infracardiac TAPVR",
+     "description": "Infracardiac TAPVR: the veins drain below the diaphragm through a narrow route and blood dams back into the lungs.",
+     "article": 681,
+     "operations": [],
+     "models": []
+    },
+    {
+     "lesion": "new-total-anomalous-pulmonary-venous-return-repair",
+     "title": "TAPVR after repair",
+     "description": "TAPVR after repair: the confluence opened into the left atrium, a normal circulation.",
+     "article": 681,
+     "operations": [],
+     "models": []
+    },
+    {
+     "lesion": "166-ebstein",
+     "title": "Severe Ebstein anomaly, newborn",
+     "description": "Severe Ebstein anomaly in a newborn: a displaced, leaking tricuspid valve and a right-to-left atrial shunt.",
+     "article": 166,
+     "operations": [],
+     "models": []
+    },
+    {
+     "lesion": "new-ebstein-anomaly-child",
+     "title": "Ebstein anomaly, older child",
+     "description": "Ebstein anomaly in an older child: the valve opens low and leaks, and some venous blood crosses the atrial septum.",
+     "article": 678,
+     "operations": [],
+     "models": []
+    },
+    {
+     "lesion": "new-ebstein-anomaly-circular-shunt",
+     "title": "The circular shunt",
+     "description": "The circular shunt of severe neonatal Ebstein anomaly: blood loops from aorta to duct to right heart and back, perfusing nothing.",
+     "article": 678,
+     "operations": [],
+     "models": []
+    },
+    {
+     "lesion": "new-ebstein-anomaly-glenn",
+     "title": "One-and-a-half ventricle repair",
+     "description": "One-and-a-half ventricle repair: a Glenn takes the upper body's blood, and the right ventricle pumps only the lower body's return.",
+     "article": 678,
+     "operations": [
+      "glenn"
+     ],
+     "models": []
+    }
+   ]
+  },
+  {
+   "id": "duct-dependent",
+   "title": "Duct-dependent lesions",
+   "description": "The lungs or the body are supplied through the ductus arteriosus, and the baby collapses when it closes.",
+   "entries": [
+    {
+     "lesion": "419-mixing",
+     "title": "Pulmonary atresia with intact septum: all blood mixes in the left heart",
+     "description": "Pulmonary atresia with intact septum: the lungs are fed only by the duct, and all blood mixes in the left heart.",
+     "article": 419,
+     "operations": [
+      "bt-shunt",
+      "ductal-stent"
+     ],
+     "models": [
+      "duct-pulmonary",
+      "mixing"
+     ]
+    },
+    {
+     "lesion": "419-bt-shunt",
+     "title": "Blalock-Taussig-Thomas shunt",
+     "description": "The duct replaced by a shunt from the innominate artery.",
+     "article": 419,
+     "operations": [
+      "bt-shunt"
+     ],
+     "models": [
+      "mixing"
+     ]
+    },
+    {
+     "lesion": "419-ductal-stent",
+     "title": "Ductal stent",
+     "description": "The duct held open with a stent.",
+     "article": 419,
+     "operations": [
+      "ductal-stent"
+     ],
+     "models": [
+      "mixing"
+     ]
+    },
+    {
+     "lesion": "166-paivs",
+     "title": "Pulmonary atresia, intact septum",
+     "description": "Pulmonary atresia with intact septum: a small, high-pressure right ventricle with no outlet.",
+     "article": 166,
+     "operations": [
+      "bt-shunt",
+      "ductal-stent"
+     ],
+     "models": []
+    },
+    {
+     "lesion": "268-pa-duct",
+     "title": "Pulmonary atresia: lungs fed by the duct",
+     "description": "Tetralogy with pulmonary atresia: the lungs are fed by the duct.",
+     "article": 268,
+     "operations": [
+      "ductal-stent",
+      "central-shunt",
+      "bt-shunt"
+     ],
+     "models": [
+      "duct-pulmonary",
+      "mixing"
+     ]
+    },
+    {
+     "lesion": "268-ductal-stent",
+     "title": "Ductal stent",
+     "description": "The same heart with a stent holding the duct open.",
+     "article": 268,
+     "operations": [
+      "ductal-stent"
+     ],
+     "models": [
+      "mixing"
+     ]
+    },
+    {
+     "lesion": "419-duct-systemic",
+     "title": "Critical coarctation: the duct supplies the lower body",
+     "description": "Critical coarctation: the duct supplies the lower body.",
+     "article": 419,
+     "operations": [
+      "coarctation-repair"
+     ],
+     "models": [
+      "duct-coarctation"
+     ]
+    },
+    {
+     "lesion": "new-coarctation-of-the-aorta-duct-open",
+     "title": "Critical coarctation, duct open",
+     "description": "Critical coarctation with the duct open: feet perfused but less saturated than the right hand.",
+     "article": 675,
+     "operations": [
+      "coarctation-repair"
+     ],
+     "models": [
+      "duct-coarctation"
+     ]
+    },
+    {
+     "lesion": "new-coarctation-of-the-aorta-duct-closed",
+     "title": "Critical coarctation, duct closed",
+     "description": "The duct has closed: only a trickle reaches the lower body and the left ventricle fails.",
+     "article": 675,
+     "operations": [
+      "coarctation-repair"
+     ],
+     "models": [
+      "duct-coarctation"
+     ]
+    },
+    {
+     "lesion": "new-coarctation-of-the-aorta-repaired",
+     "title": "After repair",
+     "description": "After repair: one open aorta, equal pulses and saturations in arm and leg.",
+     "article": 675,
+     "operations": [
+      "coarctation-repair"
+     ],
+     "models": []
+    },
+    {
+     "lesion": "279-critical-as",
+     "title": "Critical aortic stenosis in a newborn",
+     "description": "Critical aortic stenosis in a newborn: the right ventricle supplies the body through the duct.",
+     "article": 279,
+     "operations": [],
+     "models": []
+    },
+    {
+     "lesion": "new-ebstein-anomaly-newborn",
+     "title": "Severe Ebstein anomaly, first days",
+     "description": "Severe Ebstein anomaly in the first days: the right ventricle cannot open the pulmonary valve and the lungs are fed through the duct.",
+     "article": 678,
+     "operations": [],
+     "models": []
+    },
+    {
+     "lesion": "new-pulmonary-atresia-with-intact-ventricular-septum-unrepaired",
+     "title": "Before treatment, duct open",
+     "description": "Pulmonary atresia with intact septum before treatment: the lungs fill backwards through the duct, and the sealed right ventricle is at high pressure.",
+     "article": 682,
+     "operations": [
+      "ductal-stent",
+      "bt-shunt"
+     ],
+     "models": [
+      "duct-pulmonary",
+      "mixing"
+     ]
+    },
+    {
+     "lesion": "new-pulmonary-atresia-with-intact-ventricular-septum-valvotomy",
+     "title": "After perforation, balloon and ductal stent",
+     "description": "After the valve is perforated and ballooned: the right ventricle ejects, and a stented duct makes up the lung flow while it grows.",
+     "article": 682,
+     "operations": [
+      "ductal-stent"
+     ],
+     "models": []
+    },
+    {
+     "lesion": "new-pulmonary-valve-stenosis-critical",
+     "title": "Critical pulmonary stenosis, duct open",
+     "description": "Critical pulmonary stenosis in a newborn: a pinhole valve, venous blood crossing the foramen ovale, and the lungs fed through the duct.",
+     "article": 683,
+     "operations": [
+      "balloon-pulmonary-valvuloplasty"
+     ],
+     "models": [
+      "duct-pulmonary",
+      "mixing"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "single-ventricle",
+   "title": "Single ventricle",
+   "description": "One ventricle supplies both circulations; three stages lead to the Fontan circulation.",
+   "entries": [
+    {
+     "lesion": "253-fetal",
+     "title": "Hypoplastic left heart syndrome before birth",
+     "description": "Hypoplastic left heart syndrome before birth: the right ventricle does all the work and the fetus is well.",
+     "article": 253,
+     "operations": [],
+     "models": []
+    },
+    {
+     "lesion": "253-newborn",
+     "title": "Hypoplastic left heart syndrome after birth",
+     "description": "After birth: one ventricle, two parallel circulations, and the body supplied through the duct.",
+     "article": 253,
+     "operations": [
+      "norwood",
+      "sano",
+      "hybrid"
+     ],
+     "models": [
+      "duct-systemic",
+      "mixing"
+     ]
+    },
+    {
+     "lesion": "253-norwood-bt",
+     "title": "Norwood operation with a BTT shunt",
+     "description": "Norwood operation with a shunt from the innominate artery.",
+     "article": 253,
+     "operations": [
+      "norwood",
+      "bt-shunt",
+      "glenn"
+     ],
+     "models": [
+      "mixing"
+     ]
+    },
+    {
+     "lesion": "253-norwood-sano",
+     "title": "Norwood operation with a Sano conduit",
+     "description": "Norwood operation with a conduit from the right ventricle.",
+     "article": 253,
+     "operations": [
+      "norwood",
+      "sano",
+      "glenn"
+     ],
+     "models": [
+      "mixing"
+     ]
+    },
+    {
+     "lesion": "253-hybrid",
+     "title": "Hybrid stage 1",
+     "description": "Hybrid stage 1: branch pulmonary artery bands, a ductal stent and a septostomy.",
+     "article": 253,
+     "operations": [
+      "hybrid"
+     ],
+     "models": [
+      "mixing"
+     ]
+    },
+    {
+     "lesion": "253-glenn",
+     "title": "After the bidirectional Glenn (stage 2)",
+     "description": "Stage 2: the superior vena cava joined to the pulmonary artery.",
+     "article": 253,
+     "operations": [
+      "glenn"
+     ],
+     "models": [
+      "mixing"
+     ]
+    },
+    {
+     "lesion": "253-fontan",
+     "title": "After the Fontan (stage 3)",
+     "description": "Stage 3: all venous blood flows to the lungs without a pump.",
+     "article": 253,
+     "operations": [
+      "fontan-fenestrated"
+     ],
+     "models": []
+    },
+    {
+     "lesion": "419-hlhs",
+     "title": "Hypoplastic left heart syndrome before surgery",
+     "description": "Hypoplastic left heart syndrome before surgery, as the example of duct-dependent body flow.",
+     "article": 419,
+     "operations": [
+      "norwood",
+      "hybrid"
+     ],
+     "models": [
+      "duct-systemic"
+     ]
+    },
+    {
+     "lesion": "419-norwood",
+     "title": "Stage 1: Norwood operation with a Blalock-Taussig-Thomas shunt",
+     "description": "Stage 1 as an example of palliation.",
+     "article": 419,
+     "operations": [
+      "norwood"
+     ],
+     "models": [
+      "mixing"
+     ]
+    },
+    {
+     "lesion": "419-glenn",
+     "title": "Stage 2: bidirectional Glenn",
+     "description": "Stage 2.",
+     "article": 419,
+     "operations": [
+      "glenn"
+     ],
+     "models": [
+      "mixing"
+     ]
+    },
+    {
+     "lesion": "419-fontan",
+     "title": "Stage 3: Fontan completion",
+     "description": "Stage 3.",
+     "article": 419,
+     "operations": [
+      "fontan-fenestrated"
+     ],
+     "models": []
+    },
+    {
+     "lesion": "166-tricuspid-atresia",
+     "title": "Tricuspid atresia before surgery",
+     "description": "Tricuspid atresia: all venous blood crosses the atrial septum and mixes in the left heart.",
+     "article": 166,
+     "operations": [
+      "bt-shunt"
+     ],
+     "models": [
+      "mixing"
+     ]
+    },
+    {
+     "lesion": "166-ta-shunt",
+     "title": "Tricuspid atresia: shunt",
+     "description": "Tricuspid atresia with a shunt adding lung flow.",
+     "article": 166,
+     "operations": [
+      "bt-shunt"
+     ],
+     "models": [
+      "mixing"
+     ]
+    },
+    {
+     "lesion": "166-ta-glenn",
+     "title": "Tricuspid atresia: Glenn",
+     "description": "Tricuspid atresia after the Glenn.",
+     "article": 166,
+     "operations": [
+      "glenn"
+     ],
+     "models": [
+      "mixing"
+     ]
+    },
+    {
+     "lesion": "166-ta-fontan",
+     "title": "Tricuspid atresia: Fontan",
+     "description": "Tricuspid atresia after the Fontan.",
+     "article": 166,
+     "operations": [
+      "fontan-fenestrated"
+     ],
+     "models": []
+    },
+    {
+     "lesion": "new-single-ventricle-and-fontan-circulation-band",
+     "title": "Too much lung flow: pulmonary artery band",
+     "description": "Too much lung flow: a band on the pulmonary trunk.",
+     "article": 676,
+     "operations": [
+      "pa-band"
+     ],
+     "models": [
+      "mixing"
+     ]
+    },
+    {
+     "lesion": "new-single-ventricle-and-fontan-circulation-shunt",
+     "title": "Too little lung flow: systemic-to-pulmonary shunt",
+     "description": "Too little lung flow: a systemic-to-pulmonary shunt.",
+     "article": 676,
+     "operations": [
+      "bt-shunt",
+      "glenn"
+     ],
+     "models": [
+      "mixing"
+     ]
+    },
+    {
+     "lesion": "new-single-ventricle-and-fontan-circulation-norwood",
+     "title": "Obstructed systemic outflow: Norwood",
+     "description": "Obstructed outflow to the body: a Norwood reconstruction.",
+     "article": 676,
+     "operations": [
+      "norwood"
+     ],
+     "models": [
+      "mixing"
+     ]
+    },
+    {
+     "lesion": "new-single-ventricle-and-fontan-circulation-glenn",
+     "title": "Stage 2: bidirectional Glenn",
+     "description": "Stage 2: bidirectional Glenn, with typical pressures.",
+     "article": 676,
+     "operations": [
+      "glenn",
+      "fontan",
+      "fontan-fenestrated"
+     ],
+     "models": [
+      "mixing"
+     ]
+    },
+    {
+     "lesion": "new-single-ventricle-and-fontan-circulation-kawashima",
+     "title": "Kawashima operation",
+     "description": "Kawashima operation: with an interrupted inferior vena cava, a Glenn sends all but liver blood to the lungs.",
+     "article": 676,
+     "operations": [
+      "kawashima"
+     ],
+     "models": [
+      "mixing"
+     ]
+    },
+    {
+     "lesion": "new-single-ventricle-and-fontan-circulation-fontan-fenestrated",
+     "title": "Stage 3: Fontan with a fenestration",
+     "description": "Stage 3 with a fenestration: a small hole trades some saturation for output.",
+     "article": 676,
+     "operations": [
+      "fontan-fenestrated"
+     ],
+     "models": []
+    },
+    {
+     "lesion": "new-single-ventricle-and-fontan-circulation-fontan",
+     "title": "Fontan without a fenestration",
+     "description": "Fontan without a fenestration: a circulation in series with no second pump.",
+     "article": 676,
+     "operations": [
+      "fontan"
+     ],
+     "models": []
+    },
+    {
+     "lesion": "555-left-azygos",
+     "title": "Interrupted IVC, azygos continuation",
+     "description": "Left isomerism: the inferior vena cava is interrupted and lower-body blood returns through the azygos vein.",
+     "article": 555,
+     "operations": [
+      "kawashima"
+     ],
+     "models": []
+    },
+    {
+     "lesion": "555-kawashima",
+     "title": "After the Kawashima operation",
+     "description": "After the Kawashima operation: only liver blood still bypasses the lungs.",
+     "article": 555,
+     "operations": [
+      "kawashima"
+     ],
+     "models": [
+      "mixing"
+     ]
+    },
+    {
+     "lesion": "555-kawashima-completed",
+     "title": "Hepatic veins added to the circuit",
+     "description": "The hepatic veins added to the circuit, completing the Fontan circulation.",
+     "article": 555,
+     "operations": [
+      "kawashima",
+      "fontan"
+     ],
+     "models": []
+    },
+    {
+     "lesion": "555-right-isomerism",
+     "title": "Right isomerism: a typical newborn",
+     "description": "Right isomerism in a typical newborn: common valve, pulmonary atresia, obstructed pulmonary veins.",
+     "article": 555,
+     "operations": [
+      "bt-shunt"
+     ],
+     "models": []
+    },
+    {
+     "lesion": "555-right-stage1",
+     "title": "After vein repair and a shunt",
+     "description": "The same heart after the veins are repaired and a shunt placed.",
+     "article": 555,
+     "operations": [
+      "bt-shunt"
+     ],
+     "models": [
+      "mixing"
+     ]
+    },
+    {
+     "lesion": "new-tricuspid-atresia-type-ib",
+     "title": "Type Ib: too little lung flow",
+     "description": "Tricuspid atresia with a narrow outlet to the lungs (type Ib): too little lung flow.",
+     "article": 680,
+     "operations": [
+      "bt-shunt"
+     ],
+     "models": [
+      "mixing"
+     ]
+    },
+    {
+     "lesion": "new-tricuspid-atresia-shunt",
+     "title": "Type Ib after a shunt",
+     "description": "Type Ib after a shunt from the innominate artery.",
+     "article": 680,
+     "operations": [
+      "bt-shunt",
+      "glenn"
+     ],
+     "models": [
+      "mixing"
+     ]
+    },
+    {
+     "lesion": "new-tricuspid-atresia-type-iic",
+     "title": "Type IIc: too much lung flow",
+     "description": "Tricuspid atresia with transposed arteries (type IIc): the lungs are flooded.",
+     "article": 680,
+     "operations": [
+      "pa-band"
+     ],
+     "models": [
+      "mixing"
+     ]
+    },
+    {
+     "lesion": "new-tricuspid-atresia-band",
+     "title": "Type IIc after a band",
+     "description": "Type IIc after a band on the pulmonary trunk.",
+     "article": 680,
+     "operations": [
+      "pa-band",
+      "glenn"
+     ],
+     "models": [
+      "mixing"
+     ]
+    },
+    {
+     "lesion": "new-tricuspid-atresia-glenn",
+     "title": "After the Glenn",
+     "description": "Tricuspid atresia after the Glenn: upper-body blood reaches the lungs without a pump.",
+     "article": 680,
+     "operations": [
+      "glenn"
+     ],
+     "models": [
+      "mixing"
+     ]
+    },
+    {
+     "lesion": "new-tricuspid-atresia-fontan",
+     "title": "After the Fontan",
+     "description": "Tricuspid atresia after the Fontan, with a fenestration.",
+     "article": 680,
+     "operations": [
+      "fontan-fenestrated"
+     ],
+     "models": []
+    },
+    {
+     "lesion": "new-pulmonary-atresia-with-intact-ventricular-septum-shunt",
+     "title": "Single-ventricle route, stage 1: shunt",
+     "description": "Pulmonary atresia with intact septum on the single-ventricle route: the valve is left shut and a shunt replaces the duct.",
+     "article": 682,
+     "operations": [
+      "bt-shunt",
+      "glenn"
+     ],
+     "models": [
+      "mixing"
+     ]
+    },
+    {
+     "lesion": "new-pulmonary-atresia-with-intact-ventricular-septum-one-and-a-half",
+     "title": "One-and-a-half ventricle repair",
+     "description": "One-and-a-half ventricle repair: a Glenn for the upper body, the small right ventricle for the lower.",
+     "article": 682,
+     "operations": [
+      "glenn"
+     ],
+     "models": []
+    },
+    {
+     "lesion": "new-pulmonary-atresia-with-intact-ventricular-septum-fontan",
+     "title": "Single-ventricle route, completed: Fontan",
+     "description": "Pulmonary atresia with intact septum after the Fontan: both venae cavae drain to the lungs without a pump.",
+     "article": 682,
+     "operations": [
+      "glenn",
+      "fontan"
+     ],
+     "models": []
+    },
+    {
+     "lesion": "new-ebstein-anomaly-starnes",
+     "title": "After the Starnes operation",
+     "description": "The Starnes operation for severe Ebstein anomaly: the tricuspid opening patched, the septum removed and a shunt placed.",
+     "article": 678,
+     "operations": [
+      "bt-shunt"
+     ],
+     "models": [
+      "mixing"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "acquired-other",
+   "title": "Acquired and other",
+   "description": "Valve disease, its operations, and pulmonary hypertension.",
+   "entries": [
+    {
+     "lesion": "279-aortic-stenosis",
+     "title": "Severe aortic valve stenosis",
+     "description": "Severe aortic valve stenosis: a large pressure drop across the valve and a thick left ventricle.",
+     "article": 279,
+     "operations": [
+      "ross"
+     ],
+     "models": []
+    },
+    {
+     "lesion": "279-after-balloon",
+     "title": "After balloon aortic valvuloplasty",
+     "description": "After balloon valvuloplasty: the gradient reduced, not abolished.",
+     "article": 279,
+     "operations": [],
+     "models": []
+    },
+    {
+     "lesion": "279-ross",
+     "title": "After the Ross operation",
+     "description": "The Ross operation: the child's own pulmonary valve in the aortic position, a donor valve in its place.",
+     "article": 279,
+     "operations": [
+      "ross"
+     ],
+     "models": []
+    },
+    {
+     "lesion": "279-ross-konno",
+     "title": "Ross-Konno operation",
+     "description": "Ross-Konno: the same with the outflow below the valve widened.",
+     "article": 279,
+     "operations": [
+      "ross"
+     ],
+     "models": []
+    },
+    {
+     "lesion": "279-mechanical-valve",
+     "title": "Mechanical aortic valve",
+     "description": "A mechanical aortic valve: durable, fixed in size, and needing anticoagulation.",
+     "article": 279,
+     "operations": [
+      "ross"
+     ],
+     "models": []
+    },
+    {
+     "lesion": "new-pulmonary-valve-stenosis-severe",
+     "title": "Severe pulmonary valve stenosis",
+     "description": "Severe pulmonary valve stenosis: the right ventricle works at nearly the left ventricle's pressure and its wall thickens; the child is pink.",
+     "article": 683,
+     "operations": [
+      "balloon-pulmonary-valvuloplasty"
+     ],
+     "models": []
+    },
+    {
+     "lesion": "new-pulmonary-valve-stenosis-after-balloon",
+     "title": "After balloon valvuloplasty",
+     "description": "After balloon valvuloplasty: a small gradient and a small leak, and a wall that thins over months.",
+     "article": 683,
+     "operations": [
+      "balloon-pulmonary-valvuloplasty"
+     ],
+     "models": []
+    },
+    {
+     "lesion": "535-pphn",
+     "title": "PPHN: blood bypasses the lungs",
+     "description": "Persistent pulmonary hypertension of the newborn: blood bypasses the lungs through the fetal channels.",
+     "article": 535,
+     "operations": [],
+     "models": []
+    },
+    {
+     "lesion": "535-potts",
+     "title": "Potts shunt",
+     "description": "A Potts shunt: a connection from the pulmonary artery to the descending aorta offloads the right ventricle.",
+     "article": 535,
+     "operations": [],
+     "models": []
+    }
+   ]
+  }
+ ]
+}

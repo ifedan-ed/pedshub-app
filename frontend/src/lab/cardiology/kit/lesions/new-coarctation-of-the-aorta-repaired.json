@@ -1,0 +1,83 @@
+{
+ "format": 1,
+ "name": "new-coarctation-of-the-aorta-repaired",
+ "article": 675,
+ "title": "After repair",
+ "alt": "Schematic of the circulation after surgical repair of coarctation of the aorta. The narrowed segment has been cut out and the descending aorta sewn to the arch, shown as a suture line where the arch meets the descending aorta; the duct has been tied and divided and is drawn dashed. The circulation is normal: oxygen-poor blood (about 70%) passes from the right heart to the lungs, and oxygen-rich blood (about 98%) from the left ventricle (100/8 mmHg) through an unobstructed aorta (100/60) to both the upper and the lower body, so that arm and leg pulses and pressures are equal. Values are typical normal values.",
+ "caption": "After repair the left ventricle supplies the whole body through an open aorta; pulses, pressures and saturations are equal in arm and leg. Typical normal values.",
+ "values": {
+  "SVC": {
+   "sat": 70,
+   "note": "Blood returning from the upper body has given up oxygen to the tissues, so it comes back about 70% saturated."
+  },
+  "IVC": {
+   "sat": 70,
+   "note": "Blood returning from the lower body, which is now well perfused, at a normal venous saturation of about 70%."
+  },
+  "RA": {
+   "sat": 70,
+   "p": "m 3",
+   "note": "Right atrial pressure is low and its blood venous, as in a normal heart; the repair leaves no shunt."
+  },
+  "RV": {
+   "sat": 70,
+   "p": "25/3",
+   "note": "The right ventricle now pumps only to the lungs, at low pressure. It no longer supplies the lower body through the duct."
+  },
+  "PA": {
+   "sat": 70,
+   "p": "25/10",
+   "note": "Pulmonary artery pressure is normal. In the collapsed newborn it was high, because the failing left ventricle congested the lungs."
+  },
+  "PVs": {
+   "sat": 98,
+   "note": "Blood leaving the lungs is fully oxygenated."
+  },
+  "LA": {
+   "sat": 98,
+   "p": "m 8",
+   "note": "Left atrial pressure is back to normal. Before repair the failing left ventricle raised it, and the lungs became congested and wet."
+  },
+  "LV": {
+   "sat": 98,
+   "p": "100/8",
+   "note": "With the obstruction removed the left ventricle works at a normal pressure. A ventricle that had failed against the coarctation recovers once the obstruction is gone."
+  },
+  "Ao": {
+   "sat": 98,
+   "p": "100/60",
+   "note": "The left ventricle supplies the whole body through an open aorta, so pulses, pressures and saturations are equal in arm and leg. The repair is made of the child's own aorta, so it grows."
+  }
+ },
+ "features": [
+  {
+   "kind": "pda",
+   "id": "duct",
+   "closure": "ligation",
+   "size": "large",
+   "label": "Duct tied",
+   "note": "The duct is tied and divided at the operation. All ductal tissue is removed with the narrow segment, because ductal tissue left in the aortic wall can go on contracting and scarring and is the usual cause of a narrowing that returns."
+  },
+  {
+   "kind": "suture",
+   "at": [
+    312,
+    79,
+    "h"
+   ],
+   "width": 26
+  },
+  {
+   "kind": "note",
+   "text": "Suture line",
+   "at": [
+    318,
+    56
+   ],
+   "anchor": "start"
+  }
+ ],
+ "sources": [
+  "Normal values: Fuhrman & Zimmerman's Pediatric Critical Care, 6th ed., Fig. 30.1"
+ ]
+}

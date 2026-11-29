@@ -1,0 +1,38 @@
+{
+ "format": 1,
+ "name": "lab-arterial-switch-1",
+ "based_on": "new-transposition-of-the-great-arteries-septostomy",
+ "title": "Arterial switch: ductus divided",
+ "alt": "Schematic of transposition of the great arteries at the start of the arterial switch operation, on cardiopulmonary bypass. The ductus arteriosus has been tied at both ends and divided. The aorta still rises from the right ventricle and the pulmonary artery from the left ventricle, and the septostomy opening is still present. No aortic saturation is printed because the bypass machine is supplying the body.",
+ "blood": {
+  "Ao": "mixed",
+  "PA": "mixed",
+  "RA": "mixed",
+  "RV": "mixed",
+  "LA": "mixed",
+  "LV": "mixed"
+ },
+ "features": [
+  {
+   "kind": "tga",
+   "id": "transposition",
+   "note": "Transposition: the two great arteries have exchanged places, so the aorta rises from the right ventricle and the pulmonary artery from the left. Body and lungs become two separate loops in parallel, and the body receives only the oxygen that crosses between them."
+  },
+  {
+   "kind": "asd",
+   "id": "septostomy",
+   "type": "secundum",
+   "size": "large",
+   "flow": "both",
+   "created": "septostomy",
+   "label": "BAS",
+   "note": "Balloon atrial septostomy (BAS): a balloon pulled sharply from the left atrium to the right tears the flap of the foramen ovale. The wide hole has no flap to close it, so blood washes both ways with each beat and breath and the exchange between the circuits rises."
+  },
+  {
+   "kind": "pda",
+   "id": "ductus-divided",
+   "closure": "ligation",
+   "note": "The ductus is tied at both ends and divided. It is no longer needed once the arteries are exchanged, and dividing it frees the pulmonary arteries to be moved forward."
+  }
+ ]
+}

@@ -1,0 +1,22 @@
+{
+ "format": 1,
+ "name": "268-ductal-stent",
+ "article": 268,
+ "extends": "268-pa-duct",
+ "drop": [
+  "duct"
+ ],
+ "title": "Ductal stent",
+ "alt": "Schematic of tetralogy of Fallot with pulmonary atresia after a stent has been placed in the ductus arteriosus through a catheter. The metal mesh holds the duct open without prostaglandin, so mixed blood keeps flowing from the aorta into the pulmonary arteries. Nothing else has changed: aortic saturation stays at a typical 75 to 85%.",
+ "features": [
+  {
+   "kind": "pda",
+   "id": "stent",
+   "flow": "LR",
+   "size": "moderate",
+   "blood": "mixed",
+   "stent": true,
+   "note": "A metal stent placed by catheter holds the baby's own duct open, so prostaglandin can be stopped. The circulation is the same as with a surgical shunt: aortic blood reaches the lungs through a fixed tube, in diastole as well as systole, and antiplatelet treatment is needed to keep it from clotting."
+  }
+ ]
+}

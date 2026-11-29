@@ -1,0 +1,68 @@
+{
+ "format": 1,
+ "name": "new-single-ventricle-and-fontan-circulation-norwood",
+ "article": 676,
+ "title": "Obstructed systemic outflow: Norwood",
+ "alt": "Schematic of a single right ventricle with no usable outflow to the body (hypoplastic left heart syndrome) after a Norwood operation; saturations are typical values. The pulmonary trunk has been cut away from the branch pulmonary arteries and joined to the small native aorta and a patched arch to make a new aorta, so the right ventricle pumps straight to the body. The atrial septum has been removed, so oxygen-rich blood from the pulmonary veins (98%) mixes with oxygen-poor blood from the venae cavae (about 55%) in the right atrium. The lungs are supplied only by a small tube from the innominate artery to the right pulmonary artery. Aortic saturation is about 80%.",
+ "blood": {
+  "RA": "mixed",
+  "RV": "mixed",
+  "PA": "mixed",
+  "Ao": "mixed",
+  "LA": "arterial",
+  "LV": "arterial"
+ },
+ "values": {
+  "SVC": {
+   "sat": 55,
+   "note": "Blood returning from the head and arms is about 25 points below the arterial saturation, which is roughly what the tissues extract when the output is adequate. With 80% in the aorta, that gives about 55%."
+  },
+  "IVC": {
+   "sat": 55,
+   "note": "Blood returning from the lower body is about 25 points below the arterial saturation, which is roughly what the tissues extract when the output is adequate. With 80% in the aorta, that gives about 55%."
+  },
+  "PVs": {
+   "sat": 98,
+   "note": "Blood leaving the lungs is fully oxygenated, about 98%, whatever the heart defect. The low saturation in the aorta comes from mixing inside the heart, not from the lungs."
+  },
+  "Ao": {
+   "sat": 80,
+   "note": "The right ventricle pumps one mixture into the new aorta, and the shunt takes part of it on to the lungs. About 80% lies in the target range of 75 to 85%; a saturation in the 90s would mean too much flow to the lungs and too little to the body."
+  }
+ },
+ "features": [
+  {
+   "kind": "norwood",
+   "id": "norwood",
+   "note": "Norwood operation: the pulmonary trunk is cut from the branch pulmonary arteries and joined to the small aorta and a patched arch to make a new aorta (neo-aorta), giving the right ventricle a wide outlet to the body. The atrial septum is cut out so that lung blood can cross freely."
+  },
+  {
+   "kind": "bt_shunt",
+   "id": "bt-shunt",
+   "label": "BTT shunt",
+   "note": "Blalock-Taussig-Thomas (BTT) shunt: a small tube from the innominate artery to the right pulmonary artery. The Norwood disconnects the pulmonary arteries from the heart, so this tube is the lungs' only supply. It also drains the aorta in diastole, which lowers coronary filling pressure."
+  },
+  {
+   "kind": "atresia",
+   "id": "mitral-atresia",
+   "at": "mitral",
+   "note": "Mitral atresia: the valve between the left atrium and the left ventricle never formed an opening. Blood returning from the lungs cannot enter the left ventricle and must cross to the right atrium, where it mixes with blood from the body."
+  },
+  {
+   "kind": "atresia",
+   "id": "aortic-atresia",
+   "at": "aortic",
+   "note": "Aortic atresia: the aortic valve never formed an opening, so the left ventricle has no outlet and the ascending aorta is thread-like. Before the operation the body was supplied only through the duct, and the baby went into shock if it narrowed."
+  },
+  {
+   "kind": "hypoplasia",
+   "id": "small-lv",
+   "of": "LV",
+   "factor": 0.45,
+   "note": "Hypoplastic (very small) left ventricle: no operation can enlarge it, so the right ventricle is the only pump. A right ventricle is thinner and less suited to pumping at systemic pressure for decades, which is why these children have more late complications."
+  }
+ ],
+ "sources": [
+  "Arterial saturation 75-85% after any first-stage palliation (Common Cardiac Issues in Pediatrics, AAP 2019, ch. 19); band tightened to a saturation not usually below 80% (Stark & de Leval 3e, ch. 17); systemic venous saturation 20-25 points below arterial (Feinstein et al., JACC 2012); pulmonary veins 98% (kit normal set, Fuhrman & Zimmerman Fig. 30.1)."
+ ]
+}

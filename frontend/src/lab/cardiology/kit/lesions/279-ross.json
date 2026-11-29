@@ -1,0 +1,103 @@
+{
+ "format": 1,
+ "name": "279-ross",
+ "article": 279,
+ "extends": "normal",
+ "title": "After the Ross operation",
+ "alt": "Schematic of the heart after the Ross operation. The diseased aortic valve and root have been removed. The patient's own pulmonary valve and root, the autograft, now stand in the aortic position between two suture lines, with the two coronary arteries sewn back into it as buttons. In the pulmonary position a donor valved tube, the homograft, joins the right ventricle to the pulmonary artery. The circulation is normal: oxygen-poor blood (70%) passes from the right ventricle through the homograft to the lungs, and oxygen-rich blood (98%) passes from the left ventricle through the autograft to the aorta at 100/60 mmHg. Values are typical.",
+ "features": [
+  {
+   "kind": "arterial_switch",
+   "id": "lines",
+   "note": "Suture lines on both trunks, and the two coronary arteries sewn into the new aortic root as buttons. The root between them is the autograft, the patient's own pulmonary valve; a coronary artery kinked or stretched in the transfer starves heart muscle of blood."
+  },
+  {
+   "kind": "suture",
+   "id": "proximal",
+   "at": [
+    235,
+    346
+   ]
+  },
+  {
+   "kind": "root_graft",
+   "id": "homograft",
+   "at": "pulmonary",
+   "note": "Homograft: a pulmonary valve and artery from a human donor, bridging the gap left where the patient's own pulmonary valve was taken. It is not living tissue, so it does not grow and in time calcifies and must be replaced; on the low-pressure side that is tolerated for years."
+  }
+ ],
+ "notes": [
+  {
+   "text": "Homograft",
+   "at": [
+    142,
+    300
+   ],
+   "anchor": "middle",
+   "rot": -90,
+   "on_blood": true,
+   "bold": true
+  },
+  {
+   "text": "Autograft",
+   "at": [
+    263,
+    316
+   ],
+   "anchor": "middle",
+   "rot": -90,
+   "on_blood": true,
+   "bold": true
+  },
+  {
+   "text": "Coronaries",
+   "at": [
+    268,
+    264
+   ],
+   "anchor": "start",
+   "on_blood": true
+  }
+ ],
+ "values": {
+  "RA": {
+   "sat": 70,
+   "p": "",
+   "note": "Blood returning from the body, about 70% saturated as in a normal heart. The Ross operation leaves no shunt, so nothing is added to it."
+  },
+  "LA": {
+   "sat": 98,
+   "p": "",
+   "note": "Fully oxygenated blood from the lungs, as in a normal heart; the operation changes the two outflow valves, not the path the blood takes."
+  },
+  "LV": {
+   "sat": 98,
+   "p": "100/8",
+   "note": "With the patient's own pulmonary valve in the aortic position there is no gradient across the outflow, so the left ventricle works at a normal pressure, equal in systole to the aorta's."
+  },
+  "Ao": {
+   "sat": 98,
+   "p": "100/60",
+   "note": "The aortic position works at systemic pressure, so it is given the living valve, which grows with the child and needs no anticoagulation. Its wall was built for a quarter of this pressure and can stretch, making the valve leak, so it is watched for life."
+  },
+  "PA": {
+   "sat": 70,
+   "p": "25/10",
+   "note": "The pulmonary position works at only about 25 mmHg, which is why the donor valve is put here: a worn-out valve on the low-pressure side is tolerated for years and is far easier to replace."
+  }
+ },
+ "labels": {
+  "LA": {
+   "at": [
+    304,
+    312
+   ]
+  },
+  "RA": {
+   "at": [
+    104,
+    300
+   ]
+  }
+ }
+}

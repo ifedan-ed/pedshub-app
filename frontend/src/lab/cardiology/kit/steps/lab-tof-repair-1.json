@@ -1,0 +1,50 @@
+{
+ "format": 1,
+ "name": "lab-tof-repair-1",
+ "based_on": "268-unrepaired",
+ "title": "Tetralogy repair: ventricular septal defect closed",
+ "alt": "Schematic of tetralogy of Fallot part-way through complete repair, on cardiopulmonary bypass. A patch closes the ventricular septal defect and is set at an angle so that the whole aortic valve lies on the left ventricular side. The narrowing below and at the pulmonary valve has not yet been relieved. No values are printed.",
+ "blood": {
+  "Ao": "arterial"
+ },
+ "features": [
+  {
+   "kind": "override",
+   "id": "override",
+   "note": "Overriding aorta: the aortic valve sits astride the crest of the septum, directly above the ventricular septal defect, so it opens over both ventricles and not over the left one alone. It comes from the same displacement of the outlet septum that leaves the hole."
+  },
+  {
+   "kind": "stenosis",
+   "id": "infundibular",
+   "at": "subpulmonary",
+   "note": "Narrowing below the pulmonary valve, in the infundibulum (the muscular funnel that leads to the valve). The displaced outlet septum squeezes the funnel against thickened muscle bands, and how tight it is decides how much blood can reach the lungs this way."
+  },
+  {
+   "kind": "stenosis",
+   "id": "valvar",
+   "at": "pulmonary",
+   "note": "Narrowing at the pulmonary valve itself. Less blood passed through the outflow during fetal life, so the valve grew poorly: it is often small and may have two leaflets instead of three."
+  },
+  {
+   "kind": "hypoplasia",
+   "id": "small-pa",
+   "of": "PA",
+   "factor": 0.7,
+   "note": "Small pulmonary trunk and branches. Little blood passed through them during fetal life, so they grew poorly, as the valve did."
+  },
+  {
+   "kind": "hypertrophy",
+   "id": "rvh",
+   "of": "RV",
+   "note": "Right ventricular hypertrophy: a thick right ventricular wall. It is a response, not a separate malformation: the large hole makes the right ventricle pump at the same pressure as the left, and a ventricle that works at systemic pressure builds a thick wall."
+  },
+  {
+   "kind": "vsd",
+   "id": "vsd-patch",
+   "type": "outlet",
+   "size": "large",
+   "closure": "patch",
+   "note": "A patch sewn over the defect from the right ventricular side, angled from the crest of the septum up to the front rim of the aortic valve, so the whole aortic valve is left to the left ventricle."
+  }
+ ]
+}

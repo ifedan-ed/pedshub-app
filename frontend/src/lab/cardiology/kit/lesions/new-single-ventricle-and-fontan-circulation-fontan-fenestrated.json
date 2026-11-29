@@ -1,0 +1,117 @@
+{
+ "format": 1,
+ "name": "new-single-ventricle-and-fontan-circulation-fontan-fenestrated",
+ "article": 676,
+ "title": "Stage 3: Fontan with a fenestration",
+ "alt": "Schematic of a single left ventricle (tricuspid atresia) after an extracardiac Fontan operation with a fenestration; values are typical. The superior vena cava is joined to the right pulmonary artery and a synthetic tube outside the heart carries the inferior vena cava's blood up to it, so the venous blood of the whole body flows to the lungs without a ventricle to pump it, at a mean pressure of about 12 mmHg against a left atrial pressure of about 7 mmHg. A small hole (fenestration) in the tube lets a little oxygen-poor blood pass into the right atrium, where it mixes with the oxygen-rich blood returning from the lungs, so the blood the ventricle pumps to the body is slightly mixed, at a saturation of about 88%.",
+ "blood": {
+  "RA": "mixed",
+  "LA": "mixed",
+  "LV": "mixed",
+  "RV": "mixed",
+  "Ao": "mixed",
+  "PA": "venous"
+ },
+ "values": {
+  "SVC": {
+   "p": "m 12",
+   "note": "With no pump before the lungs, the veins must hold the pressure needed to cross them: left atrial pressure plus the transpulmonary gradient (the pressure lost across the lungs). With 7 mmHg in the atrium and a gradient of 5, that is 12. The fenestration keeps it a little lower than it would be."
+  },
+  "IVC": {
+   "p": "m 12",
+   "note": "The operation raises the pressure in the lower body's veins from about 5 mmHg to this level within minutes. The liver, gut, kidneys and lymphatic ducts drain into veins at this pressure for life, and fluid collects in the chest and abdomen in the first weeks."
+  },
+  "LA": {
+   "p": "m 7",
+   "note": "Left atrial pressure is the ventricle's filling pressure passed backward. Any rise here, from a stiff ventricle, a leaking inlet valve or the loss of atrial contraction, must be matched by a higher pressure in the veins, or the flow through the lungs falls."
+  },
+  "Ao": {
+   "sat": 88,
+   "note": "Venous blood that passes through the fenestration has not been oxygenated, so the saturation falls to the high 80s. The trade is accepted because, in the first weeks, a higher output at 88% delivers more oxygen to the tissues than a poor output at a higher saturation."
+  },
+  "PVs": {
+   "sat": 98,
+   "note": "Blood leaving the lungs is fully oxygenated, about 98%. In the atrium it is joined by the oxygen-poor blood that came through the fenestration, so the ventricle is filled by two routes."
+  }
+ },
+ "labels": {
+  "PA": {
+   "hide": true
+  },
+  "RV": {
+   "at": [
+    154,
+    394
+   ]
+  },
+  "RA": {
+   "at": [
+    116,
+    283
+   ]
+  }
+ },
+ "features": [
+  {
+   "kind": "atresia",
+   "id": "tricuspid-atresia",
+   "at": "tricuspid",
+   "note": "Tricuspid atresia: the valve between the right atrium and the right ventricle never formed an opening. This was the lesion in Fontan's first patient. The left ventricle is the only pump, and after the Fontan it pumps only to the body."
+  },
+  {
+   "kind": "hypoplasia",
+   "id": "small-rv",
+   "of": "RV",
+   "note": "Hypoplastic (small) right ventricle: with no inlet valve of its own it fills only through the hole in the ventricular septum and never grew. It cannot pump the lungs' circulation, which is why the veins are joined directly to the pulmonary arteries."
+  },
+  {
+   "kind": "divide",
+   "id": "pa-divided",
+   "of": "MPA",
+   "note": "The pulmonary trunk was closed at the Glenn (drawn dashed), so no blood passes from the ventricle to the lungs. Blood moves slowly in its blind stump, one of the places where a clot can form."
+  },
+  {
+   "kind": "asd",
+   "id": "asd",
+   "size": "large",
+   "flow": "RL",
+   "blood": "mixed",
+   "note": "Atrial septal defect: the hole between the atria. The oxygen-poor blood that comes through the fenestration into the right atrium crosses here and joins the blood returning from the lungs. It helps to fill the ventricle but lowers the saturation."
+  },
+  {
+   "kind": "vsd",
+   "id": "vsd",
+   "type": "outlet",
+   "size": "moderate",
+   "flow": "LR",
+   "blood": "mixed",
+   "note": "Ventricular septal defect: the hole between the ventricles. Blood from the left ventricle moves in and out of the small right ventricle through it; that chamber is blind, because the pulmonary trunk above it is closed."
+  },
+  {
+   "kind": "glenn",
+   "id": "glenn",
+   "note": "Bidirectional Glenn, made at the second stage: the superior vena cava is sewn to the right pulmonary artery, so blood from the head and arms flows to both lungs without a pump. The Fontan adds the lower body's blood to the same arteries."
+  },
+  {
+   "kind": "fontan",
+   "id": "fontan",
+   "fenestration": true,
+   "note": "Extracardiac Fontan with a fenestration: a synthetic tube carries the inferior vena cava's blood to the pulmonary artery, and a small hole joins the tube to the atrium. The hole works as a pressure-relief valve that also feeds the ventricle when lung resistance is high."
+  }
+ ],
+ "sources": [
+  "Fontan pathway and pulmonary artery pressure 10-15 mmHg, left atrial pressure 5-10 mmHg (Jonas, Comprehensive Surgical Management of Congenital Heart Disease 2e, Fig. on PDF p. 93; Texas Children's single-ventricle chapter); fenestrated Fontan saturation high 80s to low 90s, unfenestrated almost normal (Rudolph's Pediatrics, ch. 492); resting saturation commonly 90-95% (Rychik et al., Circulation 2019)."
+ ],
+ "notes": [
+  {
+   "text": "Fenestration",
+   "at": [
+    75,
+    323
+   ],
+   "anchor": "start",
+   "on_blood": true,
+   "bold": true
+  }
+ ]
+}

@@ -1,0 +1,105 @@
+{
+ "format": 1,
+ "name": "268-pa-duct",
+ "article": 268,
+ "title": "Pulmonary atresia: lungs fed by the duct",
+ "alt": "Schematic of tetralogy of Fallot with pulmonary atresia in a newborn. The outflow from the right ventricle to the pulmonary artery is closed off, so all the oxygen-poor blood of the right ventricle crosses the ventricular septal defect into the aorta, where it mixes with the left ventricle's oxygen-rich blood. The lungs receive blood only through the ductus arteriosus, from the aorta to the pulmonary arteries, so the aorta and the pulmonary arteries carry the same mixed blood, typically 75 to 85% saturated when flow to lungs and body is balanced.",
+ "blood": {
+  "Ao": "mixed",
+  "PA": "mixed"
+ },
+ "values": {
+  "PVs": {
+   "sat": 98,
+   "note": "Blood returning from the lungs is fully saturated, about 98%. The lungs oxygenate normally; the difficulty is getting blood to them."
+  },
+  "LV": {
+   "sat": 98,
+   "p": "100/8",
+   "note": "The left ventricle fills with fully saturated blood from the lungs and pumps it at 100 mmHg. Any venous blood that reaches the body joins at the hole and in the aorta above it, not here."
+  },
+  "RV": {
+   "p": "100/6",
+   "note": "The right ventricle has no outlet of its own, so all its blood leaves through the hole into the aorta, at the same systolic pressure as the left ventricle."
+  },
+  "Ao": {
+   "sat": "75–85%",
+   "note": "The aorta carries a full mixture of the body's venous blood and the lungs' oxygenated blood. When lung flow and body flow are about equal the mixture is typically 75 to 85% saturated; more lung flow raises it and less lowers it."
+  },
+  "PA": {
+   "sat": "75–85%",
+   "note": "The pulmonary arteries are filled from the aorta through the duct, so they carry the same mixed blood as the aorta, not venous blood. That blood picks up the rest of its oxygen in the lungs."
+  }
+ },
+ "features": [
+  {
+   "kind": "override",
+   "id": "override",
+   "note": "Overriding aorta: the aortic valve sits astride the crest of the septum, directly above the ventricular septal defect, so it opens over both ventricles and not over the left one alone. It comes from the same displacement of the outlet septum that leaves the hole."
+  },
+  {
+   "kind": "vsd",
+   "id": "vsd",
+   "type": "outlet",
+   "size": "large",
+   "flow": "RL",
+   "note": "Ventricular septal defect (VSD): the gap left where the displaced outlet septum failed to meet the muscular septum. It is large, so both ventricles reach the same pressure. The right ventricle has no outlet to the lungs, so its whole output crosses this hole into the aorta."
+  },
+  {
+   "kind": "atresia",
+   "id": "atresia",
+   "at": "pulmonary",
+   "note": "Pulmonary atresia: the pulmonary valve never formed an opening, so nothing passes from the right ventricle into the pulmonary trunk here. It is the obstruction of tetralogy carried to its limit."
+  },
+  {
+   "kind": "hypoplasia",
+   "id": "small-trunk",
+   "of": "MPA",
+   "factor": 0.3,
+   "note": "The pulmonary trunk is thread-like. No blood has ever flowed through it from the right ventricle, so it did not grow."
+  },
+  {
+   "kind": "hypoplasia",
+   "id": "small-rpa",
+   "of": "RPA",
+   "factor": 0.6,
+   "note": "The right pulmonary artery, smaller than normal. It is joined to the left one, and both are filled from the aorta through the duct, not from the heart."
+  },
+  {
+   "kind": "hypoplasia",
+   "id": "small-lpa",
+   "of": "LPA",
+   "factor": 0.6,
+   "note": "The left pulmonary artery, smaller than normal. The duct enters at its origin, so blood from the aorta arrives here and spreads to both lungs."
+  },
+  {
+   "kind": "flow",
+   "id": "lpa-flow",
+   "of": "LPA",
+   "arrows": [
+    [
+     262,
+     160,
+     180
+    ]
+   ]
+  },
+  {
+   "kind": "hypertrophy",
+   "id": "rvh",
+   "of": "RV",
+   "note": "Right ventricular hypertrophy: a thick right ventricular wall. It is a response, not a separate malformation: the large hole makes the right ventricle pump at the same pressure as the left, and a ventricle that works at systemic pressure builds a thick wall."
+  },
+  {
+   "kind": "pda",
+   "id": "duct",
+   "flow": "LR",
+   "size": "moderate",
+   "blood": "mixed",
+   "note": "Ductus arteriosus (the duct): the fetal vessel between the aorta and the pulmonary artery. Here it is the lungs' only supply, carrying blood from the aorta to the pulmonary arteries. If it closes, as it normally does in the first days of life, lung flow stops; this is the reason for prostaglandin."
+  }
+ ],
+ "sources": [
+  "Shunt-dependent pulmonary flow with complete mixing in the aorta: arterial saturation 75-85% when balanced (same sources as 268-bt-shunt)."
+ ]
+}

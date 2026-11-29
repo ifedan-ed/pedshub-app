@@ -1,0 +1,67 @@
+{
+ "format": 1,
+ "name": "259-ligation",
+ "article": 259,
+ "title": "PDA ligated",
+ "alt": "Schematic of the heart after surgical ligation of a patent ductus arteriosus. The duct is drawn as a dashed outline with a clip across it: it is closed and carries no blood. The circulation is normal: oxygen-poor blood (about 70%) goes from the right heart to the lungs, and oxygen-rich blood (about 98%) from the left heart to the aorta and body. Values are typical normal values.",
+ "caption": "After ligation: a clip or tie closes the duct from outside and the left ventricle pumps only to the body. Typical normal saturations.",
+ "values": {
+  "SVC": {
+   "sat": 70,
+   "note": "Blood returning from the upper body, about 70% saturated after the tissues have taken their oxygen."
+  },
+  "IVC": {
+   "sat": 70,
+   "note": "Blood returning from the lower body, about 70% saturated."
+  },
+  "RA": {
+   "sat": 70,
+   "note": "The right atrium receives the body's venous return at about 70%. It was never part of the loop through the duct."
+  },
+  "RV": {
+   "sat": 70,
+   "note": "The right ventricle pumps venous blood, about 70%, into the pulmonary artery as before. It carried no extra volume while the duct was open."
+  },
+  "PA": {
+   "sat": 70,
+   "note": "With the duct clipped no aortic blood enters the pulmonary artery, so it carries venous blood only, about 70%."
+  },
+  "PVs": {
+   "sat": 98,
+   "note": "Blood returning from the lungs is fully saturated, and now in normal amount, because no aortic blood is being sent round the lungs a second time."
+  },
+  "LA": {
+   "sat": 98,
+   "note": "The extra return from the lungs stops when the duct is closed, so the left atrium receives a normal volume."
+  },
+  "LV": {
+   "sat": 98,
+   "note": "The clip removes the left ventricle's low-resistance outlet to the lungs, so it now ejects against the body's resistance alone and with less filling. A preterm heart may struggle with this change for about a day (post-ligation cardiac syndrome)."
+  },
+  "Ao": {
+   "sat": 98,
+   "note": "Aortic blood is fully saturated, as it was before. When the duct is closed the diastolic pressure rises at once, because the run-off to the lungs has stopped."
+  }
+ },
+ "features": [
+  {
+   "kind": "pda",
+   "id": "ligated",
+   "closure": "ligation",
+   "size": "large",
+   "label": "Clip",
+   "note": "The duct closed from outside with a tie or a metal clip, through a cut between the ribs on the left. The left recurrent laryngeal nerve hooks round the duct: the surgeon uses it to identify the vessel, and injury to it leaves a weak or hoarse cry."
+  },
+  {
+   "kind": "suture",
+   "at": [
+    290,
+    121
+   ],
+   "width": 16
+  }
+ ],
+ "sources": [
+  "Normal values: Fuhrman & Zimmerman's Pediatric Critical Care, 6th ed., Fig. 30.1"
+ ]
+}

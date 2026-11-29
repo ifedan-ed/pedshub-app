@@ -1,0 +1,156 @@
+{
+ "format": 1,
+ "name": "new-pulmonary-atresia-with-intact-ventricular-septum-unrepaired",
+ "title": "Before treatment, duct open",
+ "alt": "Circulation diagram of pulmonary atresia with intact ventricular septum in a newborn on prostaglandin. The pulmonary valve is a closed plate and the ventricular septum has no hole. The right ventricle is small and thick-walled, at a pressure above that of the aorta; blood that enters it can only leak back through the tricuspid valve or pass through channels in its wall into the coronary arteries. All the oxygen-poor blood returning from the body, saturation about 55%, crosses the foramen ovale from the right atrium to the left atrium, mixes there with oxygen-rich blood from the lungs at 98%, and the left ventricle pumps the mixture, about 80%, into the aorta. The pulmonary arteries fill only from the aorta through the ductus arteriosus, so they carry the same 80% blood. Saturations are typical values.",
+ "caption": "All venous blood crosses the foramen ovale; the left ventricle pumps for both circulations and the lungs fill backwards through the duct. The sealed right ventricle is at a pressure at or above the aorta's. Typical saturations on prostaglandin.",
+ "blood": {
+  "LA": "mixed",
+  "LV": "mixed",
+  "Ao": "mixed",
+  "PA": "mixed"
+ },
+ "values": {
+  "SVC": {
+   "sat": 55,
+   "note": "Venous blood is more desaturated than normal because the arterial blood it came from was only about 80% saturated."
+  },
+  "IVC": {
+   "sat": 55,
+   "note": "Blood returning from the lower body, at the same low saturation as in the superior vena cava. Like all the venous return in this heart, it cannot go forward through the right ventricle and crosses the atrial septum to the left side."
+  },
+  "RV": {
+   "sat": 55,
+   "note": "The right ventricle holds venous blood at 55%. With no exit it contracts against a closed chamber, so its pressure is at least equal to the aorta's and often well above it."
+  },
+  "PVs": {
+   "sat": 98,
+   "note": "Blood leaving the lungs is fully saturated; the lungs are normal."
+  },
+  "LV": {
+   "sat": 80,
+   "note": "The left ventricle receives both venous returns mixed together and pumps the whole output of the heart."
+  },
+  "Ao": {
+   "sat": 80,
+   "note": "A mixture of the body's venous return (55%) and the lung's return (98%). The more blood the duct sends to the lungs, the higher this number."
+  },
+  "PA": {
+   "sat": 80,
+   "note": "The pulmonary arteries are filled from the aorta, so they carry aortic blood: the same saturation as the aorta."
+  }
+ },
+ "features": [
+  {
+   "kind": "atresia",
+   "id": "pulmonary-atresia",
+   "at": "pulmonary",
+   "note": "The pulmonary valve is a closed plate. In three out of four babies it is a thin membrane of fused cusps; in the rest the outflow tract below it is closed by muscle as well."
+  },
+  {
+   "kind": "hypoplasia",
+   "id": "small-rv",
+   "of": "RV",
+   "factor": 0.55,
+   "note": "The right ventricle is small and its wall very thick. How small is judged from the tricuspid valve, whose size follows the size of the cavity."
+  },
+  {
+   "kind": "asd",
+   "id": "pfo",
+   "type": "pfo",
+   "size": "moderate",
+   "flow": "RL",
+   "blood": "venous",
+   "note": "The only way out of the right atrium. The whole venous return from the body crosses here to the left atrium."
+  },
+  {
+   "kind": "pda",
+   "id": "ductus",
+   "size": "moderate",
+   "flow": "LR",
+   "note": "The only supply of blood to the lungs, flowing from the aorta into the pulmonary arteries. Prostaglandin E1 keeps it open."
+  },
+  {
+   "kind": "vessel",
+   "id": "rv-coronary",
+   "name": "RV-coronary connection",
+   "path": [
+    [
+     125,
+     408
+    ],
+    [
+     125,
+     446
+    ],
+    [
+     192,
+     446
+    ]
+   ],
+   "width": 5,
+   "blood": "venous",
+   "arrows": [
+    [
+     160,
+     446,
+     0
+    ]
+   ],
+   "layer": "over",
+   "radius": 6,
+   "note": "Channels through the wall join the right ventricular cavity to the coronary arteries. At each beat the ventricle, at a pressure above the aorta's, drives oxygen-poor blood through them into the coronary arteries."
+  },
+  {
+   "kind": "arrow",
+   "id": "tr",
+   "at": [
+    133,
+    345
+   ],
+   "angle": 90,
+   "length": 20,
+   "both": true,
+   "note": "Blood that enters the right ventricle can leave only by leaking back through the tricuspid valve."
+  },
+  {
+   "kind": "flow",
+   "id": "mpa-flow",
+   "of": "MPA",
+   "arrows": []
+  },
+  {
+   "kind": "flow",
+   "id": "lpa-flow",
+   "of": "LPA",
+   "arrows": [
+    [
+     200,
+     160,
+     180
+    ],
+    [
+     268,
+     160,
+     180
+    ]
+   ]
+  }
+ ],
+ "notes": [
+  {
+   "text": "to coronary|arteries",
+   "at": [
+    112,
+    462
+   ],
+   "anchor": "start"
+  }
+ ],
+ "sources": [
+  "Kliegman RM, St Geme JW, eds. Nelson Textbook of Pediatrics, 22nd ed. 2024, ch. 479.3 (Fig. 479.6: complete mixing, aortic and pulmonary arterial saturations identical).",
+  "Jonas RA. Comprehensive Surgical Management of Congenital Heart Disease, 2nd ed. 2014, ch. 31: right ventricular pressure at least systemic, often two to three times systemic.",
+  "Saturations are the typical complete-mixing set used across these articles (venous 55%, pulmonary venous 98%, aorta about 80% on prostaglandin)."
+ ],
+ "article": 682
+}

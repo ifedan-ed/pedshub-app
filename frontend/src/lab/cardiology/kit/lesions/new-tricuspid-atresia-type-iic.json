@@ -1,0 +1,84 @@
+{
+ "format": 1,
+ "name": "new-tricuspid-atresia-type-iic",
+ "title": "Type IIc: too much lung flow",
+ "alt": "Schematic of tricuspid atresia with transposed great arteries and no pulmonary stenosis (type IIc), with saturations from a worked example in which lung flow is three times body flow. All venous blood, about 65% saturated, crosses the atrial septum and mixes in the left atrium with a large volume of blood returning from the lungs at 98%. The pulmonary trunk rises directly from the left ventricle with nothing to restrict it, so about three times as much blood goes to the lungs as to the body. The aorta rises from the small right ventricle and receives its blood through the ventricular septal defect. Aortic and pulmonary artery saturation is about 90%.",
+ "caption": "The pulmonary trunk rises straight from the left ventricle, so the lungs are flooded and the saturation is high. The aorta is reached through the septal defect. Saturations are a worked example (lung flow three times body flow).",
+ "blood": {
+  "LA": "mixed",
+  "LV": "mixed",
+  "RV": "mixed",
+  "PA": "mixed",
+  "Ao": "mixed"
+ },
+ "values": {
+  "SVC": {
+   "sat": 65,
+   "note": "Venous blood returns about 25 points below the arterial saturation, which is roughly what the tissues extract when the output is adequate. With 90% in the aorta that gives about 65%."
+  },
+  "IVC": {
+   "sat": 65,
+   "note": "Venous blood returns about 25 points below the arterial saturation, which is roughly what the tissues extract when the output is adequate. With 90% in the aorta that gives about 65%."
+  },
+  "PVs": {
+   "sat": 98,
+   "note": "Blood leaving the lungs is fully oxygenated, about 98%, whatever the heart defect. The low saturation in the aorta comes from mixing in the left atrium, not from the lungs."
+  },
+  "PA": {
+   "sat": 90,
+   "note": "The pulmonary trunk rises from the left ventricle and is exposed to its full pressure, the same as the aorta's. As lung resistance falls over the first weeks, flow through it rises to several times the body's flow."
+  },
+  "Ao": {
+   "sat": 90,
+   "note": "About three parts of lung blood to one of venous blood give a mixture of about 90%. The high number is not reassuring: it means the lungs are flooded and the left ventricle is pumping about four times a normal output."
+  }
+ },
+ "features": [
+  {
+   "kind": "tga",
+   "id": "tga",
+   "note": "Transposed great arteries: the aorta rises from the small right ventricle and the pulmonary trunk from the left ventricle."
+  },
+  {
+   "kind": "atresia",
+   "id": "tricuspid-atresia",
+   "at": "tricuspid",
+   "note": "Tricuspid atresia: the valve never formed an opening. In most hearts a muscular floor, often with a small dimple, lies where the valve should be, so the right atrium has no way into the right ventricle."
+  },
+  {
+   "kind": "hypoplasia",
+   "id": "small-rv",
+   "of": "RV",
+   "note": "The small right ventricle is here only an outlet chamber under the aorta. It fills from the left ventricle through the septal defect."
+  },
+  {
+   "kind": "asd",
+   "id": "asd",
+   "size": "large",
+   "flow": "RL",
+   "blood": "venous",
+   "note": "The opening in the atrial septum, usually a stretched foramen ovale, is the only way out of the right atrium. All the blood returning from the body crosses it: an obligatory right-to-left shunt. If it is small, pressure rises in the right atrium and the veins behind it."
+  },
+  {
+   "kind": "vsd",
+   "id": "vsd",
+   "type": "outlet",
+   "size": "large",
+   "flow": "LR",
+   "blood": "mixed",
+   "note": "In this heart every drop of blood for the body must pass through the ventricular septal defect to reach the aorta. If the defect narrows, as it tends to, it becomes an obstruction under the aortic valve."
+  }
+ ],
+ "labels": {
+  "RV": {
+   "at": [
+    130,
+    394
+   ]
+  }
+ },
+ "sources": [
+  "Illustrative saturations from the mixing arithmetic at a lung-to-body flow ratio of about 3: systemic venous saturation about 25 points below arterial when output is adequate (Feinstein et al., JACC 2012); pulmonary veins 98% (kit normal set, Fuhrman & Zimmerman Fig. 30.1)"
+ ],
+ "article": 680
+}

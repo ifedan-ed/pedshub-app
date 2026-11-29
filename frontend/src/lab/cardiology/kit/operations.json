@@ -1,0 +1,1897 @@
+{
+ "format": 1,
+ "about": "Operations step by step for the cardiology lab. Each step names the file that draws the heart at that step: a bare name is a lesion file (figures/kit/lesions/<name>.json); a name starting with steps/ is an intermediate state drawn for the lab only (figures/kit/steps/<name>.json), which belongs to no article and is not listed in the explorer. Consecutive steps may share a file when the kit cannot draw the change. Text follows the article drafts (article ids given).",
+ "schema": {
+  "operations[]": "id; title; kind (surgery, catheter or hybrid); article (the article whose text the steps follow); articles (all that describe it); summary; steps; related {lesions, figures, operations, models}",
+  "steps[]": "title; text (what is cut, joined or closed, and why); lesion (bare lesion file name, or steps/<name> for a file in figures/kit/steps, or null when the kit cannot draw it); figure (optional: a static drawing, figures/args/<figure>.json; with lesion null it may itself be null, and the text then carries the step); focus (optional: ids of the features in that file the step is about)",
+  "paths[]": "a sequence of lesion files to step through as stages; branches lists alternatives at a stage",
+  "models": "ids in lab/models.json"
+ },
+ "operations": [
+  {
+   "id": "bt-shunt",
+   "title": "Modified Blalock-Taussig-Thomas shunt",
+   "kind": "surgery",
+   "article": 268,
+   "articles": [
+    268,
+    253,
+    676,
+    419,
+    166
+   ],
+   "summary": "A synthetic tube from the innominate or subclavian artery to the pulmonary artery adds blood flow to the lungs.",
+   "steps": [
+    {
+     "title": "Before",
+     "text": "Tetralogy of Fallot with severe obstruction. Most of the right ventricle's venous blood cannot get past the narrowed outflow, so it crosses the ventricular septal defect into the aorta. Too little blood reaches the lungs and the baby is deeply blue.",
+     "lesion": "268-severe",
+     "focus": [
+      "infundibular",
+      "valvar",
+      "vsd"
+     ]
+    },
+    {
+     "title": "The upper end",
+     "text": "The chest is opened, now usually through the breastbone, and no heart-lung machine is needed in most cases. The innominate or subclavian artery is left intact: one end of a tube of polytetrafluoroethylene (Gore-Tex) is sewn to its side. For a baby of 2.5 to 4 kg the tube is 3 to 3.5 mm wide, and that narrow bore is what will limit the flow.",
+     "lesion": "268-severe",
+     "focus": [
+      "small-pa"
+     ]
+    },
+    {
+     "title": "The lower end",
+     "text": "The other end is sewn to the side of the pulmonary artery on the same side and the clamps are released. Part of the blood the heart has pumped into the aorta now passes through the tube to both lungs, in addition to whatever still crosses the native outflow. Nothing inside the heart has been touched.",
+     "lesion": "268-bt-shunt",
+     "focus": [
+      "bt"
+     ]
+    },
+    {
+     "title": "The circulation after",
+     "text": "The blood in the tube is the aorta's mixed blood, so it makes a second pass through the lungs and returns fully oxygenated to the left heart. The target saturation is 75 to 85%; above 90% too much of the output is going to the lungs. The tube is open through the whole heartbeat, so blood drains from the aorta in diastole and the diastolic pressure falls (diastolic run-off), and the left ventricle pumps the body's flow plus the shunt's.",
+     "lesion": "268-bt-shunt",
+     "focus": [
+      "bt"
+     ]
+    }
+   ],
+   "related": {
+    "lesions": [
+     "419-bt-shunt",
+     "166-ta-shunt",
+     "new-single-ventricle-and-fontan-circulation-shunt",
+     "253-norwood-bt"
+    ],
+    "operations": [
+     "central-shunt",
+     "ductal-stent",
+     "norwood",
+     "glenn"
+    ],
+    "models": [
+     "mixing",
+     "duct-pulmonary"
+    ]
+   }
+  },
+  {
+   "id": "central-shunt",
+   "title": "Central shunt",
+   "kind": "surgery",
+   "article": 268,
+   "articles": [
+    268
+   ],
+   "summary": "A short synthetic tube from the ascending aorta to the pulmonary trunk; a systemic-to-pulmonary shunt placed in the middle.",
+   "steps": [
+    {
+     "title": "Before",
+     "text": "Pulmonary atresia with a ventricular septal defect. Nothing passes from the right ventricle to the pulmonary arteries, so the lungs are supplied only through the ductus arteriosus, which is kept open with prostaglandin. The branch pulmonary arteries are small.",
+     "lesion": "268-pa-duct",
+     "focus": [
+      "atresia",
+      "duct"
+     ]
+    },
+    {
+     "title": "The tube is placed",
+     "text": "Through the breastbone, a short tube of synthetic material is sewn between the ascending aorta and the pulmonary trunk. Because it enters in the middle and not on one branch, its flow is shared between the right and left pulmonary arteries.",
+     "lesion": "steps/lab-central-shunt-1",
+     "focus": [
+      "central-shunt"
+     ]
+    },
+    {
+     "title": "The duct is tied",
+     "text": "With the tube open the duct is tied and prostaglandin is stopped. The lungs now depend on a tube of fixed size and no longer on a vessel that closes by itself.",
+     "lesion": "steps/lab-central-shunt-1",
+     "focus": [
+      "duct-tied"
+     ]
+    },
+    {
+     "title": "The circulation after",
+     "text": "The physiology is that of any systemic-to-pulmonary shunt: the aorta's mixed blood reaches the lungs through a fixed tube, with a target saturation of 75 to 85%, diastolic run-off from the aorta and a volume load on the ventricle that pumps both flows.",
+     "lesion": "steps/lab-central-shunt-1",
+     "focus": [
+      "central-shunt"
+     ]
+    }
+   ],
+   "related": {
+    "lesions": [
+     "268-bt-shunt",
+     "268-ductal-stent"
+    ],
+    "operations": [
+     "bt-shunt",
+     "ductal-stent"
+    ],
+    "models": [
+     "mixing",
+     "duct-pulmonary"
+    ]
+   }
+  },
+  {
+   "id": "sano",
+   "title": "Sano conduit (right ventricle to pulmonary artery)",
+   "kind": "surgery",
+   "article": 253,
+   "articles": [
+    253,
+    676
+   ],
+   "summary": "The lung supply of a Norwood operation taken from the right ventricle through a tube, in place of a shunt from the aorta.",
+   "steps": [
+    {
+     "title": "Before",
+     "text": "Hypoplastic left heart syndrome. The right ventricle pumps into the pulmonary trunk, and the body is supplied through the ductus arteriosus.",
+     "lesion": "253-newborn",
+     "focus": [
+      "ductus",
+      "aortic-atresia"
+     ]
+    },
+    {
+     "title": "After the neo-aorta is built",
+     "text": "The first two parts of the Norwood operation are the same whichever lung supply is chosen: the atrial septum is cut out and the pulmonary trunk is joined to the aorta and a patched arch. The branch pulmonary arteries are now disconnected from the heart and need a new supply.",
+     "lesion": "steps/lab-norwood-2",
+     "focus": [
+      "norwood"
+     ]
+    },
+    {
+     "title": "The conduit",
+     "text": "A small cut is made in the front wall of the right ventricle and a tube of synthetic material, slightly wider than a shunt, is sewn from it to the pulmonary arteries. It runs outside the heart.",
+     "lesion": "253-norwood-sano",
+     "focus": [
+      "sano"
+     ]
+    },
+    {
+     "title": "What it changes",
+     "text": "Blood enters the conduit only while the ventricle contracts. Nothing drains out of the aorta in diastole, so the diastolic pressure is higher and coronary filling is better protected than with a shunt. The price is a cut and a scar in the wall of the only ventricle, some backflow through the tube (it has no valve) and a tendency for the tube and the pulmonary artery near it to narrow. The expected saturation is still 75 to 85%.",
+     "lesion": "253-norwood-sano",
+     "focus": [
+      "sano"
+     ]
+    }
+   ],
+   "related": {
+    "lesions": [
+     "253-norwood-bt"
+    ],
+    "operations": [
+     "norwood",
+     "bt-shunt",
+     "glenn"
+    ],
+    "models": [
+     "mixing"
+    ]
+   }
+  },
+  {
+   "id": "pa-band",
+   "title": "Pulmonary artery band",
+   "kind": "surgery",
+   "article": 126,
+   "articles": [
+    126,
+    196,
+    676,
+    419
+   ],
+   "summary": "A tape tied round the pulmonary trunk adds a fixed resistance on the way to the lungs.",
+   "steps": [
+    {
+     "title": "Before",
+     "text": "Multiple muscular ventricular septal defects. Both ventricles are at the same pressure, the lungs offer far less resistance than the body, and blood floods the lungs at high pressure. The defects are hard to close in a small baby.",
+     "lesion": "126-swiss",
+     "focus": [
+      "v0",
+      "v1",
+      "v2"
+     ]
+    },
+    {
+     "title": "The tape",
+     "text": "The operation is short and needs no bypass. Through a sternotomy or a small incision at the side of the chest, the pulmonary trunk is separated from the aorta beside it and a tape of synthetic material a few millimeters wide is passed round it.",
+     "lesion": "126-band",
+     "focus": [
+      "band"
+     ]
+    },
+    {
+     "title": "Tightening",
+     "text": "The surgeon tightens the tape in small steps while watching the pressure in the pulmonary artery beyond the band, the systemic blood pressure and the saturation. As the band tightens, pulmonary artery pressure falls and systemic pressure rises, because blood that was running off to the lungs now goes to the body. A saturation falling below the low 90s means the band has gone too far. It is then fixed so that it cannot slide.",
+     "lesion": "126-band",
+     "focus": [
+      "band"
+     ]
+    },
+    {
+     "title": "The circulation after",
+     "text": "The right ventricle below the band still contracts at systemic pressure, because the defects are open, but pressure is lost across the narrowing, so the lung arteries beyond it are protected. Less blood goes to the lungs and more to the body. The band is a fixed ring and the baby grows, so it becomes relatively tighter with time.",
+     "lesion": "126-band",
+     "focus": [
+      "band"
+     ]
+    },
+    {
+     "title": "Later: the band comes off",
+     "text": "At a second operation the band is removed and the defects are closed. If the artery wall under the band has scarred into a ridge, the surgeon rebuilds it with a patch or cuts the segment out and joins the ends.",
+     "lesion": "126-debanded",
+     "focus": [
+      "v0",
+      "v1",
+      "v2"
+     ]
+    }
+   ],
+   "related": {
+    "lesions": [
+     "196-pa-band",
+     "419-pa-band",
+     "new-single-ventricle-and-fontan-circulation-band",
+     "steps/lab-kawashima-1"
+    ],
+    "operations": [
+     "vsd-patch",
+     "vsd-device",
+     "hybrid"
+    ],
+    "models": [
+     "pvr-fall"
+    ]
+   }
+  },
+  {
+   "id": "ductal-stent",
+   "title": "Ductal stent",
+   "kind": "catheter",
+   "article": 268,
+   "articles": [
+    268,
+    419,
+    259
+   ],
+   "summary": "A metal stent placed by catheter holds the baby's own duct open as the supply to the lungs.",
+   "steps": [
+    {
+     "title": "Before",
+     "text": "Pulmonary atresia with a ventricular septal defect: the lungs are supplied only through the ductus arteriosus, kept open by a prostaglandin infusion. Prostaglandin is a bridge of days, not a treatment.",
+     "lesion": "268-pa-duct",
+     "focus": [
+      "duct"
+     ]
+    },
+    {
+     "title": "The stent",
+     "text": "A catheter is passed from the femoral artery or, for an awkwardly angled duct, from the artery in the armpit or neck. A metal coronary stent 3.5 to 4.5 mm wide is expanded inside the duct along its whole length.",
+     "lesion": "268-ductal-stent",
+     "focus": [
+      "stent"
+     ]
+    },
+    {
+     "title": "The circulation after",
+     "text": "Prostaglandin is stopped. The circulation is the same as with a surgical shunt: aortic blood reaches the lungs through a fixed tube, with the same target saturation of 75 to 85%, the same diastolic run-off and the same need for antiplatelet treatment.",
+     "lesion": "268-ductal-stent",
+     "focus": [
+      "stent"
+     ]
+    }
+   ],
+   "related": {
+    "lesions": [
+     "419-ductal-stent",
+     "419-mixing"
+    ],
+    "operations": [
+     "bt-shunt",
+     "central-shunt",
+     "hybrid"
+    ],
+    "models": [
+     "duct-pulmonary",
+     "mixing"
+    ]
+   }
+  },
+  {
+   "id": "balloon-septostomy",
+   "title": "Balloon atrial septostomy",
+   "kind": "catheter",
+   "article": 674,
+   "articles": [
+    674,
+    166,
+    419
+   ],
+   "summary": "A balloon pulled sharply across the atrial septum tears the flap of the foramen ovale and leaves an open hole.",
+   "steps": [
+    {
+     "title": "Before",
+     "text": "Transposition with an intact ventricular septum. The two circuits run side by side, and the only exchange is through a small foramen ovale and the duct. The foramen is a flap valve that tends to be pressed shut, so too little oxygen-rich blood reaches the body.",
+     "lesion": "new-transposition-of-the-great-arteries-intact",
+     "focus": [
+      "pfo",
+      "ductus"
+     ]
+    },
+    {
+     "title": "The catheter",
+     "text": "A catheter with a small balloon at its tip is introduced through the umbilical vein or the femoral vein, advanced into the right atrium and steered across the foramen ovale into the left atrium. Echocardiography confirms that the balloon is free in the left atrium: not in a pulmonary vein, not in the appendage and not across the mitral valve.",
+     "lesion": "new-transposition-of-the-great-arteries-intact",
+     "focus": [
+      "pfo"
+     ]
+    },
+    {
+     "title": "The pull",
+     "text": "The balloon is filled with a few milliliters of fluid, drawn back gently until it rests against the septum, and pulled back sharply in one short movement into the right atrium. The thin flap of the foramen tears. The pull is repeated until the full balloon passes across the septum with no resistance.",
+     "lesion": "new-transposition-of-the-great-arteries-septostomy",
+     "focus": [
+      "septostomy"
+     ]
+    },
+    {
+     "title": "The circulation after",
+     "text": "With no flap to press shut, the two atria behave almost as one chamber and blood washes to and fro with each beat and breath. The atrial pressures equalize and the saturation rises within minutes. The baby is still blue, but safely so, and the prostaglandin can often be reduced or stopped.",
+     "lesion": "new-transposition-of-the-great-arteries-septostomy",
+     "focus": [
+      "septostomy"
+     ]
+    }
+   ],
+   "related": {
+    "lesions": [
+     "166-tga",
+     "166-tga-septostomy",
+     "419-tga-septostomy"
+    ],
+    "operations": [
+     "arterial-switch",
+     "atrial-switch",
+     "hybrid"
+    ],
+    "models": [
+     "mixing"
+    ]
+   }
+  },
+  {
+   "id": "balloon-pulmonary-valvuloplasty",
+   "title": "Balloon pulmonary valvuloplasty",
+   "kind": "catheter",
+   "article": 683,
+   "articles": [
+    683,
+    682,
+    268
+   ],
+   "summary": "A balloon inflated across the pulmonary valve tears the fusions between its leaflets; stenosis is exchanged for a small leak.",
+   "steps": [
+    {
+     "title": "Before",
+     "text": "Severe pulmonary valve stenosis. The leaflets are fused along their edges into a dome with a hole at the top. The lungs still need only their usual pressure beyond the valve, so the right ventricle must generate that pressure plus the gradient, here about 95 mmHg, and its wall has thickened. With the septa intact the child is pink.",
+     "lesion": "new-pulmonary-valve-stenosis-severe",
+     "focus": [
+      "ps",
+      "rvh"
+     ]
+    },
+    {
+     "title": "The catheter",
+     "text": "The child is sedated or anesthetized. A catheter is passed through a vein at the groin, up the inferior vena cava to the right atrium, through the tricuspid valve into the right ventricle and across the pulmonary valve. Pressures are recorded on both sides of the valve, and contrast shows the dome and the jet and lets the valve ring be measured. A stiff guide wire is left through the valve with its tip far out in a branch pulmonary artery.",
+     "lesion": "new-pulmonary-valve-stenosis-severe",
+     "focus": [
+      "ps"
+     ]
+    },
+    {
+     "title": "The balloon",
+     "text": "A balloon catheter is slid over the wire until the balloon lies across the valve. It is chosen larger than the valve ring, 1.2 to 1.4 times its diameter, because the pulmonary ring stretches without tearing and a leak on the low-pressure side of the heart is well tolerated. As it fills, the fused valve grips it and indents it: the waist. With a little more pressure the fusions between the leaflets tear, the waist disappears, and the balloon is deflated at once. While it is full it blocks the right ventricle's outflow completely, so the inflation lasts only a few seconds.",
+     "lesion": "new-pulmonary-valve-stenosis-severe",
+     "focus": [
+      "ps"
+     ]
+    },
+    {
+     "title": "The circulation after",
+     "text": "The pressures are measured again. The gradient is a fraction of what it was. Part of what remains just afterwards often lies not at the valve but in the thick muscle of the infundibulum below it, and that part usually resolves as the wall thins over the following months. The torn leaflets no longer meet perfectly, so some blood falls back into the ventricle in diastole; at the low pressure of the pulmonary artery a small leak is of no consequence for many years.",
+     "lesion": "new-pulmonary-valve-stenosis-after-balloon",
+     "focus": [
+      "rvh"
+     ]
+    },
+    {
+     "title": "In the newborn with critical stenosis",
+     "text": "The same procedure is the definitive treatment for critical stenosis, done in the first days of life with the duct held open by prostaglandin. It is harder than in an older child: a wire must first be threaded through a pinhole in a small, thick ventricle, the valve is often dilated in steps with a small balloon first, and complications are more frequent than at any other age.",
+     "lesion": "new-pulmonary-valve-stenosis-critical",
+     "focus": [
+      "ps",
+      "duct",
+      "pfo"
+     ]
+    }
+   ],
+   "related": {
+    "lesions": [
+     "new-pulmonary-atresia-with-intact-ventricular-septum-valvotomy",
+     "279-after-balloon"
+    ],
+    "operations": [
+     "balloon-septostomy",
+     "ductal-stent",
+     "tof-repair-transannular"
+    ],
+    "models": [
+     "duct-pulmonary"
+    ]
+   }
+  },
+  {
+   "id": "norwood",
+   "title": "Norwood operation",
+   "kind": "surgery",
+   "article": 253,
+   "articles": [
+    253,
+    676,
+    419
+   ],
+   "summary": "Stage 1 for hypoplastic left heart syndrome: the supply to the body is made independent of the duct and the lungs are given a limited supply.",
+   "steps": [
+    {
+     "title": "Before",
+     "text": "Hypoplastic left heart syndrome with the duct open. The right ventricle is one pump with two outlets: the lungs, and through the ductus arteriosus the body. Blood runs backwards round the arch to the head, the arms and, through the thread-like ascending aorta, the coronary arteries.",
+     "lesion": "253-newborn",
+     "focus": [
+      "ductus",
+      "small-aao",
+      "aortic-atresia",
+      "mitral-atresia"
+     ]
+    },
+    {
+     "title": "Atrial septectomy",
+     "text": "The operation is done through the breastbone on cardiopulmonary bypass, with the baby cooled. First the atrial septum is cut out, so that blood returning from the lungs can never be trapped in the left atrium.",
+     "lesion": "steps/lab-norwood-1",
+     "focus": [
+      "septectomy"
+     ]
+    },
+    {
+     "title": "The neo-aorta",
+     "text": "The pulmonary trunk is cut across just below the point where it divides and the opening left in the branch pulmonary arteries is closed. The ductus is tied and divided. The tiny ascending aorta and the arch are opened along their length, the cut end of the pulmonary trunk is sewn to the side of the ascending aorta, and the whole is widened with a patch. The right ventricle now pumps through the pulmonary valve into a wide vessel that leads directly to the body; the native ascending aorta carries blood the short distance down to the coronary arteries.",
+     "lesion": "steps/lab-norwood-2",
+     "focus": [
+      "norwood"
+     ]
+    },
+    {
+     "title": "A supply for the lungs: shunt",
+     "text": "The lungs have just been disconnected from the heart. One way to supply them is the modified Blalock-Taussig-Thomas shunt: a tube only a few millimeters wide from the innominate or right subclavian artery to the right pulmonary artery. Its narrow bore limits the flow. Blood runs through it in diastole as well as systole, which lowers the diastolic pressure in the aorta.",
+     "lesion": "253-norwood-bt",
+     "focus": [
+      "bt-shunt"
+     ]
+    },
+    {
+     "title": "A supply for the lungs: Sano conduit",
+     "text": "The other way is a slightly wider tube from a small cut in the front wall of the right ventricle to the pulmonary arteries. Blood enters it only while the ventricle contracts, so nothing drains out of the aorta in diastole; the price is a scar in the only ventricle.",
+     "lesion": "253-norwood-sano",
+     "focus": [
+      "sano"
+     ]
+    },
+    {
+     "title": "The circulation after",
+     "text": "After either version the circulation is still a parallel one with complete mixing, with the tube now setting most of the resistance to lung flow. The right ventricle still pumps both flows. The expected saturation is 75 to 85%; persistently above 90% means too much lung flow, and a falling saturation raises the question of a blocked shunt.",
+     "lesion": "253-norwood-bt",
+     "focus": [
+      "norwood",
+      "bt-shunt"
+     ]
+    }
+   ],
+   "related": {
+    "lesions": [
+     "253-fetal",
+     "419-hlhs",
+     "419-norwood",
+     "new-single-ventricle-and-fontan-circulation-norwood"
+    ],
+    "operations": [
+     "sano",
+     "bt-shunt",
+     "hybrid",
+     "glenn",
+     "fontan-fenestrated"
+    ],
+    "models": [
+     "duct-systemic",
+     "mixing"
+    ]
+   }
+  },
+  {
+   "id": "hybrid",
+   "title": "Hybrid stage 1",
+   "kind": "hybrid",
+   "article": 253,
+   "articles": [
+    253,
+    676
+   ],
+   "summary": "The three goals of the Norwood operation reached with hardware, without bypass: branch pulmonary artery bands, a ductal stent and an atrial septostomy.",
+   "steps": [
+    {
+     "title": "Before",
+     "text": "Hypoplastic left heart syndrome on prostaglandin. Three things are needed: a secure supply to the body, limited flow to the lungs, and a free exit from the left atrium.",
+     "lesion": "253-newborn",
+     "focus": [
+      "ductus",
+      "atrial-opening"
+     ]
+    },
+    {
+     "title": "A band on each branch pulmonary artery",
+     "text": "Through a small opening in the chest the surgeon ties a band round the right and the left pulmonary artery separately. A band on the pulmonary trunk would not do, because the trunk is also the route to the body.",
+     "lesion": "steps/lab-hybrid-1",
+     "focus": [
+      "rpa-band",
+      "lpa-band"
+     ]
+    },
+    {
+     "title": "A stent in the duct",
+     "text": "A metal stent is placed inside the ductus arteriosus, so it stays open without prostaglandin.",
+     "lesion": "steps/lab-hybrid-2",
+     "focus": [
+      "ductal-stent"
+     ]
+    },
+    {
+     "title": "The atrial septum",
+     "text": "The opening in the atrial septum is enlarged with a balloon, at the same procedure or a week or two later, sometimes with a stent.",
+     "lesion": "253-hybrid",
+     "focus": [
+      "septostomy"
+     ]
+    },
+    {
+     "title": "The circulation after",
+     "text": "The anatomy is unchanged: the right ventricle still pumps into the pulmonary trunk, the body is still supplied through the duct, and blood still runs backwards round the arch to the head, arms and coronary arteries. It is the balanced newborn circulation held in place by hardware, with the same target saturation of 75 to 85%. That backward flow is the weak point: narrowing where the duct joins the aorta starves the brain and heart. The reconstruction is postponed to a comprehensive stage 2 at about four to six months.",
+     "lesion": "253-hybrid",
+     "focus": [
+      "ductal-stent",
+      "rpa-band",
+      "lpa-band"
+     ]
+    }
+   ],
+   "related": {
+    "lesions": [
+     "253-norwood-bt"
+    ],
+    "operations": [
+     "norwood",
+     "pa-band",
+     "ductal-stent",
+     "balloon-septostomy",
+     "glenn"
+    ],
+    "models": [
+     "duct-systemic",
+     "mixing"
+    ]
+   }
+  },
+  {
+   "id": "glenn",
+   "title": "Bidirectional Glenn (superior cavopulmonary connection)",
+   "kind": "surgery",
+   "article": 676,
+   "articles": [
+    676,
+    253,
+    166,
+    419
+   ],
+   "summary": "Stage 2: the superior vena cava is joined to the pulmonary artery, so upper-body blood reaches the lungs without being pumped.",
+   "steps": [
+    {
+     "title": "Before",
+     "text": "A single ventricle after a newborn shunt, at about three to six months. The ventricle pumps both the body's flow and the lungs' flow, about twice the normal volume, and one small tube keeps the child alive.",
+     "lesion": "new-single-ventricle-and-fontan-circulation-shunt",
+     "focus": [
+      "shunt"
+     ]
+    },
+    {
+     "title": "The shunt is tied, the trunk closed",
+     "text": "Through the breastbone, usually on cardiopulmonary bypass, the surgeon ties off the shunt (or removes a band and closes the pulmonary trunk). The azygos vein, which connects the superior vena cava with the veins of the lower body, is tied so that blood cannot later escape down it.",
+     "lesion": "steps/lab-glenn-1",
+     "focus": [
+      "pa-divided"
+     ]
+    },
+    {
+     "title": "The connection",
+     "text": "The superior vena cava is clamped and cut across just above the right atrium, and the opening left in the atrium is closed. The upper end of the vein is sewn to the top of the right pulmonary artery. Because the right and left pulmonary arteries are still joined to each other, blood from the vein flows to both lungs, which is what bidirectional means.",
+     "lesion": "new-single-ventricle-and-fontan-circulation-glenn",
+     "focus": [
+      "glenn"
+     ]
+    },
+    {
+     "title": "The circulation after",
+     "text": "Oxygen-poor blood from the head and arms flows straight into the lungs without passing through the heart. Blood from the lower body still returns to the atrium and mixes, so the saturation changes little, usually 75 to 85%. What has changed is the work: the ventricle now pumps only the body's flow, the lungs receive only venous blood, and nothing drains from the aorta in diastole. No ventricle drives the lung flow; the pressure in the vein, in the low to mid teens of mmHg, does.",
+     "lesion": "new-single-ventricle-and-fontan-circulation-glenn",
+     "focus": [
+      "glenn"
+     ]
+    }
+   ],
+   "related": {
+    "lesions": [
+     "253-norwood-bt",
+     "steps/lab-norwood-2",
+     "253-glenn",
+     "166-ta-glenn",
+     "419-glenn"
+    ],
+    "operations": [
+     "bt-shunt",
+     "norwood",
+     "fontan-fenestrated",
+     "fontan",
+     "kawashima"
+    ],
+    "models": [
+     "mixing"
+    ]
+   }
+  },
+  {
+   "id": "fontan-fenestrated",
+   "title": "Fontan operation with a fenestration",
+   "kind": "surgery",
+   "article": 676,
+   "articles": [
+    676,
+    253,
+    166,
+    419
+   ],
+   "summary": "Stage 3: the inferior vena cava's blood is led to the pulmonary arteries through a tube, with a small hole left between the tube and the atrium.",
+   "steps": [
+    {
+     "title": "Before",
+     "text": "After the Glenn, at two to four years. Upper-body blood already flows to the lungs; blood from the lower body still enters the atrium and mixes, and as the child grows the lower body's share rises and the saturation drifts down.",
+     "lesion": "new-single-ventricle-and-fontan-circulation-glenn",
+     "focus": [
+      "glenn"
+     ]
+    },
+    {
+     "title": "The conduit",
+     "text": "The inferior vena cava is cut from the atrium and the atrial opening is closed. A tube of polytetrafluoroethylene is sewn to the cut end of the vein and runs outside the heart, alongside the right atrium, to the underside of the right pulmonary artery (the extracardiac conduit). With both venae cavae connected, the venous blood of the whole body passes through the lungs before reaching the heart.",
+     "lesion": "new-single-ventricle-and-fontan-circulation-fontan",
+     "focus": [
+      "fontan"
+     ]
+    },
+    {
+     "title": "The fenestration",
+     "text": "A hole 4 to 5 mm across is punched in the tube and sewn to a matching hole in the atrial wall. The pressure in the pathway is higher than in the atrium, so some venous blood passes through the hole directly into the heart without crossing the lungs.",
+     "lesion": "new-single-ventricle-and-fontan-circulation-fontan-fenestrated",
+     "focus": [
+      "fontan"
+     ]
+    },
+    {
+     "title": "The circulation after",
+     "text": "The hole works as a pressure-relief valve that also feeds the ventricle: when the resistance of the lungs is raised, as it often is after bypass, the ventricle is still filled and the output is maintained. The cost is that this blood has not been oxygenated, so the saturation is typically in the high 80s. The veins and pulmonary arteries sit at a pressure of 10 to 15 mmHg, which is the only force moving blood through the lungs.",
+     "lesion": "new-single-ventricle-and-fontan-circulation-fontan-fenestrated",
+     "focus": [
+      "fontan",
+      "glenn"
+     ]
+    }
+   ],
+   "related": {
+    "lesions": [
+     "253-fontan",
+     "166-ta-fontan",
+     "419-fontan"
+    ],
+    "operations": [
+     "glenn",
+     "fontan",
+     "kawashima"
+    ],
+    "models": [
+     "mixing"
+    ]
+   }
+  },
+  {
+   "id": "fontan",
+   "title": "Fontan operation without a fenestration",
+   "kind": "surgery",
+   "article": 676,
+   "articles": [
+    676,
+    253
+   ],
+   "summary": "Stage 3 with no hole in the pathway: every drop of venous blood crosses the lungs before it reaches the heart.",
+   "steps": [
+    {
+     "title": "Before",
+     "text": "After the Glenn: upper-body blood flows to the lungs without a pump, and lower-body blood still mixes in the atrium.",
+     "lesion": "new-single-ventricle-and-fontan-circulation-glenn",
+     "focus": [
+      "glenn"
+     ]
+    },
+    {
+     "title": "The conduit",
+     "text": "The inferior vena cava is cut from the atrium, the atrial opening is closed, and a tube of polytetrafluoroethylene is sewn from the cut end of the vein, outside the heart, to the underside of the right pulmonary artery. No opening is made between the tube and the atrium.",
+     "lesion": "new-single-ventricle-and-fontan-circulation-fontan",
+     "focus": [
+      "fontan"
+     ]
+    },
+    {
+     "title": "The circulation after",
+     "text": "The two circulations are in series for the first time in the child's life: body, veins, lungs, heart, body. The mixing ends and the saturation at rest is commonly 90 to 95%; it is rarely higher, because the heart's own veins still drain into the heart and flow without a pulse is not perfectly matched to ventilation. With no fenestration the ventricle can only be filled by blood that has crossed the lungs, so a rise in lung resistance lowers the output directly.",
+     "lesion": "new-single-ventricle-and-fontan-circulation-fontan",
+     "focus": [
+      "fontan",
+      "glenn"
+     ]
+    }
+   ],
+   "related": {
+    "lesions": [
+     "new-single-ventricle-and-fontan-circulation-fontan-fenestrated",
+     "253-fontan",
+     "555-kawashima-completed"
+    ],
+    "operations": [
+     "glenn",
+     "fontan-fenestrated"
+    ],
+    "models": [
+     "mixing"
+    ]
+   }
+  },
+  {
+   "id": "arterial-switch",
+   "title": "Arterial switch operation",
+   "kind": "surgery",
+   "article": 674,
+   "articles": [
+    674,
+    166,
+    419
+   ],
+   "summary": "The great arteries are exchanged above the valves and the coronary arteries moved, so the left ventricle pumps to the body.",
+   "steps": [
+    {
+     "title": "Before",
+     "text": "Transposition in the first days of life, after septostomy. The aorta rises from the right ventricle and the pulmonary artery from the left; the baby lives on the mixing across the atrial septum.",
+     "lesion": "new-transposition-of-the-great-arteries-septostomy",
+     "focus": [
+      "transposition",
+      "septostomy"
+     ]
+    },
+    {
+     "title": "Bypass, and the duct",
+     "text": "Through the breastbone the surgeon inspects the coronary arteries and marks where each will sit on the pulmonary root while the heart is still full and beating. The baby is placed on cardiopulmonary bypass and cooled. The ductus arteriosus is tied at both ends and divided, and the right and left pulmonary arteries are freed out to the root of each lung, which later lets them move forward without tension.",
+     "lesion": "steps/lab-arterial-switch-1",
+     "focus": [
+      "ductus-divided"
+     ]
+    },
+    {
+     "title": "The great arteries are divided",
+     "text": "The heart is stopped with cardioplegia. The aorta is cut straight across at about its midpoint, well above the valve, and the pulmonary trunk is cut across just below its fork. Each valve stays on its ventricle: the arteries are exchanged above the valves.",
+     "lesion": "steps/lab-arterial-switch-1",
+     "focus": [
+      "transposition"
+     ]
+    },
+    {
+     "title": "Coronary transfer",
+     "text": "Each coronary opening is cut out of the aortic root with a generous button of the surrounding wall, and the first millimeters of each artery are freed so the button can travel without stretching or kinking. The buttons are sewn into openings made at the marked points on the pulmonary root, which is now the neo-aortic root. Most of the operation's difficulty lies here.",
+     "lesion": "new-transposition-of-the-great-arteries-switch",
+     "focus": [
+      "switch"
+     ]
+    },
+    {
+     "title": "The Lecompte maneuver and the new aorta",
+     "text": "The fork of the pulmonary artery is passed forward, in front of the upper end of the divided aorta, so that the right and left pulmonary arteries lie one on each side of the ascending aorta. The upper aorta is then sewn end to end to the neo-aortic root, the clamp is released, and the surgeon watches each coronary artery fill and every region of the ventricle contract.",
+     "lesion": "new-transposition-of-the-great-arteries-switch",
+     "focus": [
+      "switch"
+     ]
+    },
+    {
+     "title": "The new pulmonary artery",
+     "text": "The old aortic root, now the neo-pulmonary root, has two large holes where the buttons were. They are filled with the baby's own pericardium, and the pulmonary fork is sewn to the patched root.",
+     "lesion": "new-transposition-of-the-great-arteries-switch",
+     "focus": [
+      "switch"
+     ]
+    },
+    {
+     "title": "The septal openings",
+     "text": "The atrial opening is closed through a small cut in the right atrium. A ventricular septal defect, if present, is closed with a patch.",
+     "lesion": "new-transposition-of-the-great-arteries-switch",
+     "focus": [
+      "asd-closed"
+     ]
+    },
+    {
+     "title": "The circulation after",
+     "text": "The circulation is now in series: body, right atrium, right ventricle, lungs, left atrium, left ventricle, body. The saturation is normal from the moment bypass stops. The first days are governed by the left ventricle, which has just taken on the systemic circulation, and by the transferred coronary arteries.",
+     "lesion": "new-transposition-of-the-great-arteries-switch",
+     "focus": [
+      "switch"
+     ]
+    }
+   ],
+   "related": {
+    "lesions": [
+     "166-tga",
+     "166-tga-switch",
+     "419-arterial-switch",
+     "new-transposition-of-the-great-arteries-intact",
+     "new-transposition-of-the-great-arteries-vsd"
+    ],
+    "figures": [
+     "new-transposition-of-the-great-arteries-lecompte"
+    ],
+    "operations": [
+     "balloon-septostomy",
+     "atrial-switch",
+     "rastelli",
+     "ross",
+     "alcapa-reimplantation"
+    ],
+    "models": [
+     "mixing"
+    ]
+   }
+  },
+  {
+   "id": "atrial-switch",
+   "title": "Atrial switch (Senning and Mustard)",
+   "kind": "surgery",
+   "article": 674,
+   "articles": [
+    674,
+    166
+   ],
+   "summary": "The veins are exchanged instead of the arteries: a baffle leads the body's blood to the left ventricle and the lungs' blood to the right.",
+   "steps": [
+    {
+     "title": "Before",
+     "text": "Transposition at a few months of age, after a septostomy in the newborn period. The duct has closed and the two circuits exchange blood only across the torn atrial septum.",
+     "lesion": "steps/lab-atrial-switch-1",
+     "focus": [
+      "septostomy"
+     ]
+    },
+    {
+     "title": "The septum is removed",
+     "text": "The operation is done on bypass through the right atrium. The atrial septum is removed, leaving the two atria as one space.",
+     "lesion": "steps/lab-atrial-switch-2",
+     "focus": [
+      "septum-removed"
+     ]
+    },
+    {
+     "title": "The baffle",
+     "text": "A partition, the baffle, is built inside the combined atria. In the Mustard operation it is a patch of pericardium or synthetic cloth shaped like a pair of trousers: one leg is sewn round the mouth of the superior vena cava, the other round the mouth of the inferior vena cava, and the rest leads both caval streams across to the mitral valve. The pulmonary veins open on the other side of the baffle and their blood flows round it to the tricuspid valve. In the Senning operation the same two channels are made by folding flaps of the atrial septum and wall, without foreign material.",
+     "lesion": "new-transposition-of-the-great-arteries-atrial-switch",
+     "focus": [
+      "baffle"
+     ]
+    },
+    {
+     "title": "The circulation after",
+     "text": "The body's blood goes to the left ventricle and the lungs; the lungs' blood goes to the right ventricle and the aorta. The two wrong connections cancel out and the saturation is normal. It is a physiological correction, not an anatomical one: the right ventricle remains the pump to the body, working at four times the pressure it was built for, and the late problems follow from that and from the scars in the atria.",
+     "lesion": "new-transposition-of-the-great-arteries-atrial-switch",
+     "focus": [
+      "baffle",
+      "transposition"
+     ]
+    }
+   ],
+   "related": {
+    "lesions": [
+     "166-tga-atrial-switch",
+     "new-transposition-of-the-great-arteries-septostomy",
+     "new-transposition-of-the-great-arteries-retraining"
+    ],
+    "operations": [
+     "balloon-septostomy",
+     "arterial-switch"
+    ],
+    "models": [
+     "mixing"
+    ]
+   }
+  },
+  {
+   "id": "rastelli",
+   "title": "Rastelli operation",
+   "kind": "surgery",
+   "article": 674,
+   "articles": [
+    674,
+    166
+   ],
+   "summary": "For transposition with a septal defect and pulmonary stenosis: a tunnel takes the left ventricle to the aorta through the defect, and a valved conduit takes the right ventricle to the lungs.",
+   "steps": [
+    {
+     "title": "Before",
+     "text": "Transposition with a ventricular septal defect and a narrow outlet from the left ventricle to the pulmonary artery. An arterial switch would turn that narrow outlet into the outlet to the aorta, so it cannot be used. The operation is usually done at about one to three years; a baby who is too blue is first given a systemic-to-pulmonary shunt.",
+     "lesion": "new-transposition-of-the-great-arteries-vsd-ps",
+     "focus": [
+      "vsd",
+      "ps"
+     ]
+    },
+    {
+     "title": "The tunnel",
+     "text": "The right ventricle is opened through a cut in its front wall. A patch is sewn in the shape of a sloping tunnel from the edges of the septal defect up to the ring of the aortic valve. Blood from the left ventricle now passes through the defect, along the tunnel and out through the aortic valve: the patch closes the defect and assigns the aorta to the left ventricle in one step. A defect smaller than the aortic valve is enlarged first.",
+     "lesion": "new-transposition-of-the-great-arteries-rastelli",
+     "focus": [
+      "rastelli"
+     ]
+    },
+    {
+     "title": "The pulmonary trunk is closed",
+     "text": "The pulmonary trunk is divided just above its narrow valve and the stump on the heart is sewn shut, so that nothing from the left ventricle escapes to the lungs.",
+     "lesion": "new-transposition-of-the-great-arteries-rastelli",
+     "focus": [
+      "pa-divided"
+     ]
+    },
+    {
+     "title": "The conduit",
+     "text": "A conduit, a tube containing a valve, is sewn from the cut in the right ventricle to the pulmonary artery, running outside the heart beneath the breastbone.",
+     "lesion": "new-transposition-of-the-great-arteries-rastelli",
+     "focus": [
+      "rastelli"
+     ]
+    },
+    {
+     "title": "The circulation after",
+     "text": "The left ventricle pumps to the body, the right ventricle to the lungs, and the saturation is normal. Both weaknesses are built in: the conduit does not grow and its valve stiffens, so it has to be replaced, usually more than once; and the tunnel is long and takes a bend, and can become too narrow as the heart grows.",
+     "lesion": "new-transposition-of-the-great-arteries-rastelli",
+     "focus": [
+      "rastelli"
+     ]
+    }
+   ],
+   "related": {
+    "lesions": [
+     "166-tga-vsd-ps",
+     "166-tga-rastelli",
+     "268-conduit-atresia",
+     "166-truncus-repair"
+    ],
+    "operations": [
+     "arterial-switch",
+     "bt-shunt",
+     "tof-repair-transannular"
+    ],
+    "models": []
+   }
+  },
+  {
+   "id": "tof-repair-valve-sparing",
+   "title": "Tetralogy of Fallot repair keeping the pulmonary valve",
+   "kind": "surgery",
+   "article": 268,
+   "articles": [
+    268
+   ],
+   "summary": "The septal defect is closed and the obstruction relieved below and at the valve, with the valve ring left intact.",
+   "steps": [
+    {
+     "title": "Before",
+     "text": "Tetralogy of Fallot. A large ventricular septal defect lies under an aorta that sits astride the septum, and the outflow from the right ventricle is narrowed below and at the pulmonary valve. Venous blood that cannot pass the narrowing crosses the defect into the aorta.",
+     "lesion": "268-unrepaired",
+     "focus": [
+      "vsd",
+      "override",
+      "infundibular",
+      "valvar"
+     ]
+    },
+    {
+     "title": "Closing the defect",
+     "text": "The child is placed on cardiopulmonary bypass and the heart is stopped. Most surgeons work through the right atrium and tricuspid valve and through the pulmonary trunk. A patch is sewn over the hole from the right ventricular side, set at an angle from the crest of the septum up to the front rim of the aortic valve, so the whole aortic valve is left on the left ventricular side. Stitches along the lower back edge are placed shallowly, because the bundle of His runs there.",
+     "lesion": "steps/lab-tof-repair-1",
+     "focus": [
+      "vsd-patch"
+     ]
+    },
+    {
+     "title": "Relieving the obstruction",
+     "text": "From below upward: the thickened muscle bands of the infundibulum are cut across and partly removed, and if the valve leaflets are fused at their edges the fusions are cut (valvotomy). The valve ring is then measured. Here it is large enough, so it is left intact and the outflow tract is closed directly or widened below the valve with a patch.",
+     "lesion": "268-repair-valve-sparing",
+     "focus": [
+      "infundibular-patch"
+     ]
+    },
+    {
+     "title": "The circulation after",
+     "text": "All venous blood goes to the lungs and all oxygenated blood to the body, and the aortic saturation is normal. Once the heart is beating, the right ventricular pressure is measured against the left: below about half is a good result. The valve still closes, so there is no free leak back into the right ventricle.",
+     "lesion": "268-repair-valve-sparing",
+     "focus": [
+      "vsd-patch",
+      "infundibular-patch"
+     ]
+    }
+   ],
+   "related": {
+    "lesions": [
+     "268-mild",
+     "268-severe",
+     "268-conduit-coronary"
+    ],
+    "operations": [
+     "tof-repair-transannular",
+     "bt-shunt",
+     "vsd-patch"
+    ],
+    "models": [
+     "tet-spell"
+    ]
+   }
+  },
+  {
+   "id": "tof-repair-transannular",
+   "title": "Tetralogy of Fallot repair with a transannular patch",
+   "kind": "surgery",
+   "article": 268,
+   "articles": [
+    268
+   ],
+   "summary": "When the valve ring is too small, the cut is carried through it and a patch widens infundibulum, ring and trunk; the price is a pulmonary valve that leaks freely.",
+   "steps": [
+    {
+     "title": "Before",
+     "text": "Tetralogy of Fallot with a pulmonary valve ring too small to carry the right ventricle's output.",
+     "lesion": "268-unrepaired",
+     "focus": [
+      "valvar",
+      "infundibular",
+      "small-pa"
+     ]
+    },
+    {
+     "title": "Closing the defect",
+     "text": "On cardiopulmonary bypass the ventricular septal defect is closed with a patch angled so that the whole aortic valve lies on the left ventricular side.",
+     "lesion": "steps/lab-tof-repair-1",
+     "focus": [
+      "vsd-patch"
+     ]
+    },
+    {
+     "title": "The transannular patch",
+     "text": "The muscle bands of the infundibulum are cut and partly removed. The ring is the one part of the narrow tract that cannot be widened by removing muscle, so the cut is carried upward from the infundibulum through the ring and along the pulmonary trunk, and an oval patch is sewn into the gap to widen all three. Surgeons keep it as short and narrow as will do.",
+     "lesion": "268-repair-tap",
+     "focus": [
+      "tap"
+     ]
+    },
+    {
+     "title": "The circulation after",
+     "text": "The aortic saturation is normal and the obstruction is gone. But a valve closes because its leaflets meet in the middle of a ring of fixed size; once the ring is split and a patch let in, they no longer reach each other. In diastole part of the blood sent to the lungs falls straight back into the right ventricle (free pulmonary regurgitation).",
+     "lesion": "268-repair-tap",
+     "focus": [
+      "tap"
+     ]
+    },
+    {
+     "title": "Years later: a new valve",
+     "text": "The regurgitation is tolerated for years, but the right ventricle slowly dilates under the volume. When it has enlarged enough, a pulmonary valve is put in, by operation or through a catheter.",
+     "lesion": "268-pvr",
+     "focus": [
+      "valve"
+     ]
+    }
+   ],
+   "related": {
+    "lesions": [
+     "268-severe",
+     "268-rvot-stent",
+     "268-conduit-atresia"
+    ],
+    "operations": [
+     "tof-repair-valve-sparing",
+     "bt-shunt",
+     "rastelli"
+    ],
+    "models": [
+     "tet-spell"
+    ]
+   }
+  },
+  {
+   "id": "vsd-patch",
+   "title": "Surgical patch closure of a ventricular septal defect",
+   "kind": "surgery",
+   "article": 126,
+   "articles": [
+    126,
+    419
+   ],
+   "summary": "A patch is sewn over the hole through the right atrium and tricuspid valve, without cutting the ventricle.",
+   "steps": [
+    {
+     "title": "Before",
+     "text": "A large (nonrestrictive) ventricular septal defect at about two months. Both ventricles are at the same pressure and, now that lung resistance has fallen, a large volume of blood crosses to the lungs and returns to the left heart.",
+     "lesion": "126-large",
+     "focus": [
+      "vsd"
+     ]
+    },
+    {
+     "title": "Bypass and the approach",
+     "text": "The chest is opened through the breastbone and the child is placed on cardiopulmonary bypass; the heart is stopped with cardioplegia. The surgeon opens the right atrium, not the ventricle, and looks down through the tricuspid valve at the defect. This leaves no scar in ventricular muscle.",
+     "lesion": "126-large",
+     "focus": [
+      "vsd"
+     ]
+    },
+    {
+     "title": "The patch",
+     "text": "A patch of synthetic cloth or of the child's own pericardium is cut to size and sewn to the rim of the defect on its right ventricular side. Along the back and lower rim of a perimembranous defect, where the bundle of His runs just under the surface, the stitches are placed several millimeters back from the edge, shallow, and the patch is anchored to the base of the tricuspid leaflet.",
+     "lesion": "126-patch",
+     "focus": [
+      "vsd"
+     ]
+    },
+    {
+     "title": "The circulation after",
+     "text": "The shunt is gone. The right ventricle and pulmonary artery return to their own low pressure, and the left heart no longer carries the extra volume.",
+     "lesion": "126-patch",
+     "focus": [
+      "vsd"
+     ]
+    }
+   ],
+   "related": {
+    "lesions": [
+     "419-vsd-shunt",
+     "419-vsd-closed",
+     "126-small"
+    ],
+    "operations": [
+     "vsd-device",
+     "pa-band",
+     "avsd-repair"
+    ],
+    "models": [
+     "pvr-fall"
+    ]
+   }
+  },
+  {
+   "id": "vsd-device",
+   "title": "Device closure of a muscular ventricular septal defect",
+   "kind": "catheter",
+   "article": 126,
+   "articles": [
+    126
+   ],
+   "summary": "A double-disc occluder delivered through a sheath fills the hole and grips the septum on both sides.",
+   "steps": [
+    {
+     "title": "Before",
+     "text": "A large muscular ventricular septal defect. It has a muscular rim all round and lies away from the valves and the bundle of His, which makes it suitable for a device, and it is the kind a surgeon struggles to see.",
+     "lesion": "126-muscular",
+     "focus": [
+      "vsd"
+     ]
+    },
+    {
+     "title": "Crossing the defect",
+     "text": "Nothing is cut. Catheters are passed from the blood vessels in the groin and neck. A wire is steered across the defect, usually from the left ventricle, where the opening is single and smooth, and a long sheath is advanced over it across the hole. In a small infant the same device can be placed through a needle in the wall of the beating right ventricle (the perventricular approach).",
+     "lesion": "126-muscular",
+     "focus": [
+      "vsd"
+     ]
+    },
+    {
+     "title": "The device opens",
+     "text": "The device is two flat discs of nickel-titanium wire mesh joined by a short, thick waist. The left ventricular disc is pushed out first and drawn back against the septum, the sheath is withdrawn to release the waist in the hole and then the right ventricular disc. When ultrasound shows it well seated and clear of the valves it is unscrewed from its cable.",
+     "lesion": "126-device",
+     "focus": [
+      "vsd"
+     ]
+    },
+    {
+     "title": "The circulation after",
+     "text": "The waist fills the hole and a disc grips the rim on each side. Closure is often not complete on the first day and becomes complete over the following months as the heart's own lining grows over the mesh.",
+     "lesion": "126-device",
+     "focus": [
+      "vsd"
+     ]
+    }
+   ],
+   "related": {
+    "lesions": [
+     "126-swiss",
+     "126-debanded"
+    ],
+    "operations": [
+     "vsd-patch",
+     "pa-band",
+     "pda-device"
+    ],
+    "models": [
+     "pvr-fall"
+    ]
+   }
+  },
+  {
+   "id": "avsd-repair",
+   "title": "Complete AVSD repair (two-patch technique)",
+   "kind": "surgery",
+   "article": 196,
+   "articles": [
+    196
+   ],
+   "summary": "The hole is closed at both levels and one common valve is turned into two that open fully and do not leak.",
+   "steps": [
+    {
+     "title": "Before",
+     "text": "A complete atrioventricular septal defect: a hole in the center of the heart at atrial and ventricular level, bridged by one common valve. Blood crosses from left to right at both levels and the lungs are flooded at high pressure.",
+     "lesion": "196-complete",
+     "focus": [
+      "avsd"
+     ]
+    },
+    {
+     "title": "Marking the valve",
+     "text": "Through the breastbone, on the heart-lung machine with the heart stopped, the surgeon opens the right atrium and looks down on the common valve. The leaflets are floated closed by filling the ventricles with cold saline, and the point on each bridging leaflet that lies over the septal crest is marked. Those two points define the line along which the valve will be divided into a left and a right valve.",
+     "lesion": "196-complete",
+     "focus": [
+      "avsd"
+     ]
+    },
+    {
+     "title": "The ventricular patch",
+     "text": "A patch of synthetic fabric or pericardium, cut to the shape of the scooped-out septum, is sewn along the right side of the crest of the ventricular septum underneath the bridging leaflets. Its upper, straight edge reaches the underside of the leaflets along the dividing line.",
+     "lesion": "steps/lab-avsd-repair-1",
+     "focus": [
+      "vsd-patch"
+     ]
+    },
+    {
+     "title": "The cleft",
+     "text": "The left valve is repaired. The cleft, the join between the left parts of the two bridging leaflets, is stitched closed from the septum toward the free edge, which gives a valve that closes like a mitral valve. Too little closure leaves a leak; too much can leave the opening too small.",
+     "lesion": "steps/lab-avsd-repair-1",
+     "focus": [
+      "primum-open"
+     ]
+    },
+    {
+     "title": "The atrial patch",
+     "text": "A second patch, of the child's own pericardium, closes the primum defect above the valve. Its lower edge is sewn to the upper edge of the first patch through the leaflets, so the leaflet tissue is sandwiched between the two patches. The last stitches are placed to avoid the AV node at the back rim of the atrial defect.",
+     "lesion": "196-repaired",
+     "focus": [
+      "asd-patch"
+     ]
+    },
+    {
+     "title": "The circulation after",
+     "text": "Oxygen-poor blood now goes only to the lungs and oxygen-rich blood only to the body. The valve has a partition beneath and above it, and its right and left parts hinge on that partition. The repaired left valve is the part most likely to leak later.",
+     "lesion": "196-repaired",
+     "focus": [
+      "asd-patch",
+      "vsd-patch"
+     ]
+    }
+   ],
+   "related": {
+    "lesions": [
+     "196-partial",
+     "196-pa-band"
+    ],
+    "figures": [
+     "196-common-valve",
+     "196-valve-repaired"
+    ],
+    "operations": [
+     "pa-band",
+     "vsd-patch"
+    ],
+    "models": [
+     "pvr-fall"
+    ]
+   }
+  },
+  {
+   "id": "pda-device",
+   "title": "Transcatheter closure of a patent ductus arteriosus",
+   "kind": "catheter",
+   "article": 259,
+   "articles": [
+    259
+   ],
+   "summary": "A plug or coil placed through a catheter fills the duct and makes it clot.",
+   "steps": [
+    {
+     "title": "Before",
+     "text": "A patent ductus arteriosus in a term infant or child. Aortic blood runs through the duct to the pulmonary artery, makes a second pass through the lungs and returns to the left heart, which carries the extra volume.",
+     "lesion": "steps/lab-pda-device-1",
+     "focus": [
+      "pda"
+     ]
+    },
+    {
+     "title": "The route",
+     "text": "Nothing is cut. A catheter is passed from the femoral vein up the inferior vena cava to the right atrium, through the tricuspid valve to the right ventricle, out into the pulmonary artery, and then through the duct into the descending aorta. Contrast injected into the aorta outlines the duct and gives its shape, length and narrowest diameter.",
+     "lesion": "steps/lab-pda-device-1",
+     "focus": [
+      "pda"
+     ]
+    },
+    {
+     "title": "The device",
+     "text": "A small duct can be closed with coils. A larger one is closed with a self-expanding plug of nickel-titanium mesh shaped like a champagne cork: it is pushed out of the catheter in the aorta, pulled back until its wide rim sits in the aortic end of the duct and its body fills the narrow part, checked with a further injection, and released by unscrewing it from its cable.",
+     "lesion": "259-device-closure",
+     "focus": [
+      "device"
+     ]
+    },
+    {
+     "title": "The circulation after",
+     "text": "The loop through the lungs is gone. The left heart returns to normal size over the following weeks to months, the diastolic pressure rises and the pulses stop bounding. Blood clots within the plug and the body covers it with its own lining.",
+     "lesion": "259-device-closure",
+     "focus": [
+      "device"
+     ]
+    }
+   ],
+   "related": {
+    "lesions": [
+     "259-preterm-pda",
+     "259-eisenmenger"
+    ],
+    "operations": [
+     "pda-ligation",
+     "vsd-device"
+    ],
+    "models": [
+     "pvr-fall"
+    ]
+   }
+  },
+  {
+   "id": "pda-ligation",
+   "title": "Surgical ligation of a patent ductus arteriosus",
+   "kind": "surgery",
+   "article": 259,
+   "articles": [
+    259
+   ],
+   "summary": "The duct is closed from outside with a clip or ties, through a cut between the ribs on the left.",
+   "steps": [
+    {
+     "title": "Before",
+     "text": "A preterm baby with a large duct that must be closed and cannot be closed by drugs or by a device. Aortic blood runs off into the lungs: the lungs are flooded, the left heart is volume-loaded and the body receives less.",
+     "lesion": "259-preterm-pda",
+     "focus": [
+      "pda"
+     ]
+    },
+    {
+     "title": "Exposure",
+     "text": "The duct lies at the back of the chest on the left, so it is reached through a cut between the ribs (a left posterolateral thoracotomy). No heart-lung machine is needed. The left lung is held gently forward and the membrane over the aorta is opened just above and below the duct.",
+     "lesion": "259-preterm-pda",
+     "focus": [
+      "pda"
+     ]
+    },
+    {
+     "title": "Identification",
+     "text": "This is the critical step: in a preterm baby the duct is often wider than the arch beside it, and the commonest serious error is to clip the left pulmonary artery or the aorta. The surgeon finds the left recurrent laryngeal nerve, which hooks under the arch around the duct. The duct is then squeezed shut with forceps as a test: the diastolic pressure rises at once and the pulse in the feet continues.",
+     "lesion": "259-preterm-pda",
+     "focus": [
+      "pda"
+     ]
+    },
+    {
+     "title": "Clip or ties",
+     "text": "In a preterm baby a single metal clip is placed across the duct, with the nerve held out of the way. In an older child the duct is tied with two or three ligatures or divided between clamps.",
+     "lesion": "259-ligation",
+     "focus": [
+      "ligated"
+     ]
+    },
+    {
+     "title": "The circulation after",
+     "text": "The run-off has stopped, so the diastolic pressure rises and the left heart no longer carries the extra volume. The structures beside the duct are the ones at risk: the recurrent laryngeal nerve above all.",
+     "lesion": "259-ligation",
+     "focus": [
+      "ligated"
+     ]
+    }
+   ],
+   "related": {
+    "lesions": [
+     "259-device-closure",
+     "steps/lab-pda-device-1"
+    ],
+    "operations": [
+     "pda-device",
+     "coarctation-repair"
+    ],
+    "models": [
+     "pvr-fall"
+    ]
+   }
+  },
+  {
+   "id": "coarctation-repair",
+   "title": "Coarctation repair (resection with extended end-to-end anastomosis)",
+   "kind": "surgery",
+   "article": 675,
+   "articles": [
+    675,
+    419,
+    279
+   ],
+   "summary": "The narrow segment is cut out with all its ductal tissue and the descending aorta is sewn to a long opening under the arch.",
+   "steps": [
+    {
+     "title": "Before",
+     "text": "A newborn with critical coarctation, stabilized on prostaglandin. With the duct open, the left ventricle supplies the upper body and the right ventricle supplies the lower body through the duct.",
+     "lesion": "new-coarctation-of-the-aorta-duct-open",
+     "focus": [
+      "coarctation",
+      "duct"
+     ]
+    },
+    {
+     "title": "Exposure",
+     "text": "The chest is opened on the left side between the ribs, and the left lung is held forward. No heart-lung machine is used. The surgeon frees the distal arch, the left subclavian artery, the isthmus, the duct and the upper descending aorta, protecting the recurrent laryngeal nerve, which hooks under the duct.",
+     "lesion": "new-coarctation-of-the-aorta-duct-open",
+     "focus": [
+      "coarctation"
+     ]
+    },
+    {
+     "title": "The duct is divided, clamps on",
+     "text": "The duct is tied and divided. One clamp is placed across the arch and a second across the descending aorta. For the minutes that the clamps are on, the lower body, including the spinal cord, lives on collateral flow, so the surgeon works fast.",
+     "lesion": "steps/lab-coarctation-repair-1",
+     "focus": [
+      "duct-tied",
+      "coarctation"
+     ]
+    },
+    {
+     "title": "Resection",
+     "text": "The aorta is cut across above and below the coarctation and the narrow segment is removed with all the ductal tissue. Ductal tissue left in the wall can go on contracting and scarring, and it is the usual cause of a narrowing that returns.",
+     "lesion": "steps/lab-coarctation-repair-1",
+     "focus": [
+      "coarctation"
+     ]
+    },
+    {
+     "title": "The extended anastomosis",
+     "text": "The underside of the arch is cut open lengthwise, back under the left subclavian artery toward the left carotid artery, and the upper end of the descending aorta is cut on a slant to match. The descending aorta is drawn up and sewn to this long opening. The suture line is long and oblique, and it widens the isthmus and the distal arch at the same stroke.",
+     "lesion": "new-coarctation-of-the-aorta-repaired",
+     "figure": "new-coarctation-of-the-aorta-op-end-to-end",
+     "focus": [
+      "duct"
+     ]
+    },
+    {
+     "title": "The circulation after",
+     "text": "The clamps are released, the lower one first, and the femoral pulses return at once. The left ventricle supplies the whole body through an open aorta. Everything in the repair is the child's own aorta, so it grows.",
+     "lesion": "new-coarctation-of-the-aorta-repaired",
+     "focus": [
+      "duct"
+     ]
+    }
+   ],
+   "related": {
+    "lesions": [
+     "new-coarctation-of-the-aorta-duct-closed",
+     "419-duct-systemic"
+    ],
+    "figures": [
+     "new-coarctation-of-the-aorta-op-end-to-end",
+     "new-coarctation-of-the-aorta-op-subclavian-flap",
+     "new-coarctation-of-the-aorta-op-arch",
+     "new-coarctation-of-the-aorta-balloon-stent"
+    ],
+    "operations": [
+     "pda-ligation",
+     "norwood"
+    ],
+    "models": [
+     "duct-coarctation"
+    ]
+   }
+  },
+  {
+   "id": "ross",
+   "title": "Ross operation",
+   "kind": "surgery",
+   "article": 279,
+   "articles": [
+    279
+   ],
+   "summary": "The patient's own pulmonary valve is moved to the aortic position and a donor valve takes its place.",
+   "steps": [
+    {
+     "title": "Before",
+     "text": "Severe aortic valve stenosis in a child whose valve can no longer be opened or repaired. The left ventricle generates a pressure far above the aorta's to force blood through the valve, and its wall has thickened.",
+     "lesion": "279-aortic-stenosis",
+     "focus": [
+      "as",
+      "lvh"
+     ]
+    },
+    {
+     "title": "The aortic root is removed",
+     "text": "On cardiopulmonary bypass with the heart stopped, the aorta is divided just above the valve. The diseased aortic valve and the root that carries it are cut out. The two coronary arteries are detached, each with a button of aortic wall around its opening.",
+     "lesion": "279-aortic-stenosis",
+     "focus": [
+      "as"
+     ]
+    },
+    {
+     "title": "The autograft is harvested",
+     "text": "The pulmonary trunk is divided just below its branches, and the pulmonary valve is lifted out of the right ventricle as a short cylinder, with a rim of muscle below it and a cuff of artery above. This piece is the autograft. The left coronary artery and its first branches run immediately behind it, and avoiding them is the delicate part.",
+     "lesion": "279-aortic-stenosis",
+     "focus": [
+      "as"
+     ]
+    },
+    {
+     "title": "The autograft becomes the aortic root",
+     "text": "The autograft is sewn onto the outflow of the left ventricle where the aortic valve was. The coronary buttons are sewn into openings made in its wall, the same coronary transfer performed in the arterial switch. Its top is joined to the ascending aorta.",
+     "lesion": "279-ross",
+     "focus": [
+      "lines"
+     ]
+    },
+    {
+     "title": "The homograft",
+     "text": "The gap left between the right ventricle and the pulmonary arteries is bridged with a pulmonary homograft: a pulmonary valve and artery from a human donor, preserved by freezing.",
+     "lesion": "279-ross",
+     "focus": [
+      "homograft"
+     ]
+    },
+    {
+     "title": "The circulation after",
+     "text": "The circulation is normal: no shunt, normal saturations, and no gradient across either outflow. The living valve, which grows and needs no anticoagulation, sits where the pressure is high; the donor valve, which will wear out, sits on the low-pressure side where a failing valve is tolerated for years and is far easier to replace.",
+     "lesion": "279-ross",
+     "focus": [
+      "lines",
+      "homograft"
+     ]
+    }
+   ],
+   "related": {
+    "lesions": [
+     "279-ross-konno",
+     "279-mechanical-valve",
+     "279-after-balloon",
+     "279-critical-as"
+    ],
+    "operations": [
+     "arterial-switch",
+     "alcapa-reimplantation"
+    ],
+    "models": []
+   }
+  },
+  {
+   "id": "alcapa-reimplantation",
+   "title": "ALCAPA repair by direct reimplantation",
+   "kind": "surgery",
+   "article": 554,
+   "articles": [
+    554
+   ],
+   "summary": "The left coronary artery is cut out of the pulmonary artery on a button of wall and sewn into the aorta, restoring a two-coronary system.",
+   "note": "The heart kit does not draw coronary arteries, so these steps have no lesion file. A step names a drawn figure (figures/args/<figure>.json, made by figures/custom/554-coronaries.py) to show as a static picture, or null where no drawing shows that moment and the text carries the step.",
+   "steps": [
+    {
+     "title": "Before",
+     "text": "The left coronary artery arises from the pulmonary artery. Once lung pressure has fallen after birth, blood from the right coronary artery runs through collaterals into the left coronary artery and out into the pulmonary artery, away from the heart muscle (coronary steal).",
+     "lesion": null,
+     "figure": "554-alcapa-steal"
+    },
+    {
+     "title": "Bypass, with the pulmonary arteries snared",
+     "text": "The operation is done through the breastbone on cardiopulmonary bypass. On bypass the pressure in the pulmonary artery falls close to zero, so the steal becomes total and the cardioplegia solution would run out the same way. The surgeon therefore tightens snares around the right and left pulmonary arteries as soon as bypass begins and places a vent in the left ventricle so that it is not stretched.",
+     "lesion": null,
+     "figure": "554-alcapa-steal"
+    },
+    {
+     "title": "The button",
+     "text": "No drawing shows this step; the next one shows the finished repair. The pulmonary artery is opened or divided just above its valve and the opening of the left coronary artery is found on its back wall. It is cut out together with a generous disc of the surrounding wall, the button, so that every stitch will be in arterial wall and none in the mouth of the coronary artery. The first part of the artery is freed until the button can reach the aorta without tension or kinking.",
+     "lesion": null,
+     "figure": null
+    },
+    {
+     "title": "Into the aorta",
+     "text": "A matching hole is cut in the side of the aorta facing it, above the aortic valve, and the button is sewn into the hole. The defect left in the pulmonary artery is closed with a patch of the patient's own pericardium, and the pulmonary artery is sewn back together.",
+     "lesion": null,
+     "figure": "554-reimplantation"
+    },
+    {
+     "title": "The circulation after",
+     "text": "The left coronary artery receives oxygen-rich blood at aortic diastolic pressure and flow in it is forward again. With both systems at the same pressure nothing drives blood through the collaterals, which regress with time.",
+     "lesion": null,
+     "figure": "554-reimplantation"
+    }
+   ],
+   "related": {
+    "lesions": [],
+    "figures": [
+     "554-normal-coronaries",
+     "554-alcapa-newborn",
+     "554-alcapa-steal",
+     "554-reimplantation",
+     "554-takeuchi",
+     "554-ligation"
+    ],
+    "operations": [
+     "arterial-switch",
+     "ross"
+    ],
+    "models": [
+     "pvr-fall"
+    ]
+   }
+  },
+  {
+   "id": "kawashima",
+   "title": "Kawashima operation",
+   "kind": "surgery",
+   "article": 555,
+   "articles": [
+    555,
+    676
+   ],
+   "summary": "A Glenn in a child whose inferior vena cava is interrupted: because the azygos vein joins the superior vena cava, upper and lower body blood go to the lungs in one step.",
+   "steps": [
+    {
+     "title": "Before",
+     "text": "A single ventricle with left isomerism. The inferior vena cava is interrupted, and blood from the lower body climbs the azygos vein to join the superior vena cava. Only the hepatic veins enter the atrium from below. Flow to the lungs was unobstructed, so a band was placed on the pulmonary trunk in the first weeks.",
+     "lesion": "steps/lab-kawashima-1",
+     "focus": [
+      "azygos",
+      "band"
+     ]
+    },
+    {
+     "title": "The connection",
+     "text": "The superior vena cava, which already carries the lower body's blood, is cut from the atrium and joined to the pulmonary artery, with the azygos vein left open. With two superior venae cavae both are connected. The pulmonary trunk is usually tied or divided.",
+     "lesion": "555-kawashima",
+     "focus": [
+      "kawashima",
+      "pa-divided"
+     ]
+    },
+    {
+     "title": "The circulation after",
+     "text": "All systemic venous blood except that of the liver, and of the heart's own veins, flows to the lungs without passing through the heart. Liver blood still mixes in the atrium, so the saturation is typically 85 to 90%, higher than after an ordinary Glenn.",
+     "lesion": "555-kawashima",
+     "focus": [
+      "kawashima",
+      "azygos"
+     ]
+    },
+    {
+     "title": "Why it is not the final stage",
+     "text": "Liver blood now reaches the lung arteries hardly at all, and something it carries, the hepatic factor, is needed to keep the small vessels of the lung in their normal form. Without it, direct connections form between small arteries and veins in the lungs (pulmonary arteriovenous malformations) and the child becomes steadily bluer.",
+     "lesion": "555-kawashima",
+     "focus": [
+      "kawashima"
+     ]
+    },
+    {
+     "title": "Completion: the hepatic veins",
+     "text": "A tube of synthetic material is sewn to the hepatic veins where they enter the atrium, the opening in the atrium is closed, and the tube is led outside the heart up to the pulmonary artery. This returns liver blood to the lungs and completes the Fontan circulation; the atrium now receives only pulmonary venous blood.",
+     "lesion": "555-kawashima-completed",
+     "focus": [
+      "hepatic-conduit"
+     ]
+    }
+   ],
+   "related": {
+    "lesions": [
+     "555-left-azygos",
+     "new-single-ventricle-and-fontan-circulation-kawashima"
+    ],
+    "operations": [
+     "glenn",
+     "fontan",
+     "pa-band"
+    ],
+    "models": [
+     "mixing"
+    ]
+   }
+  }
+ ],
+ "paths": [
+  {
+   "id": "hlhs-staged",
+   "title": "Hypoplastic left heart syndrome: fetus to Fontan",
+   "article": 253,
+   "lesions": [
+    "253-fetal",
+    "253-newborn",
+    "253-norwood-bt",
+    "253-glenn",
+    "253-fontan"
+   ],
+   "branches": {
+    "253-newborn": [
+     "253-norwood-bt",
+     "253-norwood-sano",
+     "253-hybrid"
+    ]
+   },
+   "operations": [
+    "norwood",
+    "sano",
+    "hybrid",
+    "glenn",
+    "fontan-fenestrated"
+   ]
+  },
+  {
+   "id": "single-ventricle-staged",
+   "title": "Single ventricle: first stage to Fontan",
+   "article": 676,
+   "lesions": [
+    "new-single-ventricle-and-fontan-circulation-shunt",
+    "new-single-ventricle-and-fontan-circulation-glenn",
+    "new-single-ventricle-and-fontan-circulation-fontan-fenestrated"
+   ],
+   "branches": {
+    "first stage": [
+     "new-single-ventricle-and-fontan-circulation-shunt",
+     "new-single-ventricle-and-fontan-circulation-band",
+     "new-single-ventricle-and-fontan-circulation-norwood"
+    ],
+    "new-single-ventricle-and-fontan-circulation-glenn": [
+     "new-single-ventricle-and-fontan-circulation-fontan-fenestrated",
+     "new-single-ventricle-and-fontan-circulation-fontan"
+    ]
+   },
+   "operations": [
+    "bt-shunt",
+    "pa-band",
+    "norwood",
+    "glenn",
+    "fontan-fenestrated",
+    "fontan"
+   ]
+  },
+  {
+   "id": "tricuspid-atresia-staged",
+   "title": "Tricuspid atresia: shunt, Glenn, Fontan",
+   "article": 166,
+   "lesions": [
+    "166-tricuspid-atresia",
+    "166-ta-shunt",
+    "166-ta-glenn",
+    "166-ta-fontan"
+   ],
+   "operations": [
+    "bt-shunt",
+    "glenn",
+    "fontan-fenestrated"
+   ]
+  },
+  {
+   "id": "tga-switch",
+   "title": "Transposition: septostomy and arterial switch",
+   "article": 674,
+   "lesions": [
+    "new-transposition-of-the-great-arteries-intact",
+    "new-transposition-of-the-great-arteries-septostomy",
+    "new-transposition-of-the-great-arteries-switch"
+   ],
+   "operations": [
+    "balloon-septostomy",
+    "arterial-switch"
+   ]
+  },
+  {
+   "id": "tof",
+   "title": "Tetralogy of Fallot: palliation, repair, valve replacement",
+   "article": 268,
+   "lesions": [
+    "268-severe",
+    "268-bt-shunt",
+    "268-repair-tap",
+    "268-pvr"
+   ],
+   "operations": [
+    "bt-shunt",
+    "tof-repair-transannular"
+   ]
+  },
+  {
+   "id": "vsd-band",
+   "title": "Multiple VSDs: band, then closure",
+   "article": 126,
+   "lesions": [
+    "126-swiss",
+    "126-band",
+    "126-debanded"
+   ],
+   "operations": [
+    "pa-band",
+    "vsd-patch",
+    "vsd-device"
+   ]
+  },
+  {
+   "id": "kawashima",
+   "title": "Left isomerism: Kawashima and completion",
+   "article": 555,
+   "lesions": [
+    "steps/lab-kawashima-1",
+    "555-kawashima",
+    "555-kawashima-completed"
+   ],
+   "operations": [
+    "kawashima"
+   ]
+  }
+ ]
+}

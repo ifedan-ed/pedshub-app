@@ -1,0 +1,66 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="316" viewBox="0 0 400 316" role="img" aria-label="Gentamicin levels of 8 mg/L at 1 h and 2 mg/L at 7 h, C(t) = 10.08·e^(−0.231t). On linear axes the fall is a curve; on a log axis it is a straight line of slope −k = −0.231 per h, back-extrapolated to C₀ ≈ 10.1, with t½ = 3.0 h." font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+<rect width="400" height="316" fill="#ffffff" />
+<defs><clipPath id="c3-semilog-c1"><rect x="45" y="43" width="142" height="172" /></clipPath><clipPath id="c3-semilog-c2"><rect x="243" y="43" width="130" height="172" /></clipPath></defs>
+<line x1="46" y1="214" x2="186" y2="214" stroke="#e2e8f0" stroke-width="1" stroke-linecap="butt" />
+<line x1="46" y1="157.3" x2="186" y2="157.3" stroke="#e2e8f0" stroke-width="1" stroke-linecap="butt" />
+<line x1="46" y1="100.7" x2="186" y2="100.7" stroke="#e2e8f0" stroke-width="1" stroke-linecap="butt" />
+<line x1="46" y1="44" x2="186" y2="44" stroke="#e2e8f0" stroke-width="1" stroke-linecap="butt" />
+<line x1="46" y1="214" x2="186" y2="214" stroke="#334155" stroke-width="1.3" stroke-linecap="square" />
+<line x1="46" y1="44" x2="46" y2="214" stroke="#334155" stroke-width="1.3" stroke-linecap="square" />
+<line x1="46" y1="214" x2="46" y2="218" stroke="#334155" stroke-width="1.3" stroke-linecap="butt" />
+<text x="46" y="233" font-size="14" fill="#475569" text-anchor="middle" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">0</text>
+<line x1="116" y1="214" x2="116" y2="218" stroke="#334155" stroke-width="1.3" stroke-linecap="butt" />
+<text x="116" y="233" font-size="14" fill="#475569" text-anchor="middle" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">5</text>
+<line x1="186" y1="214" x2="186" y2="218" stroke="#334155" stroke-width="1.3" stroke-linecap="butt" />
+<text x="186" y="233" font-size="14" fill="#475569" text-anchor="middle" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">10 h</text>
+<line x1="42" y1="214" x2="46" y2="214" stroke="#334155" stroke-width="1.3" stroke-linecap="butt" />
+<text x="38" y="219" font-size="14" fill="#475569" text-anchor="end" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">0</text>
+<line x1="42" y1="157.3" x2="46" y2="157.3" stroke="#334155" stroke-width="1.3" stroke-linecap="butt" />
+<text x="38" y="162.3" font-size="14" fill="#475569" text-anchor="end" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">4</text>
+<line x1="42" y1="100.7" x2="46" y2="100.7" stroke="#334155" stroke-width="1.3" stroke-linecap="butt" />
+<text x="38" y="105.7" font-size="14" fill="#475569" text-anchor="end" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">8</text>
+<line x1="42" y1="44" x2="46" y2="44" stroke="#334155" stroke-width="1.3" stroke-linecap="butt" />
+<text x="38" y="49" font-size="14" fill="#475569" text-anchor="end" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">12</text>
+<path d="M46,71.2 L47.6,74.8 L49.1,78.4 L50.7,81.8 L52.2,85.1 L53.8,88.4 L55.3,91.6 L56.9,94.7 L58.4,97.7 L60,100.7" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-dasharray="5 4" stroke-linejoin="round" stroke-linecap="round" clip-path="url(#c3-semilog-c1)" />
+<path d="M60,100.7 L61.6,103.6 L63.2,106.5 L64.8,109.3 L66.4,112 L68,114.6 L69.6,117.2 L71.2,119.7 L72.8,122.2 L74.4,124.6 L75.9,126.9 L77.5,129.2 L79.1,131.4 L80.7,133.5 L82.3,135.6 L83.9,137.6 L85.5,139.6 L87.1,141.6 L88.7,143.4 L90.3,145.3 L91.9,147.1 L93.5,148.8 L95.1,150.5 L96.7,152.1 L98.3,153.7 L99.9,155.3 L101.5,156.8 L103.1,158.3 L104.7,159.8 L106.3,161.2 L107.8,162.5 L109.4,163.9 L111,165.2 L112.6,166.5 L114.2,167.7 L115.8,168.9 L117.4,170.1 L119,171.2 L120.6,172.3 L122.2,173.4 L123.8,174.5 L125.4,175.5 L127,176.5 L128.6,177.5 L130.2,178.4 L131.8,179.3 L133.4,180.2 L135,181.1 L136.6,182 L138.2,182.8 L139.7,183.6 L141.3,184.4 L142.9,185.2 L144.5,185.9 L146.1,186.6 L147.7,187.4 L149.3,188 L150.9,188.7 L152.5,189.4 L154.1,190 L155.7,190.6 L157.3,191.2 L158.9,191.8 L160.5,192.4 L162.1,193 L163.7,193.5 L165.3,194.1 L166.9,194.6 L168.5,195.1 L170.1,195.6 L171.6,196 L173.2,196.5 L174.8,197 L176.4,197.4 L178,197.8 L179.6,198.3 L181.2,198.7 L182.8,199.1 L184.4,199.5 L186,199.8" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" clip-path="url(#c3-semilog-c1)" />
+<circle cx="60" cy="100.7" r="4.5" fill="#0f172a" stroke="#ffffff" stroke-width="1.5" />
+<circle cx="144" cy="185.7" r="4.5" fill="#0f172a" stroke="#ffffff" stroke-width="1.5" />
+<text x="38" y="22" font-size="15" fill="#0f172a" font-weight="700" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">linear axis</text>
+<text x="186" y="22" font-size="14" fill="#475569" text-anchor="end" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">C (mg/L)</text>
+<text x="68" y="94.7" font-size="14" fill="#0f172a" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">8</text>
+<text x="150" y="177.7" font-size="14" fill="#0f172a" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">2</text>
+<line x1="244" y1="214" x2="372" y2="214" stroke="#e2e8f0" stroke-width="1" stroke-linecap="butt" />
+<line x1="244" y1="171.5" x2="372" y2="171.5" stroke="#e2e8f0" stroke-width="1" stroke-linecap="butt" />
+<line x1="244" y1="129" x2="372" y2="129" stroke="#e2e8f0" stroke-width="1" stroke-linecap="butt" />
+<line x1="244" y1="86.5" x2="372" y2="86.5" stroke="#e2e8f0" stroke-width="1" stroke-linecap="butt" />
+<line x1="244" y1="44" x2="372" y2="44" stroke="#e2e8f0" stroke-width="1" stroke-linecap="butt" />
+<line x1="244" y1="214" x2="372" y2="214" stroke="#334155" stroke-width="1.3" stroke-linecap="square" />
+<line x1="244" y1="44" x2="244" y2="214" stroke="#334155" stroke-width="1.3" stroke-linecap="square" />
+<line x1="244" y1="214" x2="244" y2="218" stroke="#334155" stroke-width="1.3" stroke-linecap="butt" />
+<text x="244" y="233" font-size="14" fill="#475569" text-anchor="middle" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">0</text>
+<line x1="308" y1="214" x2="308" y2="218" stroke="#334155" stroke-width="1.3" stroke-linecap="butt" />
+<text x="308" y="233" font-size="14" fill="#475569" text-anchor="middle" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">5</text>
+<line x1="372" y1="214" x2="372" y2="218" stroke="#334155" stroke-width="1.3" stroke-linecap="butt" />
+<text x="372" y="233" font-size="14" fill="#475569" text-anchor="middle" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">10 h</text>
+<line x1="240" y1="214" x2="244" y2="214" stroke="#334155" stroke-width="1.3" stroke-linecap="butt" />
+<text x="236" y="219" font-size="14" fill="#475569" text-anchor="end" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">1</text>
+<line x1="240" y1="171.5" x2="244" y2="171.5" stroke="#334155" stroke-width="1.3" stroke-linecap="butt" />
+<text x="236" y="176.5" font-size="14" fill="#475569" text-anchor="end" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">2</text>
+<line x1="240" y1="129" x2="244" y2="129" stroke="#334155" stroke-width="1.3" stroke-linecap="butt" />
+<text x="236" y="134" font-size="14" fill="#475569" text-anchor="end" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">4</text>
+<line x1="240" y1="86.5" x2="244" y2="86.5" stroke="#334155" stroke-width="1.3" stroke-linecap="butt" />
+<text x="236" y="91.5" font-size="14" fill="#475569" text-anchor="end" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">8</text>
+<line x1="240" y1="44" x2="244" y2="44" stroke="#334155" stroke-width="1.3" stroke-linecap="butt" />
+<text x="236" y="49" font-size="14" fill="#475569" text-anchor="end" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">16</text>
+<path d="M244,72.3 L245.4,73.9 L246.8,75.5 L248.3,77.1 L249.7,78.6 L251.1,80.2 L252.5,81.8 L254,83.4 L255.4,84.9 L256.8,86.5" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-dasharray="5 4" stroke-linejoin="round" stroke-linecap="round" clip-path="url(#c3-semilog-c2)" />
+<path d="M256.8,86.5 L258.3,88.1 L259.7,89.7 L261.2,91.3 L262.6,93 L264.1,94.6 L265.5,96.2 L267,97.8 L268.5,99.4 L269.9,101 L271.4,102.6 L272.8,104.3 L274.3,105.9 L275.8,107.5 L277.2,109.1 L278.7,110.7 L280.1,112.3 L281.6,113.9 L283,115.6 L284.5,117.2 L286,118.8 L287.4,120.4 L288.9,122 L290.3,123.6 L291.8,125.2 L293.3,126.8 L294.7,128.5 L296.2,130.1 L297.6,131.7 L299.1,133.3 L300.5,134.9 L302,136.5 L303.5,138.1 L304.9,139.8 L306.4,141.4 L307.8,143 L309.3,144.6 L310.8,146.2 L312.2,147.8 L313.7,149.4 L315.1,151.1 L316.6,152.7 L318,154.3 L319.5,155.9 L321,157.5 L322.4,159.1 L323.9,160.7 L325.3,162.4 L326.8,164 L328.3,165.6 L329.7,167.2 L331.2,168.8 L332.6,170.4 L334.1,172 L335.5,173.7 L337,175.3 L338.5,176.9 L339.9,178.5 L341.4,180.1 L342.8,181.7 L344.3,183.3 L345.8,184.9 L347.2,186.6 L348.7,188.2 L350.1,189.8 L351.6,191.4 L353,193 L354.5,194.6 L356,196.2 L357.4,197.9 L358.9,199.5 L360.3,201.1 L361.8,202.7 L363.3,204.3 L364.7,205.9 L366.2,207.5 L367.6,209.2 L369.1,210.8 L370.5,212.4 L372,214" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" clip-path="url(#c3-semilog-c2)" />
+<circle cx="256.8" cy="86.5" r="4.5" fill="#0f172a" stroke="#ffffff" stroke-width="1.5" />
+<circle cx="333.6" cy="171.5" r="4.5" fill="#0f172a" stroke="#ffffff" stroke-width="1.5" />
+<text x="236" y="22" font-size="15" fill="#0f172a" font-weight="700" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">log axis</text>
+<text x="372" y="22" font-size="14" fill="#475569" text-anchor="end" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">C (mg/L)</text>
+<circle cx="244" cy="72.3" r="4.5" fill="#ffffff" stroke="#2563eb" stroke-width="2" />
+<text x="254" y="64.3" font-size="15" fill="#2563eb" font-weight="700" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">C₀ ≈ 10.1</text>
+<text x="200" y="268" font-size="15" fill="#0f172a" text-anchor="middle" font-weight="700" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">slope of ln C = −k = −0.231 /h</text>
+<text x="200" y="294" font-size="15" fill="#0f172a" text-anchor="middle" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">t½ = ln 2 ÷ k = 3.0 h</text>
+</svg>

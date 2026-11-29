@@ -1,0 +1,4750 @@
+{
+ "format": 1,
+ "about": "Slider models for the cardiology lab. These are teaching models, not patient simulations: a few resistances in series and in parallel, steady mean pressures and flows, and saturations as flow-weighted averages. They show the direction and rough size of an effect. Parameters that were chosen to reproduce an article's worked example, and anything without a source, are named under each model's assumptions. Say so on screen.",
+ "how_to_evaluate": "Start from each input's default (or the learner's value). Evaluate 'equations' in order; each defines one name from inputs and earlier names. Expressions use + - * / brackets and the functions exp, min, max, pow. 'checks' are worked results produced by lab/build.py from these same expressions (rounded to 3 places): a port should reproduce them.",
+ "bindings": "One binding per heart. 'lesion' is the file (a bare name in figures/kit/lesions, or steps/<name>). 'start' holds the inputs to set when the model opens on that heart, so the first frame equals the printed figure (inputs not named keep their defaults). 'title' replaces the figure's title while the model is in use. 'set' lists every change, with nothing left to infer: 'values' + 'field' replaces that printed number with the result named in 'from' ('format' is a Python-style format); every position listed is printed in that figure unless the item says 'adds_label': true, which marks a label the model adds on purpose; 'beside_printed': true means show the result next to the printed value and keep both; 'blood' recolors a part (arterial, venous or mixed) by the condition in 'when'; 'feature' (by id) or 'feature_kind' + 'param' changes a feature's parameter; 'readout' is a number to show beside the figure; 'switch_lesion' swaps to another lesion file when its condition holds. 'text' is a remark for the reader of this file, not an instruction.",
+ "units": "Resistance in WU·m² (mmHg per L/min/m²); flow in L/min/m²; pressure in mmHg, mean; saturation in %.",
+ "models": [
+  {
+   "id": "pvr-fall",
+   "title": "Pulmonary resistance falling after birth, with a hole or a duct",
+   "teaches": "Why a baby with a large VSD, AVSD or duct is well at birth and in heart failure at four to eight weeks: nothing about the hole changes, only the resistance of the lungs.",
+   "circuit": "Mean pressures and steady flows. The body is one resistance (SVR) fed from the aorta. The lungs are one resistance (PVR) fed from the pulmonary artery. The defect is a resistance (r_defect) joining aorta to pulmonary artery: zero for a nonrestrictive VSD, a complete AVSD or a wide duct, large for a small hole. The right ventricle delivers the body's venous return (qs) to the pulmonary artery, and the shunt adds to it.",
+   "inputs": [
+    {
+     "name": "age_days",
+     "label": "Age",
+     "unit": "days",
+     "min": 0,
+     "max": 90,
+     "step": 1,
+     "default": 42
+    },
+    {
+     "name": "large_shunt",
+     "label": "Lungs exposed to a large shunt",
+     "unit": "0 or 1",
+     "min": 0,
+     "max": 1,
+     "step": 1,
+     "default": 1,
+     "text": "1 = the slower, incomplete fall in PVR seen behind a large communication; 0 = the normal fall."
+    },
+    {
+     "name": "r_defect",
+     "label": "Resistance of the defect",
+     "unit": "WU·m²",
+     "min": 0,
+     "max": 1000000,
+     "step": 1,
+     "default": 0,
+     "presets": {
+      "nonrestrictive (large VSD, complete AVSD, wide duct)": 0,
+      "moderate": 12,
+      "restrictive (small VSD)": 65,
+      "no defect": 1000000
+     }
+    },
+    {
+     "name": "svr",
+     "label": "Systemic vascular resistance",
+     "unit": "WU·m²",
+     "min": 10,
+     "max": 30,
+     "step": 1,
+     "default": 18
+    },
+    {
+     "name": "qs",
+     "label": "Flow to the body",
+     "unit": "L/min/m²",
+     "min": 2,
+     "max": 4.5,
+     "step": 0.1,
+     "default": 3
+    },
+    {
+     "name": "p_ra",
+     "label": "Right atrial pressure",
+     "unit": "mmHg (mean)",
+     "min": 0,
+     "max": 15,
+     "step": 1,
+     "default": 3,
+     "advanced": true
+    },
+    {
+     "name": "p_la",
+     "label": "Left atrial pressure",
+     "unit": "mmHg (mean)",
+     "min": 3,
+     "max": 25,
+     "step": 1,
+     "default": 8,
+     "advanced": true
+    },
+    {
+     "name": "s_pv",
+     "label": "Pulmonary venous saturation",
+     "unit": "%",
+     "min": 85,
+     "max": 100,
+     "step": 1,
+     "default": 98,
+     "advanced": true
+    },
+    {
+     "name": "extraction",
+     "label": "Saturation the tissues remove",
+     "unit": "points",
+     "min": 15,
+     "max": 45,
+     "step": 1,
+     "default": 28,
+     "advanced": true
+    }
+   ],
+   "equations": [
+    {
+     "name": "ratio_end",
+     "expr": "0.10 + 0.30 * large_shunt",
+     "text": "PVR as a fraction of SVR once the fall is complete: a tenth normally, higher behind a large shunt."
+    },
+    {
+     "name": "fast_share",
+     "expr": "0.8 - 0.3 * large_shunt",
+     "text": "Share of the fall that happens in the first days."
+    },
+    {
+     "name": "tau_slow",
+     "unit": "days",
+     "expr": "10 + 11 * large_shunt",
+     "text": "Time constant of the slow part of the fall (thinning of the muscle in the small lung arteries)."
+    },
+    {
+     "name": "pvr_ratio",
+     "expr": "ratio_end + (0.9 - ratio_end) * (fast_share * exp(-age_days / 1.5) + (1 - fast_share) * exp(-age_days / tau_slow))",
+     "text": "PVR as a fraction of SVR at this age: 0.9 on the first day, falling fast, then slowly."
+    },
+    {
+     "name": "pvr",
+     "unit": "WU·m²",
+     "expr": "svr * pvr_ratio"
+    },
+    {
+     "name": "p_ao",
+     "unit": "mmHg (mean)",
+     "expr": "p_ra + qs * svr",
+     "text": "Mean aortic pressure needed to drive the body's flow through SVR."
+    },
+    {
+     "name": "coupling",
+     "expr": "pvr / max(r_defect, 0.001)",
+     "text": "How strongly the defect ties pulmonary artery pressure to aortic pressure."
+    },
+    {
+     "name": "p_pa",
+     "unit": "mmHg (mean)",
+     "expr": "(p_la + pvr * qs + coupling * p_ao) / (1 + coupling)",
+     "text": "Mean pulmonary artery pressure. With no defect it is left atrial pressure plus what the body's return needs to cross the lungs; with a large defect it equals aortic pressure."
+    },
+    {
+     "name": "qp",
+     "unit": "L/min/m²",
+     "expr": "(p_pa - p_la) / pvr",
+     "text": "Flow through the lungs = pressure drop across them / PVR."
+    },
+    {
+     "name": "qpqs",
+     "expr": "qp / qs",
+     "text": "Qp:Qs."
+    },
+    {
+     "name": "left_heart_volume",
+     "unit": "x normal",
+     "expr": "max(qpqs, 1)",
+     "text": "Volume the left atrium and left ventricle must accept, as a multiple of normal: all of the lung flow returns to them."
+    },
+    {
+     "name": "q_low",
+     "expr": "min(qpqs, 1)",
+     "text": "The flow ratio capped at 1: below 1 the shunt is right to left."
+    },
+    {
+     "name": "q_high",
+     "expr": "max(qpqs, 1)",
+     "text": "The flow ratio floored at 1: above 1 the shunt is left to right."
+    },
+    {
+     "name": "s_ao",
+     "unit": "%",
+     "expr": "s_pv - extraction * (1 - q_low) / q_low",
+     "text": "Aortic saturation. With a left-to-right shunt the aorta carries pure pulmonary venous blood. With a right-to-left shunt the aorta carries lung blood and venous blood in the proportion q : (1 - q), and the venous blood is itself 'extraction' points below the aorta."
+    },
+    {
+     "name": "s_sv",
+     "unit": "%",
+     "expr": "s_ao - extraction",
+     "text": "Systemic venous saturation: what is left after the tissues have taken their oxygen."
+    },
+    {
+     "name": "s_pa",
+     "unit": "%",
+     "expr": "s_pv - (s_pv - s_sv) / q_high",
+     "text": "Pulmonary artery saturation. With a left-to-right shunt it is venous blood plus the shunted lung blood (the step-up); with a right-to-left shunt it is venous blood."
+    }
+   ],
+   "outputs": [
+    "pvr_ratio",
+    "pvr",
+    "p_ao",
+    "p_pa",
+    "qp",
+    "qpqs",
+    "left_heart_volume",
+    "s_ao",
+    "s_sv",
+    "s_pa"
+   ],
+   "bindings": [
+    {
+     "lesion": "126-large",
+     "title": "Large (nonrestrictive) VSD",
+     "start": {
+      "age_days": 60
+     },
+     "set": [
+      {
+       "values": "SVC",
+       "field": "sat",
+       "from": "s_sv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "IVC",
+       "field": "sat",
+       "from": "s_sv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "RA",
+       "field": "sat",
+       "from": "s_sv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "PA",
+       "field": "sat",
+       "from": "s_pa",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "PVs",
+       "field": "sat",
+       "from": "s_pv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "LA",
+       "field": "sat",
+       "from": "s_pv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "LV",
+       "field": "sat",
+       "from": "s_pv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "Ao",
+       "field": "sat",
+       "from": "s_ao",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "PA",
+       "field": "p",
+       "from": "p_pa",
+       "format": "m {0:.0f}",
+       "beside_printed": true
+      },
+      {
+       "feature_kind": "vsd",
+       "param": "flow",
+       "when": "qpqs >= 1",
+       "then": "LR",
+       "else": "RL"
+      },
+      {
+       "blood": "PA",
+       "when": "qpqs > 1.05",
+       "then": "mixed",
+       "else": "venous"
+      },
+      {
+       "blood": "Ao",
+       "when": "qpqs < 0.95",
+       "then": "mixed",
+       "else": "arterial"
+      },
+      {
+       "readout": "Qp:Qs",
+       "from": "qpqs",
+       "format": "{0:.1f}"
+      },
+      {
+       "readout": "PVR / SVR",
+       "from": "pvr_ratio",
+       "format": "{0:.2f}"
+      },
+      {
+       "readout": "Left heart volume",
+       "from": "left_heart_volume",
+       "format": "{0:.1f} x normal"
+      }
+     ],
+     "text": "The printed systolic pressures (100 syst) stay at every age: with a nonrestrictive defect both ventricles and the pulmonary artery remain at systemic pressure."
+    },
+    {
+     "lesion": "126-muscular",
+     "start": {
+      "age_days": 60
+     },
+     "set": [
+      {
+       "values": "SVC",
+       "field": "sat",
+       "from": "s_sv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "IVC",
+       "field": "sat",
+       "from": "s_sv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "RA",
+       "field": "sat",
+       "from": "s_sv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "PA",
+       "field": "sat",
+       "from": "s_pa",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "PVs",
+       "field": "sat",
+       "from": "s_pv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "LA",
+       "field": "sat",
+       "from": "s_pv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "LV",
+       "field": "sat",
+       "from": "s_pv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "Ao",
+       "field": "sat",
+       "from": "s_ao",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "PA",
+       "field": "p",
+       "from": "p_pa",
+       "format": "m {0:.0f}",
+       "beside_printed": true
+      },
+      {
+       "feature_kind": "vsd",
+       "param": "flow",
+       "when": "qpqs >= 1",
+       "then": "LR",
+       "else": "RL"
+      },
+      {
+       "blood": "PA",
+       "when": "qpqs > 1.05",
+       "then": "mixed",
+       "else": "venous"
+      },
+      {
+       "blood": "Ao",
+       "when": "qpqs < 0.95",
+       "then": "mixed",
+       "else": "arterial"
+      },
+      {
+       "readout": "Qp:Qs",
+       "from": "qpqs",
+       "format": "{0:.1f}"
+      },
+      {
+       "readout": "PVR / SVR",
+       "from": "pvr_ratio",
+       "format": "{0:.2f}"
+      },
+      {
+       "readout": "Left heart volume",
+       "from": "left_heart_volume",
+       "format": "{0:.1f} x normal"
+      }
+     ],
+     "text": "The printed systolic pressures (100 syst) stay at every age: with a nonrestrictive defect both ventricles and the pulmonary artery remain at systemic pressure."
+    },
+    {
+     "lesion": "126-swiss",
+     "start": {
+      "age_days": 60
+     },
+     "set": [
+      {
+       "values": "SVC",
+       "field": "sat",
+       "from": "s_sv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "IVC",
+       "field": "sat",
+       "from": "s_sv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "RA",
+       "field": "sat",
+       "from": "s_sv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "PA",
+       "field": "sat",
+       "from": "s_pa",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "PVs",
+       "field": "sat",
+       "from": "s_pv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "LA",
+       "field": "sat",
+       "from": "s_pv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "LV",
+       "field": "sat",
+       "from": "s_pv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "Ao",
+       "field": "sat",
+       "from": "s_ao",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "PA",
+       "field": "p",
+       "from": "p_pa",
+       "format": "m {0:.0f}",
+       "beside_printed": true
+      },
+      {
+       "feature_kind": "vsd",
+       "param": "flow",
+       "when": "qpqs >= 1",
+       "then": "LR",
+       "else": "RL"
+      },
+      {
+       "blood": "PA",
+       "when": "qpqs > 1.05",
+       "then": "mixed",
+       "else": "venous"
+      },
+      {
+       "blood": "Ao",
+       "when": "qpqs < 0.95",
+       "then": "mixed",
+       "else": "arterial"
+      },
+      {
+       "readout": "Qp:Qs",
+       "from": "qpqs",
+       "format": "{0:.1f}"
+      },
+      {
+       "readout": "PVR / SVR",
+       "from": "pvr_ratio",
+       "format": "{0:.2f}"
+      },
+      {
+       "readout": "Left heart volume",
+       "from": "left_heart_volume",
+       "format": "{0:.1f} x normal"
+      }
+     ],
+     "text": "The printed systolic pressures (100 syst) stay at every age: with a nonrestrictive defect both ventricles and the pulmonary artery remain at systemic pressure."
+    },
+    {
+     "lesion": "419-vsd-shunt",
+     "start": {
+      "age_days": 60
+     },
+     "set": [
+      {
+       "values": "SVC",
+       "field": "sat",
+       "from": "s_sv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "IVC",
+       "field": "sat",
+       "from": "s_sv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "RA",
+       "field": "sat",
+       "from": "s_sv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "PA",
+       "field": "sat",
+       "from": "s_pa",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "PVs",
+       "field": "sat",
+       "from": "s_pv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "LA",
+       "field": "sat",
+       "from": "s_pv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "LV",
+       "field": "sat",
+       "from": "s_pv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "Ao",
+       "field": "sat",
+       "from": "s_ao",
+       "format": "{0:.0f}"
+      },
+      {
+       "feature_kind": "vsd",
+       "param": "flow",
+       "when": "qpqs >= 1",
+       "then": "LR",
+       "else": "RL"
+      },
+      {
+       "blood": "PA",
+       "when": "qpqs > 1.05",
+       "then": "mixed",
+       "else": "venous"
+      },
+      {
+       "blood": "Ao",
+       "when": "qpqs < 0.95",
+       "then": "mixed",
+       "else": "arterial"
+      },
+      {
+       "readout": "Qp:Qs",
+       "from": "qpqs",
+       "format": "{0:.1f}"
+      },
+      {
+       "readout": "PVR / SVR",
+       "from": "pvr_ratio",
+       "format": "{0:.2f}"
+      },
+      {
+       "readout": "Left heart volume",
+       "from": "left_heart_volume",
+       "format": "{0:.1f} x normal"
+      }
+     ]
+    },
+    {
+     "lesion": "126-small",
+     "start": {
+      "age_days": 60,
+      "large_shunt": 0,
+      "r_defect": 65
+     },
+     "set": [
+      {
+       "values": "SVC",
+       "field": "sat",
+       "from": "s_sv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "IVC",
+       "field": "sat",
+       "from": "s_sv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "RA",
+       "field": "sat",
+       "from": "s_sv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "PA",
+       "field": "sat",
+       "from": "s_pa",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "PVs",
+       "field": "sat",
+       "from": "s_pv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "LA",
+       "field": "sat",
+       "from": "s_pv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "LV",
+       "field": "sat",
+       "from": "s_pv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "Ao",
+       "field": "sat",
+       "from": "s_ao",
+       "format": "{0:.0f}"
+      },
+      {
+       "feature_kind": "vsd",
+       "param": "flow",
+       "when": "qpqs >= 1",
+       "then": "LR",
+       "else": "RL"
+      },
+      {
+       "readout": "Qp:Qs",
+       "from": "qpqs",
+       "format": "{0:.1f}"
+      },
+      {
+       "readout": "PVR / SVR",
+       "from": "pvr_ratio",
+       "format": "{0:.2f}"
+      },
+      {
+       "readout": "Left heart volume",
+       "from": "left_heart_volume",
+       "format": "{0:.1f} x normal"
+      }
+     ]
+    },
+    {
+     "lesion": "196-complete",
+     "start": {
+      "age_days": 60
+     },
+     "set": [
+      {
+       "feature_kind": "avsd",
+       "param": "flow",
+       "when": "qpqs >= 1",
+       "then": "LR",
+       "else": "RL"
+      },
+      {
+       "readout": "Qp:Qs",
+       "from": "qpqs",
+       "format": "{0:.1f}"
+      },
+      {
+       "readout": "PVR / SVR",
+       "from": "pvr_ratio",
+       "format": "{0:.2f}"
+      },
+      {
+       "readout": "Left heart volume",
+       "from": "left_heart_volume",
+       "format": "{0:.1f} x normal"
+      }
+     ],
+     "text": "The printed saturations stay: they include shunting at atrial level, which the model does not divide from the ventricular shunt."
+    },
+    {
+     "lesion": "259-preterm-pda",
+     "start": {
+      "age_days": 32,
+      "s_pv": 93
+     },
+     "set": [
+      {
+       "values": "SVC",
+       "field": "sat",
+       "from": "s_sv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "IVC",
+       "field": "sat",
+       "from": "s_sv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "RA",
+       "field": "sat",
+       "from": "s_sv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "RV",
+       "field": "sat",
+       "from": "s_sv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "PA",
+       "field": "sat",
+       "from": "s_pa",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "PVs",
+       "field": "sat",
+       "from": "s_pv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "LA",
+       "field": "sat",
+       "from": "s_pv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "LV",
+       "field": "sat",
+       "from": "s_pv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "Ao",
+       "field": "sat",
+       "from": "s_ao",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "DAo",
+       "field": "sat",
+       "from": "s_pv",
+       "format": "{0:.0f}"
+      },
+      {
+       "feature_kind": "pda",
+       "param": "flow",
+       "when": "qpqs >= 1",
+       "then": "LR",
+       "else": "RL"
+      },
+      {
+       "readout": "Qp:Qs",
+       "from": "qpqs",
+       "format": "{0:.1f}"
+      },
+      {
+       "readout": "PVR / SVR",
+       "from": "pvr_ratio",
+       "format": "{0:.2f}"
+      },
+      {
+       "readout": "Left heart volume",
+       "from": "left_heart_volume",
+       "format": "{0:.1f} x normal"
+      }
+     ]
+    },
+    {
+     "lesion": "steps/lab-pda-device-1",
+     "start": {
+      "age_days": 60
+     },
+     "set": [
+      {
+       "values": "SVC",
+       "field": "sat",
+       "from": "s_sv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "IVC",
+       "field": "sat",
+       "from": "s_sv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "RA",
+       "field": "sat",
+       "from": "s_sv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "RV",
+       "field": "sat",
+       "from": "s_sv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "PVs",
+       "field": "sat",
+       "from": "s_pv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "LA",
+       "field": "sat",
+       "from": "s_pv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "LV",
+       "field": "sat",
+       "from": "s_pv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "Ao",
+       "field": "sat",
+       "from": "s_ao",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "PA",
+       "field": "sat",
+       "from": "s_pa",
+       "format": "{0:.0f}",
+       "adds_label": true
+      },
+      {
+       "feature_kind": "pda",
+       "param": "flow",
+       "when": "qpqs >= 1",
+       "then": "LR",
+       "else": "RL"
+      },
+      {
+       "readout": "Qp:Qs",
+       "from": "qpqs",
+       "format": "{0:.1f}"
+      },
+      {
+       "readout": "PVR / SVR",
+       "from": "pvr_ratio",
+       "format": "{0:.2f}"
+      },
+      {
+       "readout": "Left heart volume",
+       "from": "left_heart_volume",
+       "format": "{0:.1f} x normal"
+      }
+     ]
+    },
+    {
+     "lesion": "normal",
+     "start": {
+      "age_days": 60,
+      "large_shunt": 0,
+      "r_defect": 1000000
+     },
+     "set": [
+      {
+       "values": "PA",
+       "field": "p",
+       "from": "p_pa",
+       "format": "m {0:.0f}",
+       "beside_printed": true
+      },
+      {
+       "readout": "PVR / SVR",
+       "from": "pvr_ratio",
+       "format": "{0:.2f}"
+      }
+     ],
+     "text": "No defect: the model shows only the normal fall in pulmonary artery pressure with age."
+    },
+    {
+     "lesion": "535-newborn-normal",
+     "start": {
+      "age_days": 60,
+      "large_shunt": 0,
+      "r_defect": 1000000
+     },
+     "set": [
+      {
+       "readout": "Pulmonary artery pressure",
+       "from": "p_pa",
+       "format": "mean {0:.0f} mmHg"
+      },
+      {
+       "readout": "PVR / SVR",
+       "from": "pvr_ratio",
+       "format": "{0:.2f}"
+      }
+     ],
+     "text": "No defect: the model shows only the normal fall in pulmonary artery pressure with age."
+    }
+   ],
+   "assumptions": [
+    "Mean pressures and steady flow stand in for a pulsatile heart; a VSD shunts in systole only.",
+    "The body's flow (qs) and SVR are held constant, so aortic pressure is constant. In a real infant systemic flow tends to fall as the shunt grows.",
+    "Left atrial pressure is an input and does not rise with lung flow.",
+    "The end points of the PVR curve are sourced (0.9 of SVR on day one: article 126, 'close to SVR'; a tenth of SVR when the fall is complete: article 126 and CURRENT). Behind a large shunt the fall is slower and stops higher (Rudolph); the value 0.40 was chosen so that a large VSD at two months has the Qp:Qs of 2.2 of article 419's worked example (figures 126-large and 419-vsd-shunt), and is not a measurement. The time constants (1.5 days; 10 or 21 days) were chosen to fit 'within 2-3 days' (Nelson), '4-6 weeks' (CURRENT) and '2 to 3 months' (Rudolph).",
+    "The r_defect presets (12 and 65) were chosen to reproduce article 126's description of moderate and restrictive defects (restrictive: Qp:Qs under 1.5 with normal pulmonary artery pressure; 65 gives the 75% pulmonary artery saturation of figure 126-small); they are not measured resistances."
+   ],
+   "sources": [
+    "art126",
+    "art419",
+    "art259",
+    "nelson-pvr",
+    "current-pvr",
+    "rudolph-delay",
+    "kit"
+   ],
+   "checks": [
+    {
+     "text": "Large VSD, first day",
+     "in": {
+      "age_days": 0
+     },
+     "out": {
+      "pvr_ratio": 0.9,
+      "pvr": 16.2,
+      "p_ao": 57,
+      "p_pa": 57.0,
+      "qp": 3.025,
+      "qpqs": 1.008,
+      "left_heart_volume": 1.008,
+      "s_ao": 98.0,
+      "s_sv": 70.0,
+      "s_pa": 70.229
+     }
+    },
+    {
+     "text": "Large VSD, 2 weeks",
+     "in": {
+      "age_days": 14
+     },
+     "out": {
+      "pvr_ratio": 0.528,
+      "pvr": 9.511,
+      "p_ao": 57,
+      "p_pa": 56.998,
+      "qp": 5.152,
+      "qpqs": 1.717,
+      "left_heart_volume": 1.717,
+      "s_ao": 98.0,
+      "s_sv": 70.0,
+      "s_pa": 81.695
+     }
+    },
+    {
+     "text": "Large VSD, 6 weeks",
+     "in": {
+      "age_days": 42
+     },
+     "out": {
+      "pvr_ratio": 0.434,
+      "pvr": 7.809,
+      "p_ao": 57,
+      "p_pa": 56.997,
+      "qp": 6.274,
+      "qpqs": 2.091,
+      "left_heart_volume": 2.091,
+      "s_ao": 98.0,
+      "s_sv": 70.0,
+      "s_pa": 84.612
+     }
+    },
+    {
+     "text": "Large VSD, 8 weeks",
+     "in": {
+      "age_days": 56
+     },
+     "out": {
+      "pvr_ratio": 0.417,
+      "pvr": 7.513,
+      "p_ao": 57,
+      "p_pa": 56.996,
+      "qp": 6.522,
+      "qpqs": 2.174,
+      "left_heart_volume": 2.174,
+      "s_ao": 98.0,
+      "s_sv": 70.0,
+      "s_pa": 85.12
+     }
+    },
+    {
+     "text": "Large VSD, 2 months (figure 126-large)",
+     "in": {
+      "age_days": 60
+     },
+     "out": {
+      "pvr_ratio": 0.414,
+      "pvr": 7.458,
+      "p_ao": 57,
+      "p_pa": 56.996,
+      "qp": 6.569,
+      "qpqs": 2.19,
+      "left_heart_volume": 2.19,
+      "s_ao": 98.0,
+      "s_sv": 70.0,
+      "s_pa": 85.213
+     }
+    },
+    {
+     "text": "Small VSD, 2 months (figure 126-small)",
+     "in": {
+      "age_days": 60,
+      "large_shunt": 0,
+      "r_defect": 65
+     },
+     "out": {
+      "pvr_ratio": 0.1,
+      "pvr": 1.807,
+      "p_ao": 57,
+      "p_pa": 14.6,
+      "qp": 3.652,
+      "qpqs": 1.217,
+      "left_heart_volume": 1.217,
+      "s_ao": 98.0,
+      "s_sv": 70.0,
+      "s_pa": 75.001
+     }
+    },
+    {
+     "text": "No defect, first day",
+     "in": {
+      "age_days": 0,
+      "large_shunt": 0,
+      "r_defect": 1000000
+     },
+     "out": {
+      "pvr_ratio": 0.9,
+      "pvr": 16.2,
+      "p_ao": 57,
+      "p_pa": 56.6,
+      "qp": 3.0,
+      "qpqs": 1.0,
+      "left_heart_volume": 1.0,
+      "s_ao": 98.0,
+      "s_sv": 70.0,
+      "s_pa": 70.0
+     }
+    },
+    {
+     "text": "No defect, 6 weeks",
+     "in": {
+      "age_days": 42,
+      "large_shunt": 0,
+      "r_defect": 1000000
+     },
+     "out": {
+      "pvr_ratio": 0.102,
+      "pvr": 1.843,
+      "p_ao": 57,
+      "p_pa": 13.53,
+      "qp": 3.0,
+      "qpqs": 1.0,
+      "left_heart_volume": 1.0,
+      "s_ao": 98.0,
+      "s_sv": 70.0,
+      "s_pa": 70.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "duct-pulmonary",
+   "title": "The duct closing when the lungs depend on it",
+   "teaches": "In pulmonary atresia all lung flow passes through the duct. As it narrows, less blood is oxygenated and the saturation falls; prostaglandin reopens it.",
+   "circuit": "The aorta feeds two paths in parallel: the body (SVR) and, through the duct and then the lungs in series (r_duct + PVR), the left atrium. All blood mixes before it reaches the aorta.",
+   "inputs": [
+    {
+     "name": "duct",
+     "label": "Duct diameter",
+     "unit": "fraction of fully open",
+     "min": 0.3,
+     "max": 1,
+     "step": 0.01,
+     "default": 1,
+     "presets": {
+      "on prostaglandin": 1
+     }
+    },
+    {
+     "name": "r_duct_open",
+     "label": "Resistance of the open duct",
+     "unit": "WU·m²",
+     "min": 1,
+     "max": 20,
+     "step": 1,
+     "default": 5.8,
+     "advanced": true
+    },
+    {
+     "name": "pvr",
+     "label": "Pulmonary vascular resistance",
+     "unit": "WU·m²",
+     "min": 1,
+     "max": 10,
+     "step": 0.5,
+     "default": 3,
+     "advanced": true
+    },
+    {
+     "name": "svr",
+     "label": "Systemic vascular resistance",
+     "unit": "WU·m²",
+     "min": 10,
+     "max": 30,
+     "step": 1,
+     "default": 18
+    },
+    {
+     "name": "qs",
+     "label": "Flow to the body",
+     "unit": "L/min/m²",
+     "min": 2,
+     "max": 4.5,
+     "step": 0.1,
+     "default": 3,
+     "advanced": true
+    },
+    {
+     "name": "p_ra",
+     "label": "Right atrial pressure",
+     "unit": "mmHg (mean)",
+     "min": 0,
+     "max": 15,
+     "step": 1,
+     "default": 3,
+     "advanced": true
+    },
+    {
+     "name": "p_la",
+     "label": "Left atrial pressure",
+     "unit": "mmHg (mean)",
+     "min": 3,
+     "max": 25,
+     "step": 1,
+     "default": 8,
+     "advanced": true
+    },
+    {
+     "name": "s_pv",
+     "label": "Pulmonary venous saturation",
+     "unit": "%",
+     "min": 85,
+     "max": 100,
+     "step": 1,
+     "default": 98,
+     "advanced": true
+    },
+    {
+     "name": "extraction",
+     "label": "Saturation the tissues remove",
+     "unit": "points",
+     "min": 15,
+     "max": 45,
+     "step": 1,
+     "default": 25,
+     "advanced": true
+    }
+   ],
+   "equations": [
+    {
+     "name": "p_ao",
+     "unit": "mmHg (mean)",
+     "expr": "p_ra + qs * svr"
+    },
+    {
+     "name": "r_duct",
+     "unit": "WU·m²",
+     "expr": "r_duct_open / pow(duct, 4)",
+     "text": "Resistance of a tube rises with the inverse fourth power of its radius (Poiseuille)."
+    },
+    {
+     "name": "qp",
+     "unit": "L/min/m²",
+     "expr": "(p_ao - p_la) / (r_duct + pvr)",
+     "text": "All lung flow passes through the duct and then the lungs."
+    },
+    {
+     "name": "qpqs",
+     "expr": "qp / qs"
+    },
+    {
+     "name": "duct_share_of_lung_flow",
+     "unit": "fraction",
+     "expr": "1",
+     "text": "The duct is the only source of lung flow."
+    },
+    {
+     "name": "s_ao",
+     "unit": "%",
+     "expr": "max(s_pv - extraction / qpqs, extraction)",
+     "text": "Complete mixing: arterial saturation = pulmonary venous saturation - extraction / Qp:Qs. It cannot fall below the extraction itself (venous blood at zero)."
+    },
+    {
+     "name": "s_sv",
+     "unit": "%",
+     "expr": "s_ao - extraction"
+    }
+   ],
+   "outputs": [
+    "r_duct",
+    "qp",
+    "qpqs",
+    "s_ao",
+    "s_sv"
+   ],
+   "valid_when": "s_sv > 15",
+   "valid_text": "Collapse: too little blood is reaching the lungs to keep the baby alive.",
+   "bindings": [
+    {
+     "lesion": "419-mixing",
+     "set": [
+      {
+       "values": "SVC",
+       "field": "sat",
+       "from": "s_sv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "IVC",
+       "field": "sat",
+       "from": "s_sv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "RA",
+       "field": "sat",
+       "from": "s_sv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "PA",
+       "field": "sat",
+       "from": "s_ao",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "PVs",
+       "field": "sat",
+       "from": "s_pv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "LV",
+       "field": "sat",
+       "from": "s_ao",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "Ao",
+       "field": "sat",
+       "from": "s_ao",
+       "format": "{0:.0f}"
+      },
+      {
+       "feature": "duct",
+       "param": "size",
+       "when": "duct > 0.75",
+       "then": "moderate",
+       "else": "small"
+      },
+      {
+       "readout": "Qp:Qs",
+       "from": "qpqs",
+       "format": "{0:.1f}"
+      }
+     ]
+    },
+    {
+     "lesion": "268-pa-duct",
+     "set": [
+      {
+       "values": "PA",
+       "field": "sat",
+       "from": "s_ao",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "PVs",
+       "field": "sat",
+       "from": "s_pv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "LV",
+       "field": "sat",
+       "from": "s_pv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "Ao",
+       "field": "sat",
+       "from": "s_ao",
+       "format": "{0:.0f}"
+      },
+      {
+       "feature": "duct",
+       "param": "size",
+       "when": "duct > 0.75",
+       "then": "moderate",
+       "else": "small"
+      },
+      {
+       "readout": "Qp:Qs",
+       "from": "qpqs",
+       "format": "{0:.1f}"
+      }
+     ],
+     "text": "The figure prints a range (75-85%); the model's number replaces it while the slider is in use."
+    },
+    {
+     "lesion": "new-pulmonary-atresia-with-intact-ventricular-septum-unrepaired",
+     "start": {
+      "duct": 0.9
+     },
+     "set": [
+      {
+       "values": "SVC",
+       "field": "sat",
+       "from": "s_sv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "IVC",
+       "field": "sat",
+       "from": "s_sv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "RV",
+       "field": "sat",
+       "from": "s_sv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "PA",
+       "field": "sat",
+       "from": "s_ao",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "PVs",
+       "field": "sat",
+       "from": "s_pv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "LV",
+       "field": "sat",
+       "from": "s_ao",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "Ao",
+       "field": "sat",
+       "from": "s_ao",
+       "format": "{0:.0f}"
+      },
+      {
+       "feature": "ductus",
+       "param": "size",
+       "when": "duct > 0.75",
+       "then": "moderate",
+       "else": "small"
+      },
+      {
+       "readout": "Qp:Qs",
+       "from": "qpqs",
+       "format": "{0:.1f}"
+      }
+     ]
+    },
+    {
+     "lesion": "new-pulmonary-valve-stenosis-critical",
+     "start": {
+      "duct": 0.9
+     },
+     "set": [
+      {
+       "values": "SVC",
+       "field": "sat",
+       "from": "s_sv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "IVC",
+       "field": "sat",
+       "from": "s_sv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "RA",
+       "field": "sat",
+       "from": "s_sv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "RV",
+       "field": "sat",
+       "from": "s_sv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "PA",
+       "field": "sat",
+       "from": "s_ao",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "PVs",
+       "field": "sat",
+       "from": "s_pv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "LV",
+       "field": "sat",
+       "from": "s_ao",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "Ao",
+       "field": "sat",
+       "from": "s_ao",
+       "format": "{0:.0f}"
+      },
+      {
+       "feature": "duct",
+       "param": "size",
+       "when": "duct > 0.75",
+       "then": "moderate",
+       "else": "small"
+      },
+      {
+       "readout": "Qp:Qs",
+       "from": "qpqs",
+       "format": "{0:.1f}"
+      }
+     ],
+     "text": "The trickle the right ventricle forces through the pinhole valve is not modeled; the duct is taken as the lungs' only supply."
+    }
+   ],
+   "assumptions": [
+    "The body's flow and the tissues' extraction are held constant as the saturation falls.",
+    "r_duct_open (5.8) and PVR (3) were chosen so that the fully open duct reproduces the worked example of article 419 (venous 60%, pulmonary veins 98%, aorta 85%, Qp:Qs 1.9). They are not measurements.",
+    "The slider is the duct's diameter, not time. In a healthy term baby the duct is functionally closed within hours to three days (Rudolph; article 675); the lab's cases place the collapse of a duct-dependent baby on day 2 to 5."
+   ],
+   "sources": [
+    "art419",
+    "art268",
+    "art683",
+    "rudolph-duct",
+    "poiseuille",
+    "kit"
+   ],
+   "checks": [
+    {
+     "text": "Duct fully open (prostaglandin)",
+     "in": {},
+     "out": {
+      "r_duct": 5.8,
+      "qp": 5.568,
+      "qpqs": 1.856,
+      "s_ao": 84.531,
+      "s_sv": 59.531
+     },
+     "valid": true
+    },
+    {
+     "text": "Duct at 85% of its diameter",
+     "in": {
+      "duct": 0.85
+     },
+     "out": {
+      "r_duct": 11.111,
+      "qp": 3.472,
+      "qpqs": 1.157,
+      "s_ao": 76.402,
+      "s_sv": 51.402
+     },
+     "valid": true
+    },
+    {
+     "text": "Duct at 75%",
+     "in": {
+      "duct": 0.75
+     },
+     "out": {
+      "r_duct": 18.331,
+      "qp": 2.297,
+      "qpqs": 0.766,
+      "s_ao": 65.351,
+      "s_sv": 40.351
+     },
+     "valid": true
+    },
+    {
+     "text": "Duct at 65%",
+     "in": {
+      "duct": 0.65
+     },
+     "out": {
+      "r_duct": 32.492,
+      "qp": 1.381,
+      "qpqs": 0.46,
+      "s_ao": 43.676,
+      "s_sv": 18.676
+     },
+     "valid": true
+    }
+   ]
+  },
+  {
+   "id": "duct-systemic",
+   "title": "The duct closing when the body depends on it",
+   "teaches": "In hypoplastic left heart syndrome one ventricle supplies lungs and body in parallel, the body through the duct. A narrowing duct, falling lung resistance or added oxygen all move flow from the body to the lungs: the saturation rises while the baby goes into shock.",
+   "circuit": "One ventricle with a fixed total output (qt) feeds two paths in parallel from the pulmonary trunk: the lungs (PVR) and, through the duct and then the body in series (r_duct + SVR), back to a common atrium at one pressure. All venous blood mixes.",
+   "inputs": [
+    {
+     "name": "duct",
+     "label": "Duct diameter",
+     "unit": "fraction of fully open",
+     "min": 0.3,
+     "max": 1,
+     "step": 0.01,
+     "default": 1,
+     "presets": {
+      "on prostaglandin": 1
+     }
+    },
+    {
+     "name": "pvr",
+     "label": "Pulmonary vascular resistance",
+     "unit": "WU·m²",
+     "min": 2,
+     "max": 18,
+     "step": 0.5,
+     "default": 13,
+     "presets": {
+      "first days": 13,
+      "oxygen or overventilation": 6,
+      "raised carbon dioxide": 16
+     }
+    },
+    {
+     "name": "svr",
+     "label": "Systemic vascular resistance",
+     "unit": "WU·m²",
+     "min": 10,
+     "max": 30,
+     "step": 1,
+     "default": 18,
+     "presets": {
+      "cold, pain, vasoconstrictor": 26,
+      "milrinone": 14
+     }
+    },
+    {
+     "name": "qt",
+     "label": "Total output of the ventricle",
+     "unit": "L/min/m²",
+     "min": 4,
+     "max": 10,
+     "step": 0.1,
+     "default": 7.2
+    },
+    {
+     "name": "r_duct_ref",
+     "label": "Duct resistance scale",
+     "unit": "WU·m²",
+     "min": 0.2,
+     "max": 5,
+     "step": 0.1,
+     "default": 1,
+     "advanced": true
+    },
+    {
+     "name": "p_atrium",
+     "label": "Atrial pressure",
+     "unit": "mmHg (mean)",
+     "min": 2,
+     "max": 20,
+     "step": 1,
+     "default": 6,
+     "advanced": true
+    },
+    {
+     "name": "s_pv",
+     "label": "Pulmonary venous saturation",
+     "unit": "%",
+     "min": 85,
+     "max": 100,
+     "step": 1,
+     "default": 98,
+     "advanced": true
+    },
+    {
+     "name": "extraction_ref",
+     "label": "Saturation the tissues remove at a normal body flow",
+     "unit": "points",
+     "min": 15,
+     "max": 40,
+     "step": 1,
+     "default": 25,
+     "advanced": true
+    },
+    {
+     "name": "qs_ref",
+     "label": "Normal body flow",
+     "unit": "L/min/m²",
+     "min": 2,
+     "max": 4.5,
+     "step": 0.1,
+     "default": 3,
+     "advanced": true
+    }
+   ],
+   "equations": [
+    {
+     "name": "r_duct",
+     "unit": "WU·m²",
+     "expr": "r_duct_ref * (1 / pow(duct, 4) - 1)",
+     "text": "A wide-open duct adds no resistance; as it narrows its resistance rises with the inverse fourth power of the diameter."
+    },
+    {
+     "name": "r_body_path",
+     "unit": "WU·m²",
+     "expr": "svr + r_duct",
+     "text": "Duct and body in series."
+    },
+    {
+     "name": "p_trunk",
+     "unit": "mmHg (mean)",
+     "expr": "p_atrium + qt / (1 / pvr + 1 / r_body_path)",
+     "text": "Pressure in the pulmonary trunk that pushes the whole output through the two paths in parallel."
+    },
+    {
+     "name": "qp",
+     "unit": "L/min/m²",
+     "expr": "(p_trunk - p_atrium) / pvr"
+    },
+    {
+     "name": "qs",
+     "unit": "L/min/m²",
+     "expr": "(p_trunk - p_atrium) / r_body_path"
+    },
+    {
+     "name": "qpqs",
+     "expr": "qp / qs",
+     "text": "Equal to r_body_path / pvr: flows divide in inverse proportion to the resistances."
+    },
+    {
+     "name": "body_share",
+     "unit": "fraction",
+     "expr": "qs / qt",
+     "text": "Share of the ventricle's output that reaches the body."
+    },
+    {
+     "name": "p_body",
+     "unit": "mmHg (mean)",
+     "expr": "p_atrium + qs * svr",
+     "text": "Mean pressure in the aorta beyond the duct."
+    },
+    {
+     "name": "extraction",
+     "unit": "points",
+     "expr": "min(extraction_ref * qs_ref / qs, s_pv)",
+     "text": "The tissues need the same oxygen whatever the flow, so when less blood reaches them they take more from each unit."
+    },
+    {
+     "name": "s_ao",
+     "unit": "%",
+     "expr": "max(s_pv - extraction / qpqs, extraction)",
+     "text": "Complete mixing."
+    },
+    {
+     "name": "s_sv",
+     "unit": "%",
+     "expr": "s_ao - extraction"
+    },
+    {
+     "name": "oxygen_delivery",
+     "unit": "x normal",
+     "expr": "qs * s_ao / (qs_ref * s_pv)",
+     "text": "Oxygen reaching the body (flow x saturation) compared with a normal circulation at the same hemoglobin."
+    }
+   ],
+   "outputs": [
+    "r_duct",
+    "p_trunk",
+    "p_body",
+    "qp",
+    "qs",
+    "qpqs",
+    "body_share",
+    "extraction",
+    "s_ao",
+    "s_sv",
+    "oxygen_delivery"
+   ],
+   "valid_when": "s_sv > 15",
+   "valid_text": "Shock: too little blood is reaching the body.",
+   "bindings": [
+    {
+     "lesion": "253-newborn",
+     "set": [
+      {
+       "values": "SVC",
+       "field": "sat",
+       "from": "s_sv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "IVC",
+       "field": "sat",
+       "from": "s_sv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "RV",
+       "field": "sat",
+       "from": "s_ao",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "PA",
+       "field": "sat",
+       "from": "s_ao",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "PVs",
+       "field": "sat",
+       "from": "s_pv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "LA",
+       "field": "sat",
+       "from": "s_pv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "Ao",
+       "field": "sat",
+       "from": "s_ao",
+       "format": "{0:.0f}"
+      },
+      {
+       "feature_kind": "pda",
+       "param": "size",
+       "when": "duct > 0.75",
+       "then": "large",
+       "else": "small"
+      },
+      {
+       "readout": "Qp:Qs",
+       "from": "qpqs",
+       "format": "{0:.1f}"
+      },
+      {
+       "readout": "Output reaching the body",
+       "from": "body_share",
+       "format": "{0:.0%}"
+      },
+      {
+       "readout": "Oxygen delivery",
+       "from": "oxygen_delivery",
+       "format": "{0:.2f} x normal"
+      }
+     ]
+    },
+    {
+     "lesion": "419-hlhs",
+     "set": [
+      {
+       "values": "Ao",
+       "field": "sat",
+       "from": "s_ao",
+       "format": "{0:.0f}",
+       "adds_label": true
+      },
+      {
+       "feature_kind": "pda",
+       "param": "size",
+       "when": "duct > 0.75",
+       "then": "large",
+       "else": "small"
+      },
+      {
+       "readout": "Qp:Qs",
+       "from": "qpqs",
+       "format": "{0:.1f}"
+      },
+      {
+       "readout": "Output reaching the body",
+       "from": "body_share",
+       "format": "{0:.0%}"
+      },
+      {
+       "readout": "Oxygen delivery",
+       "from": "oxygen_delivery",
+       "format": "{0:.2f} x normal"
+      }
+     ],
+     "text": "The figure prints no numbers; the aortic saturation appears while the slider is in use."
+    }
+   ],
+   "assumptions": [
+    "The ventricle's total output is fixed. A real ventricle fails as its coronary flow falls, which makes the collapse faster than the model shows.",
+    "Oxygen consumption is constant, so extraction rises as body flow falls (article 253: an arterial saturation of 80% with a venous saturation of 40% means the body is starved).",
+    "PVR 13 with SVR 18 and a total output of 7.2 were chosen so that the open-duct state reproduces figure 253-newborn (venous 55%, pulmonary veins 98%, aorta 80%). They are not measurements.",
+    "r_duct_ref (1) is a scale chosen so that a duct at about half its diameter adds a resistance comparable to the body's. It is not a measurement.",
+    "The atrial septum is taken as unrestrictive; a restrictive septum (a resistance in the lung path) is not modeled."
+   ],
+   "sources": [
+    "art253",
+    "art676",
+    "jonas-sv",
+    "rudolph-sv",
+    "rudolph-duct",
+    "poiseuille",
+    "kit"
+   ],
+   "checks": [
+    {
+     "text": "Duct open, first days (figure 253-newborn)",
+     "in": {},
+     "out": {
+      "r_duct": 0.0,
+      "p_trunk": 60.348,
+      "p_body": 60.348,
+      "qp": 4.181,
+      "qs": 3.019,
+      "qpqs": 1.385,
+      "body_share": 0.419,
+      "extraction": 24.84,
+      "s_ao": 80.06,
+      "s_sv": 55.22,
+      "oxygen_delivery": 0.822
+     },
+     "valid": true
+    },
+    {
+     "text": "Duct at 60%",
+     "in": {
+      "duct": 0.6
+     },
+     "out": {
+      "r_duct": 6.716,
+      "p_trunk": 67.338,
+      "p_body": 50.671,
+      "qp": 4.718,
+      "qs": 2.482,
+      "qpqs": 1.901,
+      "body_share": 0.345,
+      "extraction": 30.221,
+      "s_ao": 82.104,
+      "s_sv": 51.883,
+      "oxygen_delivery": 0.693
+     },
+     "valid": true
+    },
+    {
+     "text": "Duct at 45%",
+     "in": {
+      "duct": 0.45
+     },
+     "out": {
+      "r_duct": 23.387,
+      "p_trunk": 77.227,
+      "p_body": 36.978,
+      "qp": 5.479,
+      "qs": 1.721,
+      "qpqs": 3.184,
+      "body_share": 0.239,
+      "extraction": 43.579,
+      "s_ao": 84.311,
+      "s_sv": 40.732,
+      "oxygen_delivery": 0.494
+     },
+     "valid": true
+    },
+    {
+     "text": "Duct open, oxygen given (PVR 6)",
+     "in": {
+      "pvr": 6
+     },
+     "out": {
+      "r_duct": 0.0,
+      "p_trunk": 38.4,
+      "p_body": 38.4,
+      "qp": 5.4,
+      "qs": 1.8,
+      "qpqs": 3.0,
+      "body_share": 0.25,
+      "extraction": 41.667,
+      "s_ao": 84.111,
+      "s_sv": 42.444,
+      "oxygen_delivery": 0.515
+     },
+     "valid": true
+    },
+    {
+     "text": "Duct open, PVR 6, milrinone (SVR 14)",
+     "in": {
+      "pvr": 6,
+      "svr": 14
+     },
+     "out": {
+      "r_duct": 0.0,
+      "p_trunk": 36.24,
+      "p_body": 36.24,
+      "qp": 5.04,
+      "qs": 2.16,
+      "qpqs": 2.333,
+      "body_share": 0.3,
+      "extraction": 34.722,
+      "s_ao": 83.119,
+      "s_sv": 48.397,
+      "oxygen_delivery": 0.611
+     },
+     "valid": true
+    }
+   ]
+  },
+  {
+   "id": "duct-coarctation",
+   "title": "The duct closing in critical coarctation",
+   "teaches": "With the duct open the right ventricle supplies the lower body, so the feet are perfused but less saturated than the right hand. When the duct closes only a trickle crosses the narrowing.",
+   "circuit": "Not a resistance solution: a proportional model. The lower body's flow is the share that can cross the narrowing plus the duct's contribution, which falls with the fourth power of the duct's diameter.",
+   "inputs": [
+    {
+     "name": "duct",
+     "label": "Duct diameter",
+     "unit": "fraction of fully open",
+     "min": 0,
+     "max": 1,
+     "step": 0.01,
+     "default": 1,
+     "presets": {
+      "on prostaglandin": 1,
+      "closed": 0
+     }
+    },
+    {
+     "name": "through_open",
+     "label": "Share of the lower body's normal flow that crosses the narrowing while the duct is open",
+     "unit": "fraction",
+     "min": 0,
+     "max": 1,
+     "step": 0.05,
+     "default": 0.5
+    },
+    {
+     "name": "tightening",
+     "label": "How much of that passage remains once the duct has closed",
+     "unit": "fraction",
+     "min": 0,
+     "max": 1,
+     "step": 0.05,
+     "default": 0.3
+    },
+    {
+     "name": "s_upper",
+     "label": "Saturation of left ventricular blood (right hand)",
+     "unit": "%",
+     "min": 85,
+     "max": 100,
+     "step": 1,
+     "default": 98,
+     "advanced": true
+    },
+    {
+     "name": "s_rv",
+     "label": "Saturation of right ventricular blood",
+     "unit": "%",
+     "min": 40,
+     "max": 80,
+     "step": 1,
+     "default": 70,
+     "advanced": true
+    }
+   ],
+   "equations": [
+    {
+     "name": "through",
+     "unit": "fraction of normal",
+     "expr": "through_open * (tightening + (1 - tightening) * duct)",
+     "text": "Flow across the narrowing. Ductal muscle in the aortic wall tightens the passage as the duct closes, so this falls too."
+    },
+    {
+     "name": "duct_flow",
+     "unit": "fraction of normal",
+     "expr": "(1 - through_open) * pow(duct, 4)",
+     "text": "What the duct adds: all of the shortfall when wide open, falling with the fourth power of its diameter."
+    },
+    {
+     "name": "lower_body_flow",
+     "unit": "fraction of normal",
+     "expr": "through + duct_flow"
+    },
+    {
+     "name": "duct_share",
+     "unit": "fraction",
+     "expr": "duct_flow / max(lower_body_flow, 0.0001)",
+     "text": "Share of lower-body flow that came through the duct."
+    },
+    {
+     "name": "s_feet",
+     "unit": "%",
+     "expr": "(through * s_upper + duct_flow * s_rv) / max(lower_body_flow, 0.0001)",
+     "text": "Flow-weighted mixture of left ventricular blood that crossed the narrowing and right ventricular blood from the duct."
+    },
+    {
+     "name": "hand_foot_difference",
+     "unit": "points",
+     "expr": "s_upper - s_feet"
+    }
+   ],
+   "outputs": [
+    "through",
+    "duct_flow",
+    "lower_body_flow",
+    "duct_share",
+    "s_feet",
+    "hand_foot_difference"
+   ],
+   "bindings": [
+    {
+     "lesion": "new-coarctation-of-the-aorta-duct-open",
+     "set": [
+      {
+       "values": "DAo",
+       "field": "sat",
+       "from": "s_feet",
+       "format": "{0:.0f}",
+       "adds_label": true
+      },
+      {
+       "feature_kind": "pda",
+       "param": "size",
+       "when": "duct > 0.6",
+       "then": "large",
+       "else": "small"
+      },
+      {
+       "switch_lesion": "new-coarctation-of-the-aorta-duct-closed",
+       "when": "duct < 0.05"
+      },
+      {
+       "readout": "Lower-body flow",
+       "from": "lower_body_flow",
+       "format": "{0:.0%} of normal"
+      },
+      {
+       "readout": "Right hand",
+       "from": "s_upper",
+       "format": "{0:.0f}%"
+      },
+      {
+       "readout": "Foot",
+       "from": "s_feet",
+       "format": "{0:.0f}%"
+      }
+     ]
+    },
+    {
+     "lesion": "419-duct-systemic",
+     "set": [
+      {
+       "values": "DAo",
+       "field": "sat",
+       "from": "s_feet",
+       "format": "{0:.0f}",
+       "adds_label": true
+      },
+      {
+       "feature_kind": "pda",
+       "param": "size",
+       "when": "duct > 0.6",
+       "then": "large",
+       "else": "small"
+      },
+      {
+       "switch_lesion": "new-coarctation-of-the-aorta-duct-closed",
+       "when": "duct < 0.05"
+      },
+      {
+       "readout": "Lower-body flow",
+       "from": "lower_body_flow",
+       "format": "{0:.0%} of normal"
+      },
+      {
+       "readout": "Right hand",
+       "from": "s_upper",
+       "format": "{0:.0f}%"
+      },
+      {
+       "readout": "Foot",
+       "from": "s_feet",
+       "format": "{0:.0f}%"
+      }
+     ]
+    },
+    {
+     "lesion": "new-coarctation-of-the-aorta-duct-closed",
+     "start": {
+      "duct": 0
+     },
+     "set": [
+      {
+       "switch_lesion": "new-coarctation-of-the-aorta-duct-open",
+       "when": "duct >= 0.05"
+      },
+      {
+       "readout": "Lower-body flow",
+       "from": "lower_body_flow",
+       "format": "{0:.0%} of normal"
+      },
+      {
+       "readout": "Right hand",
+       "from": "s_upper",
+       "format": "{0:.0f}%"
+      },
+      {
+       "readout": "Foot",
+       "from": "s_feet",
+       "format": "{0:.0f}%"
+      }
+     ]
+    }
+   ],
+   "assumptions": [
+    "No article or source gives the share of flow that crosses a critical coarctation or how far the passage tightens as the duct closes (article 675 says only that both happen together and that a trickle remains). The defaults 0.5 and 0.3 are placeholders the learner can move, and the foot saturation they produce is illustrative only.",
+    "Right ventricular blood is taken as the kit's normal 70%. The left ventricle's failure once the duct closes is not modeled."
+   ],
+   "sources": [
+    "art675",
+    "poiseuille",
+    "kit"
+   ],
+   "unsourced": [
+    "through_open (0.5)",
+    "tightening (0.3)",
+    "the foot saturation that follows from them"
+   ],
+   "checks": [
+    {
+     "text": "Duct open",
+     "in": {},
+     "out": {
+      "through": 0.5,
+      "duct_flow": 0.5,
+      "lower_body_flow": 1.0,
+      "duct_share": 0.5,
+      "s_feet": 84.0,
+      "hand_foot_difference": 14.0
+     }
+    },
+    {
+     "text": "Duct half closed",
+     "in": {
+      "duct": 0.5
+     },
+     "out": {
+      "through": 0.325,
+      "duct_flow": 0.031,
+      "lower_body_flow": 0.356,
+      "duct_share": 0.088,
+      "s_feet": 95.544,
+      "hand_foot_difference": 2.456
+     }
+    },
+    {
+     "text": "Duct closed",
+     "in": {
+      "duct": 0
+     },
+     "out": {
+      "through": 0.15,
+      "duct_flow": 0.0,
+      "lower_body_flow": 0.15,
+      "duct_share": 0.0,
+      "s_feet": 98.0,
+      "hand_foot_difference": 0.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "mixing",
+   "title": "Complete mixing: what the saturation says about Qp:Qs",
+   "teaches": "When all the blood mixes before it is pumped, the arterial saturation is a flow-weighted average of lung blood and body blood, so it reads out the ratio of lung flow to body flow.",
+   "circuit": "Lung blood (Qp at s_pv) and body blood (Qs at s_sv) mix completely; the mixture goes to both the aorta and the pulmonary artery.",
+   "inputs": [
+    {
+     "name": "qpqs",
+     "label": "Qp:Qs",
+     "unit": "ratio",
+     "min": 0.3,
+     "max": 6,
+     "step": 0.01,
+     "default": 1.25
+    },
+    {
+     "name": "s_pv",
+     "label": "Pulmonary venous saturation",
+     "unit": "%",
+     "min": 85,
+     "max": 100,
+     "step": 1,
+     "default": 98,
+     "presets": {
+      "articles 419 and 676": 98,
+      "table in article 253": 100
+     }
+    },
+    {
+     "name": "extraction",
+     "label": "Saturation the tissues remove",
+     "unit": "points",
+     "min": 15,
+     "max": 45,
+     "step": 1,
+     "default": 25
+    },
+    {
+     "name": "bypass",
+     "label": "Share of venous return that bypasses the lungs (Glenn, Kawashima)",
+     "unit": "fraction",
+     "min": 0.05,
+     "max": 0.9,
+     "step": 0.01,
+     "default": 0.5,
+     "presets": {
+      "Glenn in an infant": 0.5,
+      "Kawashima (liver blood only)": 0.25
+     }
+    }
+   ],
+   "equations": [
+    {
+     "name": "s_ao",
+     "unit": "%",
+     "expr": "s_pv - extraction / qpqs",
+     "text": "From s_ao = (Qp x s_pv + Qs x s_sv) / (Qp + Qs) with s_sv = s_ao - extraction. Articles 419 and 676 write it as 98 - 25 / Qp:Qs."
+    },
+    {
+     "name": "s_sv",
+     "unit": "%",
+     "expr": "s_ao - extraction"
+    },
+    {
+     "name": "qpqs_from_saturations",
+     "expr": "(s_ao - s_sv) / (s_pv - s_ao)",
+     "text": "The same relation read the other way, as at the bedside: Qp:Qs = (arterial - venous) / (pulmonary venous - arterial)."
+    },
+    {
+     "name": "body_share",
+     "unit": "fraction",
+     "expr": "1 / (1 + qpqs)",
+     "text": "Share of the single ventricle's output that reaches the body."
+    },
+    {
+     "name": "ventricle_volume",
+     "unit": "x normal",
+     "expr": "1 + qpqs",
+     "text": "Volume the ventricle pumps to deliver one unit to the body."
+    },
+    {
+     "name": "extraction_fixed_output",
+     "unit": "points",
+     "expr": "min(extraction * (1 + qpqs) / 2, s_pv)",
+     "text": "If the ventricle's total output is fixed, body flow falls as Qp:Qs rises and the tissues take more from each unit ('extraction' is then the value at a Qp:Qs of 1)."
+    },
+    {
+     "name": "s_ao_fixed_output",
+     "unit": "%",
+     "expr": "max(s_pv - extraction_fixed_output / qpqs, extraction_fixed_output)"
+    },
+    {
+     "name": "oxygen_delivery",
+     "unit": "x its value at Qp:Qs 1",
+     "expr": "(s_ao_fixed_output / (1 + qpqs)) / ((s_pv - extraction) / 2)",
+     "text": "Oxygen reaching the body with a fixed total output: body flow x arterial saturation."
+    },
+    {
+     "name": "s_ao_bypass",
+     "unit": "%",
+     "expr": "s_pv - extraction * bypass / (1 - bypass)",
+     "text": "After a Glenn or Kawashima operation: the share 'bypass' of the venous return reaches the heart without crossing the lungs and the rest returns oxygenated."
+    },
+    {
+     "name": "s_sv_bypass",
+     "unit": "%",
+     "expr": "s_ao_bypass - extraction",
+     "text": "Systemic venous saturation in that circulation."
+    }
+   ],
+   "outputs": [
+    "s_ao",
+    "s_sv",
+    "qpqs_from_saturations",
+    "body_share",
+    "ventricle_volume",
+    "s_ao_fixed_output",
+    "oxygen_delivery",
+    "s_ao_bypass",
+    "s_sv_bypass"
+   ],
+   "curve": {
+    "x": "qpqs",
+    "x_label": "Qp:Qs",
+    "from": 0.4,
+    "to": 5,
+    "lines": [
+     {
+      "y": "s_ao",
+      "label": "Arterial saturation",
+      "unit": "%"
+     },
+     {
+      "y": "body_share",
+      "label": "Share of output reaching the body",
+      "unit": "fraction"
+     },
+     {
+      "y": "oxygen_delivery",
+      "label": "Oxygen delivery with a fixed total output",
+      "unit": "x its value at Qp:Qs 1"
+     }
+    ],
+    "bands": [
+     {
+      "y": "s_ao",
+      "from": 75,
+      "to": 85,
+      "label": "Target saturation, 75 to 85%"
+     }
+    ],
+    "text": "The Qp:Qs against saturation curve of articles 253 and 419."
+   },
+   "bindings": [
+    {
+     "lesion": "253-newborn",
+     "start": {
+      "extraction": 25,
+      "qpqs": 1.39
+     },
+     "set": [
+      {
+       "values": "SVC",
+       "field": "sat",
+       "from": "s_sv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "IVC",
+       "field": "sat",
+       "from": "s_sv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "RV",
+       "field": "sat",
+       "from": "s_ao",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "PA",
+       "field": "sat",
+       "from": "s_ao",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "PVs",
+       "field": "sat",
+       "from": "s_pv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "LA",
+       "field": "sat",
+       "from": "s_pv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "Ao",
+       "field": "sat",
+       "from": "s_ao",
+       "format": "{0:.0f}"
+      },
+      {
+       "readout": "Qp:Qs",
+       "from": "qpqs",
+       "format": "{0:.2f}"
+      },
+      {
+       "readout": "Output reaching the body",
+       "from": "body_share",
+       "format": "{0:.0%}"
+      },
+      {
+       "readout": "Ventricle pumps",
+       "from": "ventricle_volume",
+       "format": "{0:.1f} x normal"
+      }
+     ]
+    },
+    {
+     "lesion": "253-norwood-bt",
+     "start": {
+      "extraction": 25,
+      "qpqs": 1.39
+     },
+     "set": [
+      {
+       "values": "SVC",
+       "field": "sat",
+       "from": "s_sv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "IVC",
+       "field": "sat",
+       "from": "s_sv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "PVs",
+       "field": "sat",
+       "from": "s_pv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "Ao",
+       "field": "sat",
+       "from": "s_ao",
+       "format": "{0:.0f}"
+      },
+      {
+       "readout": "Qp:Qs",
+       "from": "qpqs",
+       "format": "{0:.2f}"
+      },
+      {
+       "readout": "Output reaching the body",
+       "from": "body_share",
+       "format": "{0:.0%}"
+      },
+      {
+       "readout": "Ventricle pumps",
+       "from": "ventricle_volume",
+       "format": "{0:.1f} x normal"
+      }
+     ]
+    },
+    {
+     "lesion": "253-norwood-sano",
+     "start": {
+      "extraction": 25,
+      "qpqs": 1.39
+     },
+     "set": [
+      {
+       "values": "SVC",
+       "field": "sat",
+       "from": "s_sv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "IVC",
+       "field": "sat",
+       "from": "s_sv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "PVs",
+       "field": "sat",
+       "from": "s_pv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "Ao",
+       "field": "sat",
+       "from": "s_ao",
+       "format": "{0:.0f}"
+      },
+      {
+       "readout": "Qp:Qs",
+       "from": "qpqs",
+       "format": "{0:.2f}"
+      },
+      {
+       "readout": "Output reaching the body",
+       "from": "body_share",
+       "format": "{0:.0%}"
+      },
+      {
+       "readout": "Ventricle pumps",
+       "from": "ventricle_volume",
+       "format": "{0:.1f} x normal"
+      }
+     ]
+    },
+    {
+     "lesion": "253-hybrid",
+     "start": {
+      "extraction": 25,
+      "qpqs": 1.39
+     },
+     "set": [
+      {
+       "values": "SVC",
+       "field": "sat",
+       "from": "s_sv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "IVC",
+       "field": "sat",
+       "from": "s_sv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "RV",
+       "field": "sat",
+       "from": "s_ao",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "PA",
+       "field": "sat",
+       "from": "s_ao",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "PVs",
+       "field": "sat",
+       "from": "s_pv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "LA",
+       "field": "sat",
+       "from": "s_pv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "Ao",
+       "field": "sat",
+       "from": "s_ao",
+       "format": "{0:.0f}"
+      },
+      {
+       "readout": "Qp:Qs",
+       "from": "qpqs",
+       "format": "{0:.2f}"
+      },
+      {
+       "readout": "Output reaching the body",
+       "from": "body_share",
+       "format": "{0:.0%}"
+      },
+      {
+       "readout": "Ventricle pumps",
+       "from": "ventricle_volume",
+       "format": "{0:.1f} x normal"
+      }
+     ]
+    },
+    {
+     "lesion": "419-norwood",
+     "set": [
+      {
+       "values": "Ao",
+       "field": "sat",
+       "from": "s_ao",
+       "format": "{0:.0f}"
+      },
+      {
+       "readout": "Qp:Qs",
+       "from": "qpqs",
+       "format": "{0:.2f}"
+      },
+      {
+       "readout": "Output reaching the body",
+       "from": "body_share",
+       "format": "{0:.0%}"
+      },
+      {
+       "readout": "Ventricle pumps",
+       "from": "ventricle_volume",
+       "format": "{0:.1f} x normal"
+      }
+     ]
+    },
+    {
+     "lesion": "419-mixing",
+     "start": {
+      "extraction": 25,
+      "qpqs": 1.92
+     },
+     "set": [
+      {
+       "values": "SVC",
+       "field": "sat",
+       "from": "s_sv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "IVC",
+       "field": "sat",
+       "from": "s_sv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "RA",
+       "field": "sat",
+       "from": "s_sv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "PA",
+       "field": "sat",
+       "from": "s_ao",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "PVs",
+       "field": "sat",
+       "from": "s_pv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "LV",
+       "field": "sat",
+       "from": "s_ao",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "Ao",
+       "field": "sat",
+       "from": "s_ao",
+       "format": "{0:.0f}"
+      },
+      {
+       "readout": "Qp:Qs",
+       "from": "qpqs",
+       "format": "{0:.2f}"
+      },
+      {
+       "readout": "Output reaching the body",
+       "from": "body_share",
+       "format": "{0:.0%}"
+      },
+      {
+       "readout": "Ventricle pumps",
+       "from": "ventricle_volume",
+       "format": "{0:.1f} x normal"
+      }
+     ]
+    },
+    {
+     "lesion": "419-bt-shunt",
+     "set": [
+      {
+       "values": "Ao",
+       "field": "sat",
+       "from": "s_ao",
+       "format": "{0:.0f}"
+      },
+      {
+       "readout": "Qp:Qs",
+       "from": "qpqs",
+       "format": "{0:.2f}"
+      },
+      {
+       "readout": "Output reaching the body",
+       "from": "body_share",
+       "format": "{0:.0%}"
+      },
+      {
+       "readout": "Ventricle pumps",
+       "from": "ventricle_volume",
+       "format": "{0:.1f} x normal"
+      }
+     ]
+    },
+    {
+     "lesion": "419-ductal-stent",
+     "set": [
+      {
+       "values": "Ao",
+       "field": "sat",
+       "from": "s_ao",
+       "format": "{0:.0f}"
+      },
+      {
+       "readout": "Qp:Qs",
+       "from": "qpqs",
+       "format": "{0:.2f}"
+      },
+      {
+       "readout": "Output reaching the body",
+       "from": "body_share",
+       "format": "{0:.0%}"
+      },
+      {
+       "readout": "Ventricle pumps",
+       "from": "ventricle_volume",
+       "format": "{0:.1f} x normal"
+      }
+     ]
+    },
+    {
+     "lesion": "166-tricuspid-atresia",
+     "set": [
+      {
+       "values": "PVs",
+       "field": "sat",
+       "from": "s_pv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "Ao",
+       "field": "sat",
+       "from": "s_ao",
+       "format": "{0:.0f}"
+      },
+      {
+       "readout": "Qp:Qs",
+       "from": "qpqs",
+       "format": "{0:.2f}"
+      },
+      {
+       "readout": "Output reaching the body",
+       "from": "body_share",
+       "format": "{0:.0%}"
+      },
+      {
+       "readout": "Ventricle pumps",
+       "from": "ventricle_volume",
+       "format": "{0:.1f} x normal"
+      }
+     ]
+    },
+    {
+     "lesion": "166-ta-shunt",
+     "set": [
+      {
+       "values": "PVs",
+       "field": "sat",
+       "from": "s_pv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "Ao",
+       "field": "sat",
+       "from": "s_ao",
+       "format": "{0:.0f}"
+      },
+      {
+       "readout": "Qp:Qs",
+       "from": "qpqs",
+       "format": "{0:.2f}"
+      },
+      {
+       "readout": "Output reaching the body",
+       "from": "body_share",
+       "format": "{0:.0%}"
+      },
+      {
+       "readout": "Ventricle pumps",
+       "from": "ventricle_volume",
+       "format": "{0:.1f} x normal"
+      }
+     ]
+    },
+    {
+     "lesion": "166-truncus",
+     "start": {
+      "qpqs": 3.12
+     },
+     "set": [
+      {
+       "values": "Ao",
+       "field": "sat",
+       "from": "s_ao",
+       "format": "{0:.0f}"
+      },
+      {
+       "readout": "Qp:Qs",
+       "from": "qpqs",
+       "format": "{0:.2f}"
+      },
+      {
+       "readout": "Output reaching the body",
+       "from": "body_share",
+       "format": "{0:.0%}"
+      },
+      {
+       "readout": "Ventricle pumps",
+       "from": "ventricle_volume",
+       "format": "{0:.1f} x normal"
+      }
+     ]
+    },
+    {
+     "lesion": "268-pa-duct",
+     "set": [
+      {
+       "values": "PA",
+       "field": "sat",
+       "from": "s_ao",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "PVs",
+       "field": "sat",
+       "from": "s_pv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "LV",
+       "field": "sat",
+       "from": "s_pv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "Ao",
+       "field": "sat",
+       "from": "s_ao",
+       "format": "{0:.0f}"
+      },
+      {
+       "readout": "Qp:Qs",
+       "from": "qpqs",
+       "format": "{0:.2f}"
+      },
+      {
+       "readout": "Output reaching the body",
+       "from": "body_share",
+       "format": "{0:.0%}"
+      },
+      {
+       "readout": "Ventricle pumps",
+       "from": "ventricle_volume",
+       "format": "{0:.1f} x normal"
+      }
+     ]
+    },
+    {
+     "lesion": "268-ductal-stent",
+     "set": [
+      {
+       "values": "PA",
+       "field": "sat",
+       "from": "s_ao",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "PVs",
+       "field": "sat",
+       "from": "s_pv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "LV",
+       "field": "sat",
+       "from": "s_pv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "Ao",
+       "field": "sat",
+       "from": "s_ao",
+       "format": "{0:.0f}"
+      },
+      {
+       "readout": "Qp:Qs",
+       "from": "qpqs",
+       "format": "{0:.2f}"
+      },
+      {
+       "readout": "Output reaching the body",
+       "from": "body_share",
+       "format": "{0:.0%}"
+      },
+      {
+       "readout": "Ventricle pumps",
+       "from": "ventricle_volume",
+       "format": "{0:.1f} x normal"
+      }
+     ]
+    },
+    {
+     "lesion": "555-right-stage1",
+     "set": [
+      {
+       "values": "PVs",
+       "field": "sat",
+       "from": "s_pv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "Ao",
+       "field": "sat",
+       "from": "s_ao",
+       "format": "{0:.0f}"
+      },
+      {
+       "readout": "Qp:Qs",
+       "from": "qpqs",
+       "format": "{0:.2f}"
+      },
+      {
+       "readout": "Output reaching the body",
+       "from": "body_share",
+       "format": "{0:.0%}"
+      },
+      {
+       "readout": "Ventricle pumps",
+       "from": "ventricle_volume",
+       "format": "{0:.1f} x normal"
+      }
+     ]
+    },
+    {
+     "lesion": "new-single-ventricle-and-fontan-circulation-shunt",
+     "start": {
+      "extraction": 25,
+      "qpqs": 1.39
+     },
+     "set": [
+      {
+       "values": "SVC",
+       "field": "sat",
+       "from": "s_sv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "IVC",
+       "field": "sat",
+       "from": "s_sv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "PVs",
+       "field": "sat",
+       "from": "s_pv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "Ao",
+       "field": "sat",
+       "from": "s_ao",
+       "format": "{0:.0f}"
+      },
+      {
+       "readout": "Qp:Qs",
+       "from": "qpqs",
+       "format": "{0:.2f}"
+      },
+      {
+       "readout": "Output reaching the body",
+       "from": "body_share",
+       "format": "{0:.0%}"
+      },
+      {
+       "readout": "Ventricle pumps",
+       "from": "ventricle_volume",
+       "format": "{0:.1f} x normal"
+      }
+     ]
+    },
+    {
+     "lesion": "new-single-ventricle-and-fontan-circulation-band",
+     "start": {
+      "extraction": 25,
+      "qpqs": 1.39
+     },
+     "set": [
+      {
+       "values": "SVC",
+       "field": "sat",
+       "from": "s_sv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "IVC",
+       "field": "sat",
+       "from": "s_sv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "PVs",
+       "field": "sat",
+       "from": "s_pv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "Ao",
+       "field": "sat",
+       "from": "s_ao",
+       "format": "{0:.0f}"
+      },
+      {
+       "readout": "Qp:Qs",
+       "from": "qpqs",
+       "format": "{0:.2f}"
+      },
+      {
+       "readout": "Output reaching the body",
+       "from": "body_share",
+       "format": "{0:.0%}"
+      },
+      {
+       "readout": "Ventricle pumps",
+       "from": "ventricle_volume",
+       "format": "{0:.1f} x normal"
+      }
+     ]
+    },
+    {
+     "lesion": "new-single-ventricle-and-fontan-circulation-norwood",
+     "start": {
+      "extraction": 25,
+      "qpqs": 1.39
+     },
+     "set": [
+      {
+       "values": "SVC",
+       "field": "sat",
+       "from": "s_sv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "IVC",
+       "field": "sat",
+       "from": "s_sv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "PVs",
+       "field": "sat",
+       "from": "s_pv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "Ao",
+       "field": "sat",
+       "from": "s_ao",
+       "format": "{0:.0f}"
+      },
+      {
+       "readout": "Qp:Qs",
+       "from": "qpqs",
+       "format": "{0:.2f}"
+      },
+      {
+       "readout": "Output reaching the body",
+       "from": "body_share",
+       "format": "{0:.0%}"
+      },
+      {
+       "readout": "Ventricle pumps",
+       "from": "ventricle_volume",
+       "format": "{0:.1f} x normal"
+      }
+     ]
+    },
+    {
+     "lesion": "new-tricuspid-atresia-type-ib",
+     "start": {
+      "extraction": 25,
+      "qpqs": 0.89
+     },
+     "set": [
+      {
+       "values": "SVC",
+       "field": "sat",
+       "from": "s_sv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "IVC",
+       "field": "sat",
+       "from": "s_sv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "PA",
+       "field": "sat",
+       "from": "s_ao",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "PVs",
+       "field": "sat",
+       "from": "s_pv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "Ao",
+       "field": "sat",
+       "from": "s_ao",
+       "format": "{0:.0f}"
+      },
+      {
+       "readout": "Qp:Qs",
+       "from": "qpqs",
+       "format": "{0:.2f}"
+      },
+      {
+       "readout": "Output reaching the body",
+       "from": "body_share",
+       "format": "{0:.0%}"
+      },
+      {
+       "readout": "Ventricle pumps",
+       "from": "ventricle_volume",
+       "format": "{0:.1f} x normal"
+      }
+     ]
+    },
+    {
+     "lesion": "new-tricuspid-atresia-type-iic",
+     "start": {
+      "extraction": 25,
+      "qpqs": 3.12
+     },
+     "set": [
+      {
+       "values": "SVC",
+       "field": "sat",
+       "from": "s_sv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "IVC",
+       "field": "sat",
+       "from": "s_sv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "PA",
+       "field": "sat",
+       "from": "s_ao",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "PVs",
+       "field": "sat",
+       "from": "s_pv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "Ao",
+       "field": "sat",
+       "from": "s_ao",
+       "format": "{0:.0f}"
+      },
+      {
+       "readout": "Qp:Qs",
+       "from": "qpqs",
+       "format": "{0:.2f}"
+      },
+      {
+       "readout": "Output reaching the body",
+       "from": "body_share",
+       "format": "{0:.0%}"
+      },
+      {
+       "readout": "Ventricle pumps",
+       "from": "ventricle_volume",
+       "format": "{0:.1f} x normal"
+      }
+     ]
+    },
+    {
+     "lesion": "new-tricuspid-atresia-band",
+     "start": {
+      "extraction": 25,
+      "qpqs": 1.39
+     },
+     "set": [
+      {
+       "values": "SVC",
+       "field": "sat",
+       "from": "s_sv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "IVC",
+       "field": "sat",
+       "from": "s_sv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "PA",
+       "field": "sat",
+       "from": "s_ao",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "PVs",
+       "field": "sat",
+       "from": "s_pv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "Ao",
+       "field": "sat",
+       "from": "s_ao",
+       "format": "{0:.0f}"
+      },
+      {
+       "readout": "Qp:Qs",
+       "from": "qpqs",
+       "format": "{0:.2f}"
+      },
+      {
+       "readout": "Output reaching the body",
+       "from": "body_share",
+       "format": "{0:.0%}"
+      },
+      {
+       "readout": "Ventricle pumps",
+       "from": "ventricle_volume",
+       "format": "{0:.1f} x normal"
+      }
+     ]
+    },
+    {
+     "lesion": "new-tricuspid-atresia-shunt",
+     "start": {
+      "extraction": 25,
+      "qpqs": 1.39
+     },
+     "set": [
+      {
+       "values": "SVC",
+       "field": "sat",
+       "from": "s_sv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "IVC",
+       "field": "sat",
+       "from": "s_sv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "PA",
+       "field": "sat",
+       "from": "s_ao",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "PVs",
+       "field": "sat",
+       "from": "s_pv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "Ao",
+       "field": "sat",
+       "from": "s_ao",
+       "format": "{0:.0f}"
+      },
+      {
+       "readout": "Qp:Qs",
+       "from": "qpqs",
+       "format": "{0:.2f}"
+      },
+      {
+       "readout": "Output reaching the body",
+       "from": "body_share",
+       "format": "{0:.0%}"
+      },
+      {
+       "readout": "Ventricle pumps",
+       "from": "ventricle_volume",
+       "format": "{0:.1f} x normal"
+      }
+     ]
+    },
+    {
+     "lesion": "new-pulmonary-atresia-with-intact-ventricular-septum-unrepaired",
+     "start": {
+      "extraction": 25,
+      "qpqs": 1.39
+     },
+     "set": [
+      {
+       "values": "SVC",
+       "field": "sat",
+       "from": "s_sv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "IVC",
+       "field": "sat",
+       "from": "s_sv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "RV",
+       "field": "sat",
+       "from": "s_sv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "PA",
+       "field": "sat",
+       "from": "s_ao",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "PVs",
+       "field": "sat",
+       "from": "s_pv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "LV",
+       "field": "sat",
+       "from": "s_ao",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "Ao",
+       "field": "sat",
+       "from": "s_ao",
+       "format": "{0:.0f}"
+      },
+      {
+       "readout": "Qp:Qs",
+       "from": "qpqs",
+       "format": "{0:.2f}"
+      },
+      {
+       "readout": "Output reaching the body",
+       "from": "body_share",
+       "format": "{0:.0%}"
+      },
+      {
+       "readout": "Ventricle pumps",
+       "from": "ventricle_volume",
+       "format": "{0:.1f} x normal"
+      }
+     ]
+    },
+    {
+     "lesion": "new-pulmonary-atresia-with-intact-ventricular-septum-shunt",
+     "start": {
+      "extraction": 25,
+      "qpqs": 1.39
+     },
+     "set": [
+      {
+       "values": "SVC",
+       "field": "sat",
+       "from": "s_sv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "IVC",
+       "field": "sat",
+       "from": "s_sv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "PVs",
+       "field": "sat",
+       "from": "s_pv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "Ao",
+       "field": "sat",
+       "from": "s_ao",
+       "format": "{0:.0f}"
+      },
+      {
+       "readout": "Qp:Qs",
+       "from": "qpqs",
+       "format": "{0:.2f}"
+      },
+      {
+       "readout": "Output reaching the body",
+       "from": "body_share",
+       "format": "{0:.0%}"
+      },
+      {
+       "readout": "Ventricle pumps",
+       "from": "ventricle_volume",
+       "format": "{0:.1f} x normal"
+      }
+     ]
+    },
+    {
+     "lesion": "new-pulmonary-valve-stenosis-critical",
+     "start": {
+      "extraction": 25,
+      "qpqs": 1.39
+     },
+     "set": [
+      {
+       "values": "SVC",
+       "field": "sat",
+       "from": "s_sv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "IVC",
+       "field": "sat",
+       "from": "s_sv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "RA",
+       "field": "sat",
+       "from": "s_sv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "RV",
+       "field": "sat",
+       "from": "s_sv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "PA",
+       "field": "sat",
+       "from": "s_ao",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "PVs",
+       "field": "sat",
+       "from": "s_pv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "LV",
+       "field": "sat",
+       "from": "s_ao",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "Ao",
+       "field": "sat",
+       "from": "s_ao",
+       "format": "{0:.0f}"
+      },
+      {
+       "readout": "Qp:Qs",
+       "from": "qpqs",
+       "format": "{0:.2f}"
+      },
+      {
+       "readout": "Output reaching the body",
+       "from": "body_share",
+       "format": "{0:.0%}"
+      },
+      {
+       "readout": "Ventricle pumps",
+       "from": "ventricle_volume",
+       "format": "{0:.1f} x normal"
+      }
+     ]
+    },
+    {
+     "lesion": "new-truncus-arteriosus-unrepaired",
+     "start": {
+      "extraction": 30,
+      "s_pv": 100,
+      "qpqs": 3.0
+     },
+     "set": [
+      {
+       "values": "SVC",
+       "field": "sat",
+       "from": "s_sv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "RA",
+       "field": "sat",
+       "from": "s_sv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "RV",
+       "field": "sat",
+       "from": "s_sv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "PA",
+       "field": "sat",
+       "from": "s_ao",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "PVs",
+       "field": "sat",
+       "from": "s_pv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "LA",
+       "field": "sat",
+       "from": "s_pv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "LV",
+       "field": "sat",
+       "from": "s_pv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "Ao",
+       "field": "sat",
+       "from": "s_ao",
+       "format": "{0:.0f}"
+      },
+      {
+       "readout": "Qp:Qs",
+       "from": "qpqs",
+       "format": "{0:.2f}"
+      },
+      {
+       "readout": "Output reaching the body",
+       "from": "body_share",
+       "format": "{0:.0%}"
+      },
+      {
+       "readout": "Ventricle pumps",
+       "from": "ventricle_volume",
+       "format": "{0:.1f} x normal"
+      }
+     ]
+    },
+    {
+     "lesion": "new-truncus-arteriosus-regurgitation",
+     "start": {
+      "qpqs": 3.12
+     },
+     "set": [
+      {
+       "values": "Ao",
+       "field": "sat",
+       "from": "s_ao",
+       "format": "{0:.0f}"
+      },
+      {
+       "readout": "Qp:Qs",
+       "from": "qpqs",
+       "format": "{0:.2f}"
+      },
+      {
+       "readout": "Output reaching the body",
+       "from": "body_share",
+       "format": "{0:.0%}"
+      },
+      {
+       "readout": "Ventricle pumps",
+       "from": "ventricle_volume",
+       "format": "{0:.1f} x normal"
+      }
+     ]
+    },
+    {
+     "lesion": "new-total-anomalous-pulmonary-venous-return-cardiac",
+     "start": {
+      "extraction": 25,
+      "qpqs": 3.12
+     },
+     "set": [
+      {
+       "values": "SVC",
+       "field": "sat",
+       "from": "s_sv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "IVC",
+       "field": "sat",
+       "from": "s_sv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "RA",
+       "field": "sat",
+       "from": "s_ao",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "RV",
+       "field": "sat",
+       "from": "s_ao",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "PA",
+       "field": "sat",
+       "from": "s_ao",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "LA",
+       "field": "sat",
+       "from": "s_ao",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "LV",
+       "field": "sat",
+       "from": "s_ao",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "Ao",
+       "field": "sat",
+       "from": "s_ao",
+       "format": "{0:.0f}"
+      },
+      {
+       "readout": "Qp:Qs",
+       "from": "qpqs",
+       "format": "{0:.2f}"
+      },
+      {
+       "readout": "Output reaching the body",
+       "from": "body_share",
+       "format": "{0:.0%}"
+      },
+      {
+       "readout": "Ventricle pumps",
+       "from": "ventricle_volume",
+       "format": "{0:.1f} x normal"
+      }
+     ]
+    },
+    {
+     "lesion": "new-total-anomalous-pulmonary-venous-return-supracardiac",
+     "start": {
+      "extraction": 25,
+      "qpqs": 3.12
+     },
+     "set": [
+      {
+       "values": "IVC",
+       "field": "sat",
+       "from": "s_sv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "RA",
+       "field": "sat",
+       "from": "s_ao",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "RV",
+       "field": "sat",
+       "from": "s_ao",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "PA",
+       "field": "sat",
+       "from": "s_ao",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "LA",
+       "field": "sat",
+       "from": "s_ao",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "LV",
+       "field": "sat",
+       "from": "s_ao",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "Ao",
+       "field": "sat",
+       "from": "s_ao",
+       "format": "{0:.0f}"
+      },
+      {
+       "readout": "Qp:Qs",
+       "from": "qpqs",
+       "format": "{0:.2f}"
+      },
+      {
+       "readout": "Output reaching the body",
+       "from": "body_share",
+       "format": "{0:.0%}"
+      },
+      {
+       "readout": "Ventricle pumps",
+       "from": "ventricle_volume",
+       "format": "{0:.1f} x normal"
+      }
+     ]
+    },
+    {
+     "lesion": "new-ebstein-anomaly-starnes",
+     "set": [
+      {
+       "values": "Ao",
+       "field": "sat",
+       "from": "s_ao",
+       "format": "{0:.0f}"
+      },
+      {
+       "readout": "Qp:Qs",
+       "from": "qpqs",
+       "format": "{0:.2f}"
+      },
+      {
+       "readout": "Output reaching the body",
+       "from": "body_share",
+       "format": "{0:.0%}"
+      },
+      {
+       "readout": "Ventricle pumps",
+       "from": "ventricle_volume",
+       "format": "{0:.1f} x normal"
+      }
+     ]
+    },
+    {
+     "lesion": "steps/lab-central-shunt-1",
+     "set": [
+      {
+       "values": "PA",
+       "field": "sat",
+       "from": "s_ao",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "PVs",
+       "field": "sat",
+       "from": "s_pv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "LV",
+       "field": "sat",
+       "from": "s_pv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "Ao",
+       "field": "sat",
+       "from": "s_ao",
+       "format": "{0:.0f}"
+      },
+      {
+       "readout": "Qp:Qs",
+       "from": "qpqs",
+       "format": "{0:.2f}"
+      },
+      {
+       "readout": "Output reaching the body",
+       "from": "body_share",
+       "format": "{0:.0%}"
+      },
+      {
+       "readout": "Ventricle pumps",
+       "from": "ventricle_volume",
+       "format": "{0:.1f} x normal"
+      }
+     ]
+    },
+    {
+     "lesion": "253-glenn",
+     "start": {
+      "bypass": 0.5,
+      "extraction": 18
+     },
+     "set": [
+      {
+       "values": "PVs",
+       "field": "sat",
+       "from": "s_pv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "Ao",
+       "field": "sat",
+       "from": "s_ao_bypass",
+       "format": "{0:.0f}"
+      },
+      {
+       "readout": "Venous return bypassing the lungs",
+       "from": "bypass",
+       "format": "{0:.0%}"
+      }
+     ]
+    },
+    {
+     "lesion": "419-glenn",
+     "start": {
+      "bypass": 0.5,
+      "extraction": 18
+     },
+     "set": [
+      {
+       "values": "Ao",
+       "field": "sat",
+       "from": "s_ao_bypass",
+       "format": "{0:.0f}"
+      },
+      {
+       "readout": "Venous return bypassing the lungs",
+       "from": "bypass",
+       "format": "{0:.0%}"
+      }
+     ]
+    },
+    {
+     "lesion": "166-ta-glenn",
+     "start": {
+      "bypass": 0.5,
+      "extraction": 16
+     },
+     "set": [
+      {
+       "values": "PVs",
+       "field": "sat",
+       "from": "s_pv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "Ao",
+       "field": "sat",
+       "from": "s_ao_bypass",
+       "format": "{0:.0f}"
+      },
+      {
+       "readout": "Venous return bypassing the lungs",
+       "from": "bypass",
+       "format": "{0:.0%}"
+      }
+     ]
+    },
+    {
+     "lesion": "new-single-ventricle-and-fontan-circulation-glenn",
+     "start": {
+      "bypass": 0.5,
+      "extraction": 16
+     },
+     "set": [
+      {
+       "values": "PVs",
+       "field": "sat",
+       "from": "s_pv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "Ao",
+       "field": "sat",
+       "from": "s_ao_bypass",
+       "format": "{0:.0f}"
+      },
+      {
+       "readout": "Venous return bypassing the lungs",
+       "from": "bypass",
+       "format": "{0:.0%}"
+      }
+     ]
+    },
+    {
+     "lesion": "new-tricuspid-atresia-glenn",
+     "start": {
+      "bypass": 0.39
+     },
+     "set": [
+      {
+       "values": "SVC",
+       "field": "sat",
+       "from": "s_sv_bypass",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "IVC",
+       "field": "sat",
+       "from": "s_sv_bypass",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "PVs",
+       "field": "sat",
+       "from": "s_pv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "Ao",
+       "field": "sat",
+       "from": "s_ao_bypass",
+       "format": "{0:.0f}"
+      },
+      {
+       "readout": "Venous return bypassing the lungs",
+       "from": "bypass",
+       "format": "{0:.0%}"
+      }
+     ]
+    },
+    {
+     "lesion": "555-kawashima",
+     "start": {
+      "bypass": 0.25
+     },
+     "set": [
+      {
+       "values": "Ao",
+       "field": "sat",
+       "from": "s_ao_bypass",
+       "format": "{0:.0f}"
+      },
+      {
+       "readout": "Venous return bypassing the lungs",
+       "from": "bypass",
+       "format": "{0:.0%}"
+      }
+     ]
+    },
+    {
+     "lesion": "new-single-ventricle-and-fontan-circulation-kawashima",
+     "start": {
+      "bypass": 0.25
+     },
+     "set": [
+      {
+       "values": "Ao",
+       "field": "sat",
+       "from": "s_ao_bypass",
+       "format": "{0:.0f}"
+      },
+      {
+       "readout": "Venous return bypassing the lungs",
+       "from": "bypass",
+       "format": "{0:.0%}"
+      }
+     ]
+    }
+   ],
+   "assumptions": [
+    "Complete mixing, healthy lungs, and (in the first form) a constant extraction of 25 points, as the articles assume. Article 253 warns that a low output raises extraction and makes the saturation mislead; the fixed-output form shows that.",
+    "With a fixed total output the model's oxygen delivery peaks at a Qp:Qs of about 0.4 to 0.8 depending on the extraction chosen; article 253 gives the peak as 'when the Qp:Qs is 1 or slightly below'.",
+    "For a Glenn with half the venous return bypassing the lungs the formula gives 73% (pulmonary veins 98, extraction 25), the same arithmetic as a balanced shunt; the articles quote 75 to 85%, most often the low 80s. The Glenn hearts therefore open with a smaller extraction so that the first frame sits in the printed figure: 18 points for 253-glenn (prints 80%) and 419-glenn (75-85%), giving 80%; 16 points for 166-ta-glenn and the article 676 Glenn (both 80-85%), giving 82%. An extraction of 16 to 18 points is at the low end of the slider (15 to 45) and is not taken from a source: it is what the printed saturations imply once the ventricle's volume load has been removed and output to the body is good."
+   ],
+   "sources": [
+    "art253",
+    "art419",
+    "art676",
+    "art555",
+    "rudolph-sv",
+    "jonas-sv"
+   ],
+   "checks": [
+    {
+     "text": "Article 253 table, 70%",
+     "in": {
+      "qpqs": 0.8333333333,
+      "s_pv": 100
+     },
+     "out": {
+      "s_ao": 70.0,
+      "s_sv": 45.0,
+      "qpqs_from_saturations": 0.833,
+      "body_share": 0.545,
+      "ventricle_volume": 1.833,
+      "s_ao_fixed_output": 72.5,
+      "oxygen_delivery": 1.055,
+      "s_ao_bypass": 75.0,
+      "s_sv_bypass": 50.0
+     }
+    },
+    {
+     "text": "Article 253 table, 75%",
+     "in": {
+      "qpqs": 1,
+      "s_pv": 100
+     },
+     "out": {
+      "s_ao": 75.0,
+      "s_sv": 50.0,
+      "qpqs_from_saturations": 1.0,
+      "body_share": 0.5,
+      "ventricle_volume": 2,
+      "s_ao_fixed_output": 75.0,
+      "oxygen_delivery": 1.0,
+      "s_ao_bypass": 75.0,
+      "s_sv_bypass": 50.0
+     }
+    },
+    {
+     "text": "Article 253 table, 80%",
+     "in": {
+      "qpqs": 1.25,
+      "s_pv": 100
+     },
+     "out": {
+      "s_ao": 80.0,
+      "s_sv": 55.0,
+      "qpqs_from_saturations": 1.25,
+      "body_share": 0.444,
+      "ventricle_volume": 2.25,
+      "s_ao_fixed_output": 77.5,
+      "oxygen_delivery": 0.919,
+      "s_ao_bypass": 75.0,
+      "s_sv_bypass": 50.0
+     }
+    },
+    {
+     "text": "Article 253 table, 85%",
+     "in": {
+      "qpqs": 1.6666666667,
+      "s_pv": 100
+     },
+     "out": {
+      "s_ao": 85.0,
+      "s_sv": 60.0,
+      "qpqs_from_saturations": 1.667,
+      "body_share": 0.375,
+      "ventricle_volume": 2.667,
+      "s_ao_fixed_output": 80.0,
+      "oxygen_delivery": 0.8,
+      "s_ao_bypass": 75.0,
+      "s_sv_bypass": 50.0
+     }
+    },
+    {
+     "text": "Article 253 table, 90%",
+     "in": {
+      "qpqs": 2.5,
+      "s_pv": 100
+     },
+     "out": {
+      "s_ao": 90.0,
+      "s_sv": 65.0,
+      "qpqs_from_saturations": 2.5,
+      "body_share": 0.286,
+      "ventricle_volume": 3.5,
+      "s_ao_fixed_output": 82.5,
+      "oxygen_delivery": 0.629,
+      "s_ao_bypass": 75.0,
+      "s_sv_bypass": 50.0
+     }
+    },
+    {
+     "text": "Article 253 table, 95%",
+     "in": {
+      "qpqs": 5,
+      "s_pv": 100
+     },
+     "out": {
+      "s_ao": 95.0,
+      "s_sv": 70.0,
+      "qpqs_from_saturations": 5.0,
+      "body_share": 0.167,
+      "ventricle_volume": 6,
+      "s_ao_fixed_output": 85.0,
+      "oxygen_delivery": 0.378,
+      "s_ao_bypass": 75.0,
+      "s_sv_bypass": 50.0
+     }
+    },
+    {
+     "text": "Articles 419 and 676, 1:1",
+     "in": {
+      "qpqs": 1
+     },
+     "out": {
+      "s_ao": 73.0,
+      "s_sv": 48.0,
+      "qpqs_from_saturations": 1.0,
+      "body_share": 0.5,
+      "ventricle_volume": 2,
+      "s_ao_fixed_output": 73.0,
+      "oxygen_delivery": 1.0,
+      "s_ao_bypass": 73.0,
+      "s_sv_bypass": 48.0
+     }
+    },
+    {
+     "text": "Articles 419 and 676, 2:1",
+     "in": {
+      "qpqs": 2
+     },
+     "out": {
+      "s_ao": 85.5,
+      "s_sv": 60.5,
+      "qpqs_from_saturations": 2.0,
+      "body_share": 0.333,
+      "ventricle_volume": 3,
+      "s_ao_fixed_output": 79.25,
+      "oxygen_delivery": 0.724,
+      "s_ao_bypass": 73.0,
+      "s_sv_bypass": 48.0
+     }
+    },
+    {
+     "text": "Articles 419 and 676, 3:1",
+     "in": {
+      "qpqs": 3
+     },
+     "out": {
+      "s_ao": 89.667,
+      "s_sv": 64.667,
+      "qpqs_from_saturations": 3.0,
+      "body_share": 0.25,
+      "ventricle_volume": 4,
+      "s_ao_fixed_output": 81.333,
+      "oxygen_delivery": 0.557,
+      "s_ao_bypass": 73.0,
+      "s_sv_bypass": 48.0
+     }
+    },
+    {
+     "text": "Figure 419-mixing (60 / 98 / 85)",
+     "in": {
+      "qpqs": 1.9230769231
+     },
+     "out": {
+      "s_ao": 85.0,
+      "s_sv": 60.0,
+      "qpqs_from_saturations": 1.923,
+      "body_share": 0.342,
+      "ventricle_volume": 2.923,
+      "s_ao_fixed_output": 79.0,
+      "oxygen_delivery": 0.74,
+      "s_ao_bypass": 73.0,
+      "s_sv_bypass": 48.0
+     }
+    },
+    {
+     "text": "Kawashima (a quarter bypasses)",
+     "in": {
+      "bypass": 0.25
+     },
+     "out": {
+      "s_ao": 78.0,
+      "s_sv": 53.0,
+      "qpqs_from_saturations": 1.25,
+      "body_share": 0.444,
+      "ventricle_volume": 2.25,
+      "s_ao_fixed_output": 75.5,
+      "oxygen_delivery": 0.919,
+      "s_ao_bypass": 89.667,
+      "s_sv_bypass": 64.667
+     }
+    }
+   ]
+  },
+  {
+   "id": "tet-spell",
+   "title": "Tetralogy of Fallot: outflow obstruction against systemic resistance",
+   "teaches": "The two ventricles are one chamber with two exits. How much blood reaches the lungs depends on the outflow narrowing set against systemic vascular resistance, which is the basis of the spell and of its treatment.",
+   "circuit": "A common chamber at one pressure with two exits: the aorta, with SVR behind it, and the narrowed outflow tract, with the narrowing (r_rvot) and the lungs (PVR) in series behind it. The hole takes no part in the decision.",
+   "inputs": [
+    {
+     "name": "r_rvot",
+     "label": "Outflow obstruction",
+     "unit": "WU·m²",
+     "min": 0,
+     "max": 150,
+     "step": 1,
+     "default": 33,
+     "presets": {
+      "mild (pink)": 11,
+      "moderate": 33,
+      "severe": 46
+     }
+    },
+    {
+     "name": "svr",
+     "label": "Systemic vascular resistance",
+     "unit": "WU·m²",
+     "min": 8,
+     "max": 30,
+     "step": 1,
+     "default": 18
+    },
+    {
+     "name": "pvr",
+     "label": "Pulmonary vascular resistance",
+     "unit": "WU·m²",
+     "min": 1,
+     "max": 6,
+     "step": 0.5,
+     "default": 2,
+     "advanced": true
+    },
+    {
+     "name": "extraction",
+     "label": "Saturation the tissues remove",
+     "unit": "points",
+     "min": 10,
+     "max": 40,
+     "step": 1,
+     "default": 17,
+     "presets": {
+      "mild (pink)": 28,
+      "moderate": 17,
+      "severe": 20
+     }
+    },
+    {
+     "name": "s_pv",
+     "label": "Pulmonary venous saturation",
+     "unit": "%",
+     "min": 85,
+     "max": 100,
+     "step": 1,
+     "default": 98,
+     "advanced": true
+    },
+    {
+     "name": "qs",
+     "label": "Flow to the body",
+     "unit": "L/min/m²",
+     "min": 2,
+     "max": 4.5,
+     "step": 0.1,
+     "default": 3,
+     "advanced": true
+    },
+    {
+     "name": "p_la",
+     "label": "Left atrial pressure",
+     "unit": "mmHg (mean)",
+     "min": 3,
+     "max": 15,
+     "step": 1,
+     "default": 8,
+     "advanced": true
+    }
+   ],
+   "actions": [
+    {
+     "label": "Spell: systemic resistance falls (waking, warmth, feeding, fever)",
+     "multiply": {
+      "svr": 0.75
+     }
+    },
+    {
+     "label": "Spell: the infundibulum contracts (catecholamines)",
+     "multiply": {
+      "r_rvot": 1.5
+     }
+    },
+    {
+     "label": "Knee-chest position",
+     "multiply": {
+      "svr": 1.3
+     }
+    },
+    {
+     "label": "Phenylephrine",
+     "multiply": {
+      "svr": 1.5
+     }
+    },
+    {
+     "label": "Morphine, propranolol: the infundibulum relaxes",
+     "multiply": {
+      "r_rvot": 0.7
+     }
+    }
+   ],
+   "actions_text": "The multipliers are illustrative steps in the right direction, not measured effects.",
+   "equations": [
+    {
+     "name": "qpqs",
+     "expr": "svr / (r_rvot + pvr)",
+     "text": "Both exits are driven by the same pressure, so the flows divide in inverse proportion to the resistance behind each."
+    },
+    {
+     "name": "qp",
+     "unit": "L/min/m²",
+     "expr": "qpqs * qs"
+    },
+    {
+     "name": "p_pa",
+     "unit": "mmHg (mean)",
+     "expr": "p_la + qp * pvr",
+     "text": "Pressure beyond the narrowing is low: only what is needed to push the small lung flow across the lungs."
+    },
+    {
+     "name": "q_low",
+     "expr": "min(qpqs, 1)",
+     "text": "The flow ratio capped at 1: below 1 the shunt is right to left."
+    },
+    {
+     "name": "q_high",
+     "expr": "max(qpqs, 1)",
+     "text": "The flow ratio floored at 1: above 1 the shunt is left to right."
+    },
+    {
+     "name": "s_ao",
+     "unit": "%",
+     "expr": "s_pv - extraction * (1 - q_low) / q_low",
+     "text": "Aortic saturation. With a left-to-right shunt the aorta carries pure pulmonary venous blood. With a right-to-left shunt the aorta carries lung blood and venous blood in the proportion q : (1 - q), and the venous blood is itself 'extraction' points below the aorta."
+    },
+    {
+     "name": "s_sv",
+     "unit": "%",
+     "expr": "s_ao - extraction",
+     "text": "Systemic venous saturation: what is left after the tissues have taken their oxygen."
+    },
+    {
+     "name": "s_pa",
+     "unit": "%",
+     "expr": "s_pv - (s_pv - s_sv) / q_high",
+     "text": "Pulmonary artery saturation. With a left-to-right shunt it is venous blood plus the shunted lung blood (the step-up); with a right-to-left shunt it is venous blood."
+    },
+    {
+     "name": "rl_share_of_aortic_flow",
+     "unit": "fraction",
+     "expr": "1 - q_low",
+     "text": "Share of the aorta's flow that is venous blood crossing the hole."
+    }
+   ],
+   "outputs": [
+    "qpqs",
+    "qp",
+    "p_pa",
+    "s_ao",
+    "s_sv",
+    "s_pa",
+    "rl_share_of_aortic_flow"
+   ],
+   "valid_when": "s_sv > 15",
+   "valid_text": "Severe spell: almost no blood is reaching the lungs.",
+   "bindings": [
+    {
+     "lesion": "268-mild",
+     "start": {
+      "r_rvot": 11,
+      "extraction": 27,
+      "s_pv": 97
+     },
+     "set": [
+      {
+       "values": "SVC",
+       "field": "sat",
+       "from": "s_sv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "RA",
+       "field": "sat",
+       "from": "s_sv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "RV",
+       "field": "sat",
+       "from": "s_pa",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "PA",
+       "field": "sat",
+       "from": "s_pa",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "Ao",
+       "field": "sat",
+       "from": "s_ao",
+       "format": "{0:.0f}"
+      },
+      {
+       "feature": "vsd",
+       "param": "flow",
+       "when": "qpqs >= 1",
+       "then": "LR",
+       "else": "RL"
+      },
+      {
+       "blood": "Ao",
+       "when": "qpqs < 0.95",
+       "then": "mixed",
+       "else": "arterial"
+      },
+      {
+       "blood": "PA",
+       "when": "qpqs > 1.05",
+       "then": "mixed",
+       "else": "venous"
+      },
+      {
+       "readout": "Lung flow : body flow",
+       "from": "qpqs",
+       "format": "{0:.2f}"
+      }
+     ],
+     "text": "Ventricular pressures stay as printed: the right ventricle follows the left at every setting. The figure prints the aorta at 97%, a trace of venous blood still reaching it; the start value of 97 for s_pv stands for that."
+    },
+    {
+     "lesion": "268-unrepaired",
+     "set": [
+      {
+       "values": "SVC",
+       "field": "sat",
+       "from": "s_sv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "IVC",
+       "field": "sat",
+       "from": "s_sv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "RA",
+       "field": "sat",
+       "from": "s_sv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "RV",
+       "field": "sat",
+       "from": "s_pa",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "PA",
+       "field": "sat",
+       "from": "s_pa",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "Ao",
+       "field": "sat",
+       "from": "s_ao",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "PA",
+       "field": "p",
+       "from": "p_pa",
+       "format": "m {0:.0f}",
+       "beside_printed": true
+      },
+      {
+       "feature": "vsd",
+       "param": "flow",
+       "when": "qpqs >= 1",
+       "then": "LR",
+       "else": "RL"
+      },
+      {
+       "blood": "Ao",
+       "when": "qpqs < 0.95",
+       "then": "mixed",
+       "else": "arterial"
+      },
+      {
+       "blood": "PA",
+       "when": "qpqs > 1.05",
+       "then": "mixed",
+       "else": "venous"
+      },
+      {
+       "readout": "Lung flow : body flow",
+       "from": "qpqs",
+       "format": "{0:.2f}"
+      }
+     ],
+     "text": "Ventricular pressures stay as printed: the right ventricle follows the left at every setting."
+    },
+    {
+     "lesion": "268-severe",
+     "start": {
+      "r_rvot": 46,
+      "extraction": 20,
+      "p_la": 4
+     },
+     "set": [
+      {
+       "values": "SVC",
+       "field": "sat",
+       "from": "s_sv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "RA",
+       "field": "sat",
+       "from": "s_sv",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "RV",
+       "field": "sat",
+       "from": "s_pa",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "PA",
+       "field": "sat",
+       "from": "s_pa",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "Ao",
+       "field": "sat",
+       "from": "s_ao",
+       "format": "{0:.0f}"
+      },
+      {
+       "values": "PA",
+       "field": "p",
+       "from": "p_pa",
+       "format": "m {0:.0f}"
+      },
+      {
+       "feature": "vsd",
+       "param": "flow",
+       "when": "qpqs >= 1",
+       "then": "LR",
+       "else": "RL"
+      },
+      {
+       "blood": "Ao",
+       "when": "qpqs < 0.95",
+       "then": "mixed",
+       "else": "arterial"
+      },
+      {
+       "blood": "PA",
+       "when": "qpqs > 1.05",
+       "then": "mixed",
+       "else": "venous"
+      },
+      {
+       "readout": "Lung flow : body flow",
+       "from": "qpqs",
+       "format": "{0:.2f}"
+      }
+     ],
+     "text": "Ventricular pressures stay as printed: the right ventricle follows the left at every setting."
+    }
+   ],
+   "assumptions": [
+    "Mean flows through fixed resistances; a real infundibulum narrows dynamically within a beat.",
+    "Body flow and extraction are inputs held constant during a spell; in a real spell the venous saturation falls as well (article 268: 45% in the severe example), so move the extraction to 20 or more to follow it.",
+    "The presets were chosen to reproduce the worked values of article 268 (mild 70/78/97, moderate 65/82 with half the body's flow to the lungs, severe 45/65). The resistance of an outflow tract is not something the articles or the library give.",
+    "The size of each action (for example knee-chest raising SVR by 30%) is illustrative. Actions multiply the current value, so they can be applied one after another."
+   ],
+   "sources": [
+    "art268",
+    "rosen-spell",
+    "stark-spell",
+    "kit"
+   ],
+   "unsourced": [
+    "r_rvot preset values",
+    "size of each action's effect"
+   ],
+   "checks": [
+    {
+     "text": "Moderate (figure 268-unrepaired)",
+     "in": {},
+     "out": {
+      "qpqs": 0.514,
+      "qp": 1.543,
+      "p_pa": 11.086,
+      "s_ao": 81.944,
+      "s_sv": 64.944,
+      "s_pa": 64.944,
+      "rl_share_of_aortic_flow": 0.486
+     },
+     "valid": true
+    },
+    {
+     "text": "Severe (figure 268-severe)",
+     "in": {
+      "r_rvot": 46,
+      "extraction": 20
+     },
+     "out": {
+      "qpqs": 0.375,
+      "qp": 1.125,
+      "p_pa": 10.25,
+      "s_ao": 64.667,
+      "s_sv": 44.667,
+      "s_pa": 44.667,
+      "rl_share_of_aortic_flow": 0.625
+     },
+     "valid": true
+    },
+    {
+     "text": "Mild (figure 268-mild)",
+     "in": {
+      "r_rvot": 11,
+      "extraction": 28
+     },
+     "out": {
+      "qpqs": 1.385,
+      "qp": 4.154,
+      "p_pa": 16.308,
+      "s_ao": 98.0,
+      "s_sv": 70.0,
+      "s_pa": 77.778,
+      "rl_share_of_aortic_flow": 0
+     },
+     "valid": true
+    },
+    {
+     "text": "Moderate, systemic resistance x 0.75",
+     "in": {
+      "svr": 13.5
+     },
+     "out": {
+      "qpqs": 0.386,
+      "qp": 1.157,
+      "p_pa": 10.314,
+      "s_ao": 70.926,
+      "s_sv": 53.926,
+      "s_pa": 53.926,
+      "rl_share_of_aortic_flow": 0.614
+     },
+     "valid": true
+    },
+    {
+     "text": "Spell: systemic resistance x 0.75 and infundibulum x 1.5",
+     "in": {
+      "svr": 13.5,
+      "r_rvot": 49.5
+     },
+     "out": {
+      "qpqs": 0.262,
+      "qp": 0.786,
+      "p_pa": 9.573,
+      "s_ao": 50.148,
+      "s_sv": 33.148,
+      "s_pa": 33.148,
+      "rl_share_of_aortic_flow": 0.738
+     },
+     "valid": true
+    },
+    {
+     "text": "Spell, then knee-chest (systemic resistance x 1.3)",
+     "in": {
+      "svr": 17.55,
+      "r_rvot": 49.5
+     },
+     "out": {
+      "qpqs": 0.341,
+      "qp": 1.022,
+      "p_pa": 10.045,
+      "s_ao": 65.114,
+      "s_sv": 48.114,
+      "s_pa": 48.114,
+      "rl_share_of_aortic_flow": 0.659
+     },
+     "valid": true
+    },
+    {
+     "text": "Spell, knee-chest, then morphine (infundibulum x 0.7)",
+     "in": {
+      "svr": 17.55,
+      "r_rvot": 34.65
+     },
+     "out": {
+      "qpqs": 0.479,
+      "qp": 1.437,
+      "p_pa": 10.873,
+      "s_ao": 79.499,
+      "s_sv": 62.499,
+      "s_pa": 62.499,
+      "rl_share_of_aortic_flow": 0.521
+     },
+     "valid": true
+    }
+   ]
+  }
+ ],
+ "sources": {
+  "art126": "PedsHub article 126, Ventricular Septal Defect: sections 'Restrictive and Nonrestrictive Defects' and 'From Birth to Heart Failure: The First Eight Weeks' (two exits at one pressure; PVR close to SVR on day one and about a tenth of SVR at four to eight weeks; lungs two or three times the body's flow; systemic flow 3 L/min/m²).",
+  "art419": "PedsHub article 419, Congenital Heart Disease: 'Pressure, Resistance and Flow' (Qp:Qs from saturations, worked example 70/85/98 = 2.2; Eisenmenger 65/98/85 = 0.6) and 'Cyanosis and Mixing' (arterial saturation = 98 - 25 / Qp:Qs).",
+  "art253": "PedsHub article 253, Hypoplastic Left Heart Syndrome: 'Parallel Circulations and Qp:Qs' (table of arterial saturation against Qp:Qs with venous blood 25 points lower; share of output reaching the body; oxygen delivery peaks at a Qp:Qs of 1 or slightly below; narrowing duct gives shock with a high saturation).",
+  "art676": "PedsHub article 676, Single Ventricle and Fontan Circulation: 'One Pump for Two Circulations' (73% at 1:1, 85% at 2:1, 90% at 3:1), 'Stage 2' (about half of an infant's venous return comes through the superior vena cava), 'Bilateral Glenn, Kawashima' (85 to 90%).",
+  "art555": "PedsHub article 555, Heterotaxy Syndrome: 'Kawashima Operation and the Hepatic Factor' (the liver returns about a quarter of the venous blood; saturation 85 to 90%).",
+  "art268": "PedsHub article 268, Tetralogy of Fallot: 'Pressures, Shunt and Saturation' (one chamber with two exits; worked values mild 70/78/97, moderate 65/98/82 with pulmonary artery about 15 mmHg, severe 45/65) and 'The Hypercyanotic Spell'.",
+  "art683": "PedsHub article 683, Pulmonary Valve Stenosis: 'Critical Pulmonary Stenosis in the Newborn' (venous return crosses the foramen ovale and mixes in the left atrium; the lungs are supplied through the duct; saturation 75 to 85% with a wide duct, falling as it constricts).",
+  "art675": "PedsHub article 675, Coarctation of the Aorta: 'The Newborn with Critical Coarctation' (right ventricle supplies the lower body through the duct; feet less saturated than the right hand; collapse when the duct closes, usually day 2 to 7).",
+  "art259": "PedsHub article 259, Patent Ductus Arteriosus: 'Flow Through an Open Duct'.",
+  "kit": "figures/README.md, 'Numbers used': the kit's normal set (venae cavae and right heart 70%, pulmonary veins and left heart 98%, right atrium mean 3, left atrium mean 8 mmHg), from Fuhrman & Zimmerman's Pediatric Critical Care, 6th ed., Fig. 30.1.",
+  "nelson-pvr": "Kliegman RM et al., eds. Nelson Textbook of Pediatrics, 22nd ed. Elsevier; 2024 (library PDF p. 2756): 'The largest decline in PVR from the high fetal levels to the lower adult levels in the human infant usually occurs within 2-3 days, but may be prolonged for 7 days or more ... over the next several weeks of life, PVR continues to decrease further'.",
+  "current-pvr": "Bunik M et al., eds. CURRENT Diagnosis & Treatment: Pediatrics, 24th ed. McGraw-Hill (library PDF pp. 603-604): 'Normal pulmonary vascular resistance is less than 3 U/m2. Systemic vascular resistance ... usually from 10 to 30 U/m2'; 'Adult levels of pulmonary resistance and pressure are normally achieved by 4-6 weeks of age'.",
+  "rudolph-delay": "Kline MW, ed. Rudolph's Pediatrics (library PDF p. 7071): with a large aortopulmonary or ventricular communication 'the subsequent decline in pulmonary vascular resistance is slower than normal. The lowest pulmonary vascular resistance reached is usually delayed 2 to 3 months and even then is higher than normal'.",
+  "rudolph-duct": "Kline MW, ed. Rudolph's Pediatrics (library PDF pp. 7030, 7072): 'the ductus arteriosus is functionally closed in most term infants within 10 to 15 hours, and permanent closure ... is seen usually within 3 weeks'.",
+  "rudolph-sv": "Kline MW, ed. Rudolph's Pediatrics (library PDF pp. 7430-7431): single ventricle, complete mixing; 'based on the systemic oxygen saturation, one can estimate the Qp/Qs'; oxygen lowers pulmonary vascular resistance and reduces systemic output.",
+  "jonas-sv": "Jonas RA. Comprehensive Surgical Management of Congenital Heart Disease (library PDF p. 88): 'The relative proportion of the ventricular output to either the pulmonary or systemic vascular bed is determined by the relative resistance to flow in the two circuits'.",
+  "poiseuille": "Costanzo LS. Physiology, 6th ed. Elsevier (library PDF p. 135): Poiseuille equation, resistance = 8 x viscosity x length / (pi x radius^4).",
+  "rosen-spell": "Walls RM et al., eds. Rosen's Emergency Medicine, (library PDF pp. 2482-2483): knee-to-chest position and phenylephrine raise systemic vascular resistance and decrease the right-to-left shunt; propranolol may reduce infundibular spasm.",
+  "stark-spell": "Stark JF, de Leval MR, Tsang VT, eds. Surgery for Congenital Heart Defects, 3rd ed. Wiley; 2006 (library PDF p. 220): hypercyanotic attack 'from right ventricular infundibular spasm induced by an increase in circulating catecholamines ... or from reduction in systemic resistance'."
+ }
+}

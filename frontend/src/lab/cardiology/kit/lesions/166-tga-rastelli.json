@@ -1,0 +1,92 @@
+{
+ "format": 1,
+ "name": "166-tga-rastelli",
+ "article": 166,
+ "title": "After the Rastelli operation",
+ "alt": "Schematic after the Rastelli operation for transposition with a ventricular septal defect and pulmonary stenosis. A patch inside the right ventricle forms a tunnel from the left ventricle through the septal defect to the aorta, so the left ventricle now pumps oxygen-rich blood to the body. The narrow pulmonary trunk is divided and closed, and a valved conduit outside the heart carries oxygen-poor blood from the right ventricle to the pulmonary arteries. Saturations are normal (typical values 98% in the aorta, 70% in the pulmonary artery).",
+ "blood": {
+  "Ao": "arterial",
+  "PA": "venous"
+ },
+ "values": {
+  "Ao": {
+   "sat": 98,
+   "note": "Left ventricular blood, fully oxygenated in the lungs, passes through the septal defect and along the tunnel to the aorta without mixing. The left ventricle is the pump for the body and the saturation is normal."
+  },
+  "PA": {
+   "sat": 70,
+   "note": "The conduit carries only oxygen-poor blood from the right ventricle to the pulmonary arteries, about 70% saturated, as in a normal heart."
+  }
+ },
+ "features": [
+  {
+   "kind": "tga",
+   "id": "transposition",
+   "note": "The arteries still arise as in transposition: the aorta above the right ventricle and the pulmonary trunk from the left. The Rastelli operation does not move them; it redirects the blood inside and outside the heart."
+  },
+  {
+   "kind": "rastelli",
+   "id": "rastelli",
+   "note": "Rastelli operation: a patch inside the right ventricle forms a tunnel from the septal defect to the aortic valve, and a valved tube (conduit) joins the right ventricle to the pulmonary arteries. The conduit does not grow and must be replaced; the tunnel can narrow as the heart grows."
+  },
+  {
+   "kind": "divide",
+   "id": "pa-divided",
+   "of": "MPA",
+   "note": "The pulmonary trunk is divided just above its narrow valve and the heart end is sewn shut, so that no left ventricular blood escapes to the lungs. The lungs are now supplied through the conduit from the right ventricle."
+  },
+  {
+   "kind": "flow",
+   "of": "RPA",
+   "arrows": [
+    [
+     56,
+     160,
+     180
+    ],
+    [
+     123,
+     160,
+     0
+    ],
+    [
+     200,
+     160,
+     0
+    ]
+   ]
+  },
+  {
+   "kind": "asd",
+   "id": "asd-closed",
+   "closure": "patch",
+   "label": false,
+   "note": "The atrial opening is closed with a patch. It allowed some exchange between the circuits while the arteries were transposed; with the blood now flowing in series it is not needed."
+  }
+ ],
+ "sources": [
+  "Normal saturations: Fuhrman & Zimmerman Fig. 30.1"
+ ],
+ "notes": [
+  {
+   "text": "RV-PA conduit",
+   "at": [
+    41,
+    300
+   ],
+   "anchor": "middle",
+   "rot": -90,
+   "bold": true
+  }
+ ],
+ "caption": "A patch tunnels the left ventricle through the septal defect to the aorta; the pulmonary trunk is closed and a conduit joins the right ventricle to the pulmonary arteries.",
+ "labels": {
+  "PA": {
+   "at": [
+    262,
+    124
+   ],
+   "anchor": "middle"
+  }
+ }
+}

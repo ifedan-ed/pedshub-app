@@ -1,0 +1,4 @@
+source "https://rubygems.org"
+
+# fastlane builds and uploads the phone apps on GitHub (fastlane/Fastfile).
+gem "fastlane", "2.242.0"

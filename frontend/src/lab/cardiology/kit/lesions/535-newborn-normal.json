@@ -1,0 +1,73 @@
+{
+ "format": 1,
+ "name": "535-newborn-normal",
+ "article": 535,
+ "title": "Newborn: normal transition",
+ "alt": "Schematic of a newborn's heart a day or two after a normal transition, with typical saturations. The arteries of the lungs have relaxed, so the whole output of the right ventricle passes through the lungs. The ductus arteriosus and the foramen ovale carry no right-to-left flow. Oxygen-rich blood (about 97%) fills the left heart and the whole aorta, so the right hand and the feet read the same saturation.",
+ "caption": "After a normal transition the lung arteries are relaxed and all of the right ventricle's output passes through the lungs. Right hand and feet read the same. Typical values.",
+ "values": {
+  "SVC": {
+   "sat": 70,
+   "note": "Blood returning from the upper body has given up oxygen to the tissues, so it comes back about 70% saturated."
+  },
+  "IVC": {
+   "sat": 70,
+   "note": "Blood returning from the lower body, about 70% saturated after the tissues have taken their oxygen."
+  },
+  "RA": {
+   "sat": 70,
+   "note": "After a normal transition left atrial pressure is above right atrial pressure and presses the flap of the foramen ovale shut, so right atrial blood goes only to the right ventricle."
+  },
+  "RV": {
+   "sat": 70,
+   "note": "The whole output of the right ventricle now goes through the lungs. Before birth most of it bypassed them through the ductus arteriosus."
+  },
+  "PA": {
+   "sat": 70,
+   "note": "With the first breaths the lungs expand and the oxygen level rises, the lung arteries relax and resistance falls abruptly. Pulmonary artery pressure drops below aortic pressure, so this venous blood goes to the lungs and none crosses the duct to the aorta."
+  },
+  "PVs": {
+   "sat": 97,
+   "note": "Blood leaving well-ventilated lungs is fully oxygenated, and the whole of the right ventricle's output now returns this way."
+  },
+  "LA": {
+   "sat": 97,
+   "note": "The left atrium fills with oxygen-rich blood from the lungs. That return raises its pressure above the right atrium's, which is what holds the foramen ovale shut."
+  },
+  "LV": {
+   "sat": 97,
+   "note": "The left ventricle ejects fully oxygenated blood. A probe on the right hand reads this blood, because the arteries to the right arm leave the aorta before the duct joins it (preductal)."
+  },
+  "DAo": {
+   "sat": 97,
+   "note": "The feet are supplied by the descending aorta, beyond the duct (postductal). No oxygen-poor blood enters through the duct, so the feet read the same as the right hand."
+  }
+ },
+ "labels": {
+  "DAo": {
+   "name": "Feet"
+  }
+ },
+ "features": [],
+ "notes": [
+  {
+   "text": "Right hand 97%",
+   "at": [
+    150,
+    46
+   ],
+   "anchor": "middle"
+  },
+  {
+   "text": "Lung arteries|relaxed",
+   "at": [
+    160,
+    124
+   ],
+   "anchor": "middle"
+  }
+ ],
+ "sources": [
+  "Typical values: venous 70% as the kit's normal set (Fuhrman & Zimmerman Fig. 30.1); arterial saturation of a healthy newborn after the first minutes 95% or more (Nelson 22e ch. 124, preductal and postductal SpO2 both above 95% by 15 minutes)"
+ ]
+}

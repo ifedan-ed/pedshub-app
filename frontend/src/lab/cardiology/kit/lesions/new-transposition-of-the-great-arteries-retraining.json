@@ -1,0 +1,39 @@
+{
+ "format": 1,
+ "title": "Retraining the left ventricle",
+ "alt": "Schematic of the first stage for a late-presenting baby with transposition and an intact septum. A band is tied round the pulmonary trunk, which rises from the left ventricle, so that the left ventricle has to pump against a higher pressure and its wall thickens. Because the band reduces flow to the lungs, a shunt from the innominate artery carries oxygen-poor aortic blood to the right pulmonary artery, where it mixes with the left ventricle's output, to keep enough blood reaching the lungs. The arteries are still transposed and the baby is still blue. No saturations are printed.",
+ "features": [
+  {
+   "kind": "tga",
+   "id": "transposition",
+   "note": "Transposition: the aorta rises from the right ventricle and the pulmonary artery from the left. With an intact septum the left ventricle pumps only to the lungs at low pressure, and after some weeks its wall is too thin to take over the body's circulation at once."
+  },
+  {
+   "kind": "asd",
+   "id": "pfo",
+   "type": "pfo",
+   "size": "small",
+   "flow": "both",
+   "note": "The foramen ovale, the flap-covered opening in the atrial septum, is where the two circuits exchange blood in both directions. The arteries are still transposed at this stage, so the baby still depends on this exchange and is still blue."
+  },
+  {
+   "kind": "pa_band",
+   "id": "band",
+   "note": "A band tied round the pulmonary trunk makes the left ventricle pump against a higher pressure. Heart muscle adapts to its load within days: the thinned wall adds muscle until the ventricle can carry the systemic circulation after the arterial switch."
+  },
+  {
+   "kind": "bt_shunt",
+   "id": "shunt",
+   "blood": "venous",
+   "note": "The band cuts the flow to the lungs, and with it the return to the left atrium and the mixing, so the baby would become bluer. This small tube from the innominate artery to the right pulmonary artery, beyond the band, restores lung flow and gives the left ventricle more volume to pump."
+  }
+ ],
+ "caption": "Stage one for a late presenter: a band on the pulmonary trunk makes the left ventricle work against a higher pressure, and a shunt keeps blood flowing to the lungs. The arterial switch follows once the ventricle has thickened.",
+ "name": "new-transposition-of-the-great-arteries-retraining",
+ "article": 674,
+ "blood": {
+  "Ao": "venous",
+  "PA": "arterial",
+  "RPA": "mixed"
+ }
+}

@@ -1,0 +1,119 @@
+{
+ "format": 1,
+ "name": "259-eisenmenger",
+ "article": 259,
+ "title": "Eisenmenger PDA: differential cyanosis",
+ "alt": "Schematic of a large patent ductus arteriosus years later, untreated, after pulmonary vascular resistance has risen above systemic resistance. The shunt has reversed: oxygen-poor blood from the thick-walled right ventricle passes from the pulmonary artery through the duct into the descending aorta. The ascending aorta and arch, which supply the head and arms before the duct joins, still carry oxygen-rich blood from the left ventricle (96%), so the hands are pink. The descending aorta beyond the duct carries a mixture (88%), so the feet are blue. The lung arteries are narrowed and little blood passes through the lungs.",
+ "caption": "Reversed flow through the duct enters the aorta beyond the arteries to the head and arms: pink hands, blue feet. Saturations from a reported adult.",
+ "blood": {
+  "DAo": "mixed"
+ },
+ "values": {
+  "PVs": {
+   "sat": 96,
+   "note": "The little blood that still passes through the lungs returns oxygenated, 96% in this reported patient."
+  },
+  "LA": {
+   "sat": 96,
+   "note": "The left atrium receives the oxygenated return from the lungs. It is not overfilled as it was while the shunt ran from left to right, because little blood now goes through the lungs."
+  },
+  "LV": {
+   "sat": 96,
+   "note": "The left ventricle pumps oxygen-rich blood into the ascending aorta and arch, which supply the head and arms before the duct joins. That is why the fingers read 96% and stay pink."
+  },
+  "DAo": {
+   "sat": 88,
+   "note": "Beyond the duct, oxygen-poor blood from the pulmonary artery has joined the left ventricle's blood, so the legs receive a mixture: 88% in the toes. Saturation should be measured in a foot as well as in the hands."
+  }
+ },
+ "features": [
+  {
+   "kind": "pda",
+   "id": "pda",
+   "flow": "RL",
+   "size": "large",
+   "note": "A large duct in which the shunt has reversed. Resistance in the lung arteries now exceeds the body's, so oxygen-poor blood passes from the pulmonary artery into the aorta. It must not be closed: it has become the right ventricle's escape route."
+  },
+  {
+   "kind": "hypertrophy",
+   "id": "rvh",
+   "of": "RV",
+   "note": "Right ventricular hypertrophy: a thick wall, because the right ventricle has pumped for years into a pulmonary artery at aortic pressure."
+  },
+  {
+   "kind": "hypoplasia",
+   "id": "narrow-rpa",
+   "of": "RPA",
+   "factor": 0.7,
+   "note": "Drawn narrow to stand for the small arteries of the lungs. Exposed to aortic pressure and heavy flow, they thickened their muscle, narrowed their channel and were finally scarred shut. This permanent rise in resistance is what reversed the shunt."
+  },
+  {
+   "kind": "hypoplasia",
+   "id": "narrow-lpa",
+   "of": "LPA",
+   "factor": 0.7,
+   "note": "The arteries to the left lung are drawn narrow for the same reason. The disease is in the small arteries of both lungs, so little blood passes through them."
+  },
+  {
+   "kind": "vessel",
+   "id": "arch-beyond-duct",
+   "path": [
+    [
+     298,
+     79
+    ],
+    [
+     384,
+     79
+    ],
+    [
+     384,
+     125
+    ]
+   ],
+   "width": 26,
+   "radius": 24,
+   "blood": "mixed",
+   "arrows": [
+    [
+     330,
+     79,
+     0
+    ]
+   ],
+   "halo": false,
+   "layer": "over",
+   "name": "arch beyond the duct",
+   "note": "The aorta from the point where the duct joins it. Oxygen-poor blood enters here, beyond the arteries to the head and arms, so only the lower body receives the mixture: blue, clubbed toes with pink fingers (differential cyanosis)."
+  }
+ ],
+ "sources": [
+  "Saturations of fingers and toes from a reported adult with Eisenmenger PDA: CMAJ 2010;182(9):E380"
+ ],
+ "labels": {
+  "DAo": {
+   "hide": true
+  }
+ },
+ "notes": [
+  {
+   "text": "Head and arms 96%",
+   "at": [
+    150,
+    46
+   ],
+   "anchor": "middle"
+  },
+  {
+   "text": "To legs 88%",
+   "at": [
+    387,
+    410
+   ],
+   "anchor": "middle",
+   "rot": -90,
+   "on_blood": true,
+   "bold": true
+  }
+ ]
+}

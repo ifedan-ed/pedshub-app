@@ -1,0 +1,25 @@
+{
+ "format": 1,
+ "name": "419-pa-band",
+ "article": 419,
+ "title": "Pulmonary artery band",
+ "alt": "Schematic of a large ventricular septal defect after a pulmonary artery band. A tape has been tied round the main pulmonary artery to narrow it. The narrowing adds resistance on the way to the lungs, so less blood crosses the defect from left to right and the pressure and flow in the lung arteries beyond the band fall.",
+ "blood": {
+  "RV": "mixed",
+  "PA": "mixed"
+ },
+ "features": [
+  {
+   "kind": "vsd",
+   "id": "vsd",
+   "size": "large",
+   "flow": "LR",
+   "note": "A large ventricular septal defect: a hole in the wall between the ventricles that offers almost no resistance. Both ventricles contract at the same pressure, and the resistance beyond each exit decides where the blood goes."
+  },
+  {
+   "kind": "pa_band",
+   "id": "band",
+   "note": "A tape tied round the main pulmonary artery adds a resistance on the way to the lungs. Less blood then crosses the defect from left to right, and the lung arteries beyond the band are protected from high pressure and so from vascular disease."
+  }
+ ]
+}

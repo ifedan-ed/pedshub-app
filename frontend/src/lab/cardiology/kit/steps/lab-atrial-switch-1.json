@@ -1,0 +1,32 @@
+{
+ "format": 1,
+ "name": "lab-atrial-switch-1",
+ "based_on": "new-transposition-of-the-great-arteries-septostomy",
+ "title": "Transposition before an atrial switch",
+ "alt": "Schematic of transposition of the great arteries at a few months of age, after balloon septostomy and before an atrial switch. The ductus arteriosus has closed. The aorta rises from the right ventricle and the pulmonary artery from the left ventricle, and the only exchange between the two circuits is through the large opening torn in the atrial septum. No values are printed.",
+ "blood": {
+  "Ao": "mixed",
+  "PA": "mixed",
+  "RA": "mixed",
+  "RV": "mixed",
+  "LA": "mixed",
+  "LV": "mixed"
+ },
+ "features": [
+  {
+   "kind": "tga",
+   "id": "transposition",
+   "note": "Transposition: the two great arteries have exchanged places, so the aorta rises from the right ventricle and the pulmonary artery from the left. Body and lungs become two separate loops in parallel, and the body receives only the oxygen that crosses between them."
+  },
+  {
+   "kind": "asd",
+   "id": "septostomy",
+   "type": "secundum",
+   "size": "large",
+   "flow": "both",
+   "created": "septostomy",
+   "label": "BAS",
+   "note": "Balloon atrial septostomy (BAS): a balloon pulled sharply from the left atrium to the right tears the flap of the foramen ovale. The wide hole has no flap to close it, so blood washes both ways with each beat and breath and the exchange between the circuits rises."
+  }
+ ]
+}

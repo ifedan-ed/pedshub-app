@@ -1,0 +1,25 @@
+{
+ "format": 1,
+ "name": "196-pa-band",
+ "article": 196,
+ "title": "Complete AVSD after a pulmonary artery band",
+ "alt": "Schematic of a complete atrioventricular septal defect after a pulmonary artery band. A tape tied round the main pulmonary artery narrows it and adds resistance on the way to the lungs, so less blood leaves the ventricles for the lungs and the lung arteries beyond the band are protected from high pressure and flow. The central hole and the common valve are untouched: blood still crosses at atrial level and the valve can still leak.",
+ "features": [
+  {
+   "kind": "avsd",
+   "id": "avsd",
+   "flow": "LR",
+   "note": "One hole at two levels, bridged by a single common valve. The band does nothing here: blood still crosses at atrial level, and by raising ventricular pressure the band can make a leaking valve leak more."
+  },
+  {
+   "kind": "pa_band",
+   "id": "band",
+   "note": "A tape tied round the main pulmonary artery, a fixed resistance on the way to the lungs. Less of the ventricles' output goes that way, so the lungs dry out, the baby grows and the lung arteries beyond the band are protected from pressure until the complete repair."
+  }
+ ],
+ "blood": {
+  "RA": "mixed",
+  "RV": "mixed",
+  "PA": "mixed"
+ }
+}

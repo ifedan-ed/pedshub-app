@@ -1,0 +1,59 @@
+{
+ "format": 1,
+ "name": "166-truncus-repair",
+ "article": 166,
+ "title": "Truncus arteriosus after repair",
+ "alt": "Schematic after repair of truncus arteriosus. A patch closes the ventricular septal defect so that the left ventricle alone empties into the trunk, which becomes the aorta. The pulmonary arteries have been cut off the trunk and the hole patched; a valved conduit outside the heart now carries oxygen-poor blood from the right ventricle to the pulmonary arteries. The circulation is normal, with typical saturations of 98% in the aorta and 70% in the pulmonary arteries.",
+ "labels": {
+  "Ao": {
+   "name": "Ao"
+  }
+ },
+ "values": {
+  "Ao": {
+   "sat": 98,
+   "note": "The septal patch leaves only the left ventricle, filled from the lungs, emptying into the trunk. The circulation is in series and the aortic saturation is normal."
+  },
+  "PA": {
+   "sat": 70,
+   "note": "The pulmonary arteries now receive only oxygen-poor blood from the right ventricle through the conduit, about 70% saturated. Before repair they carried the same mixture as the aorta, at systemic pressure."
+  }
+ },
+ "features": [
+  {
+   "kind": "truncus",
+   "id": "trunk",
+   "note": "The single trunk, with the pulmonary arteries cut away and the hole in its wall closed, now serves as the aorta. Its valve, the truncal valve, becomes the aortic valve and may leak progressively in later years."
+  },
+  {
+   "kind": "vsd",
+   "id": "vsd-patch",
+   "type": "outlet",
+   "closure": "patch",
+   "label": "Patch",
+   "note": "The ventricular septal defect is closed with a patch placed so that the left ventricle alone leads to the truncal valve. The two ventricles are separated and the mixing ends."
+  },
+  {
+   "kind": "truncus_repair",
+   "id": "repair",
+   "label": false,
+   "note": "The pulmonary arteries are detached from the trunk and joined to the right ventricle by a conduit, usually a valved tube of preserved tissue. The conduit does not grow and its valve degenerates, so it is replaced at least once, and usually several times, through childhood."
+  }
+ ],
+ "sources": [
+  "Normal saturations: Fuhrman & Zimmerman Fig. 30.1"
+ ],
+ "notes": [
+  {
+   "text": "RV-PA conduit",
+   "at": [
+    41,
+    300
+   ],
+   "anchor": "middle",
+   "rot": -90,
+   "bold": true
+  }
+ ],
+ "caption": "The septal defect is patched so the left ventricle leads to the trunk (now the aorta); the pulmonary arteries are taken off the trunk and supplied by a conduit from the right ventricle."
+}

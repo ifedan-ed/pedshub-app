@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" role="img" aria-label="The five Salter-Harris fracture types, with the epiphysis, physis and metaphysis labelled">
+  <rect data-ground="paper" x="0" y="0" width="760" height="300" fill="#ffffff"/>
+  <defs>
+    <marker id="sh-crush" viewBox="0 0 10 10" refX="8" refY="5"
+            markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#c0263f"/>
+    </marker>
+  </defs>
+  <style>
+    .sh-epi   { fill: #dbe6f6; stroke: #7f8ea3; stroke-width: 1.8; }
+    .sh-meta  { fill: #e8eaf0; stroke: #7f8ea3; stroke-width: 1.8; }
+    /* Pale and outlined: a layer of anatomy, not a mark on the bone. The old
+       band was a saturated amber the same weight as the fracture line. */
+    .sh-phys  { fill: #fdeacb; stroke: #d99b3f; stroke-width: 1.8; }
+    /* Drawn under the red so the line survives the band it runs along. */
+    .sh-halo  { stroke: #ffffff; stroke-width: 9; fill: none; stroke-linecap: round;
+                stroke-linejoin: round; }
+    .sh-break { stroke: #c0263f; stroke-width: 4.2; fill: none; stroke-linecap: round;
+                stroke-linejoin: round; }
+    .sh-cap   { font: 700 14px system-ui, sans-serif; fill: #1e293b; text-anchor: middle; }
+    /* Ink, not grey. These are the words that say what each type is. */
+    .sh-sub   { font: 12px system-ui, sans-serif; fill: #334155; text-anchor: middle; }
+    .sh-anat  { font: 600 11.5px system-ui, sans-serif; fill: #1e293b; text-anchor: end; }
+    .sh-lead  { stroke: #7f8ea3; stroke-width: 1.2; fill: none; }
+    .sh-key   { font: 12px system-ui, sans-serif; fill: #334155; }
+  </style>
+  <g transform="translate(0,34)">
+    <text class="sh-anat" x="146" y="28">epiphysis</text>
+    <path class="sh-lead" d="M150 24 H 164"/>
+    <text class="sh-anat" x="146" y="69">physis</text>
+    <path class="sh-lead" d="M150 65 H 164"/>
+    <text class="sh-anat" x="146" y="120">metaphysis</text>
+    <path class="sh-lead" d="M150 116 H 164"/>
+  </g>
+  <g transform="translate(168,34)">
+    <rect class="sh-epi" x="0" y="0" width="92" height="48" rx="6"/>
+    <rect class="sh-phys" x="0" y="52" width="92" height="26"/>
+    <rect class="sh-meta" x="0" y="82" width="92" height="92" rx="6"/>
+    <path class="sh-halo" d="M-8 65 H 100"/><path class="sh-break" d="M-8 65 H 100"/>
+    <text class="sh-cap" x="46" y="204">Type I</text>
+    <text class="sh-sub" x="46" y="222">through the physis</text>
+  </g>
+  <g transform="translate(290,34)">
+    <rect class="sh-epi" x="0" y="0" width="92" height="48" rx="6"/>
+    <rect class="sh-phys" x="0" y="52" width="92" height="26"/>
+    <rect class="sh-meta" x="0" y="82" width="92" height="92" rx="6"/>
+    <path class="sh-halo" d="M-8 65 H 51 L 96 116"/><path class="sh-break" d="M-8 65 H 51 L 96 116"/>
+    <text class="sh-cap" x="46" y="204">Type II</text>
+    <text class="sh-sub" x="46" y="222">+ metaphyseal corner</text>
+  </g>
+  <g transform="translate(412,34)">
+    <rect class="sh-epi" x="0" y="0" width="92" height="48" rx="6"/>
+    <rect class="sh-phys" x="0" y="52" width="92" height="26"/>
+    <rect class="sh-meta" x="0" y="82" width="92" height="92" rx="6"/>
+    <path class="sh-halo" d="M100 65 H 46 V -8"/><path class="sh-break" d="M100 65 H 46 V -8"/>
+    <text class="sh-cap" x="46" y="204">Type III</text>
+    <text class="sh-sub" x="46" y="222">into the joint</text>
+  </g>
+  <g transform="translate(534,34)">
+    <rect class="sh-epi" x="0" y="0" width="92" height="48" rx="6"/>
+    <rect class="sh-phys" x="0" y="52" width="92" height="26"/>
+    <rect class="sh-meta" x="0" y="82" width="92" height="92" rx="6"/>
+    <path class="sh-halo" d="M48 -8 V 164"/><path class="sh-break" d="M48 -8 V 164"/>
+    <text class="sh-cap" x="46" y="204">Type IV</text>
+    <text class="sh-sub" x="46" y="222">across all three</text>
+  </g>
+  <g transform="translate(656,34)">
+    <rect class="sh-epi" x="0" y="0" width="92" height="48" rx="6"/>
+    <rect class="sh-phys" x="0" y="60" width="92" height="11"/>
+    <rect class="sh-meta" x="0" y="74" width="92" height="100" rx="6"/>
+    <path class="sh-break" d="M20 8 V 52" marker-end="url(#sh-crush)"/>
+    <path class="sh-break" d="M46 8 V 52" marker-end="url(#sh-crush)"/>
+    <path class="sh-break" d="M72 8 V 52" marker-end="url(#sh-crush)"/>
+    <text class="sh-cap" x="46" y="204">Type V</text>
+    <text class="sh-sub" x="46" y="222">crush</text>
+  </g>
+  <g transform="translate(168,284)">
+    <rect class="sh-phys" x="0" y="-9" width="26" height="11"/>
+    <text class="sh-key" x="34" y="0">the physis</text>
+    <path class="sh-halo" d="M124 -4 H 150"/>
+    <path class="sh-break" d="M124 -4 H 150"/>
+    <text class="sh-key" x="158" y="0">the fracture line</text>
+  </g>
+</svg>

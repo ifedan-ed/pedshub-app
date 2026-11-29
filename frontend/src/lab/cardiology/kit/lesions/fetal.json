@@ -1,0 +1,27 @@
+{
+  "format": 1,
+  "name": "fetal",
+  "title": "Fetal circulation",
+  "alt": "Schematic of the fetal circulation with oxygen saturations from the late-gestation fetal lamb. The best-oxygenated blood (83%) comes from the placenta in the umbilical vein; about half bypasses the liver through the ductus venosus and joins poorly oxygenated blood (40%) from the lower body in the inferior vena cava, giving about 70% at the heart. Most of this stream crosses the foramen ovale from the right atrium to the left atrium, so the left ventricle and ascending aorta (65%) supply the heart and brain. Blood from the superior vena cava (40%) passes mainly to the right ventricle and pulmonary artery (55%); because the lungs' resistance is high, most of it crosses the ductus arteriosus from the pulmonary artery to the descending aorta (60%), which supplies the lower body and returns blood to the placenta through the umbilical arteries.",
+  "blood": {
+    "SVC": "venous", "RA": "mixed", "RV": "mixed", "PA": "mixed",
+    "PVs": "venous", "LA": "mixed", "LV": "mixed", "Ao": "mixed",
+    "IVC": "mixed", "IVC_low": "venous", "UV": "arterial", "DV": "arterial", "UA": "mixed"
+  },
+  "values": {
+    "SVC": {"sat": 40, "note": "Oxygen-poor blood returning from the head and arms. It passes mainly through the right atrium to the right ventricle, not across the foramen ovale."}, "IVC": {"sat": 70, "note": "At the heart the inferior vena cava carries two streams: well-oxygenated blood from the placenta running beside oxygen-poor blood from the lower body. Much of it is aimed across the foramen ovale into the left atrium."}, "IVC_low": {"sat": 40, "note": "Blood coming up from the lower body, before the stream from the placenta joins it. The tissues have taken their oxygen, so it is as poorly saturated as the blood in the superior vena cava."}, "UV": {"sat": 83, "note": "The umbilical vein brings blood back from the placenta, where it has picked up oxygen from the mother's blood. This is the best-oxygenated blood the fetus has, yet it is far below an adult's arterial blood."},
+    "RV": {"sat": 55, "note": "The right ventricle is filled mainly by the oxygen-poor blood from the superior vena cava, with some of the inferior caval stream, so its blood is less well oxygenated than the left ventricle's."}, "PA": {"sat": 55, "note": "The pulmonary artery carries the right ventricle's output. The lungs' resistance is very high, so most of this blood crosses the ductus arteriosus to the descending aorta instead of entering the lungs."}, "LV": {"sat": 65, "note": "The left ventricle is filled mainly by the better-oxygenated stream that crosses the foramen ovale, so its blood is richer in oxygen than the right ventricle's."}, "Ao": {"sat": 65, "note": "The first branches of the aorta are the coronary arteries and the arteries to the head and arms, so the heart muscle and the brain receive the better blood from the left ventricle."}, "DAo": {"sat": 60, "note": "Beyond the ductus arteriosus the less saturated blood from the pulmonary artery joins the aortic stream, so the descending aorta is lower than the ascending aorta. It supplies the lower body and returns blood to the placenta through the umbilical arteries."}
+  },
+  "labels": {
+    "IVC_low": {"name": "Low IVC"}, "UV": {"name": "Umbilical vein"}, "UA": {"name": "Umbilical arteries"},
+    "DV": {"name": "Ductus venosus"}, "DAo": {"name": "DAo"}
+  },
+  "features": [
+    {"kind": "fetal", "id": "placenta", "note": "The placenta, not the lungs, is the organ of gas exchange."},
+    {"kind": "asd", "id": "foramen-ovale", "type": "fo", "size": "large", "flow": "RL", "blood": "mixed", "note": "Right-to-left: the better-oxygenated inferior caval stream is directed across it to the left heart."},
+    {"kind": "pda", "id": "ductus-arteriosus", "flow": "RL", "size": "large", "blood": "mixed", "label": "DA", "note": "Right-to-left: pulmonary vascular resistance is high, so most right ventricular output bypasses the lungs."},
+    {"kind": "hypoplasia", "id": "small-rpa", "of": "RPA", "factor": 0.6, "note": "The right pulmonary artery is drawn narrow because the fluid-filled lungs take only a small share of the heart's output before birth: their small arteries are tightly constricted and their resistance is very high."},
+    {"kind": "hypoplasia", "id": "small-lpa", "of": "LPA", "factor": 0.6, "note": "The left pulmonary artery is drawn narrow because the fluid-filled lungs take only a small share of the heart's output before birth: their small arteries are tightly constricted and their resistance is very high."}
+  ],
+  "sources": ["Rudolph AM. Congenital Diseases of the Heart, 3rd ed. (2009), chapter 1, Figs 1.4 and 1.5 (late-gestation fetal lamb)"]
+}

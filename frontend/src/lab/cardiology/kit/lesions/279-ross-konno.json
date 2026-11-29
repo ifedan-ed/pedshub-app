@@ -1,0 +1,38 @@
+{
+ "format": 1,
+ "name": "279-ross-konno",
+ "article": 279,
+ "extends": "279-ross",
+ "title": "Ross-Konno operation",
+ "alt": "Schematic of the heart after the Ross-Konno operation, used when the aortic valve ring and the outflow below it are too small. As in the Ross operation, the patient's own pulmonary valve stands in the aortic position with the coronary arteries reimplanted, and a donor homograft joins the right ventricle to the pulmonary artery. In addition, the ventricular septum just below the aortic valve has been cut and widened, and the gap is closed with a patch or with muscle carried on the autograft. Saturations and pressures are normal. Values are typical.",
+ "features": [
+  {
+   "kind": "vsd",
+   "id": "konno",
+   "type": "outlet",
+   "size": "moderate",
+   "closure": "patch",
+   "label": false,
+   "note": "Konno incision: a cut down through the valve ring into the ventricular septum, which widens a ring or outflow too small to take the autograft. The gap is filled with a patch or with muscle carried on the autograft; a hole left in the septum and late bulging of the patch are its particular risks."
+  }
+ ],
+ "notes": [
+  {
+   "text": "Septum widened",
+   "at": [
+    143,
+    372
+   ],
+   "anchor": "middle",
+   "on_blood": true
+  }
+ ],
+ "labels": {
+  "RV": {
+   "at": [
+    148,
+    420
+   ]
+  }
+ }
+}

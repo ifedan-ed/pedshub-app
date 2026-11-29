@@ -1,0 +1,62 @@
+{
+ "format": 1,
+ "name": "419-hlhs",
+ "article": 419,
+ "title": "Hypoplastic left heart syndrome before surgery",
+ "alt": "Schematic of hypoplastic left heart syndrome in a newborn while the ductus arteriosus is open. The mitral and aortic valves are closed off and the left ventricle and ascending aorta are tiny. Oxygen-rich blood returning from the lungs cannot enter the left ventricle; it crosses the atrial septum to the right atrium and mixes with oxygen-poor blood from the body. The right ventricle pumps the mixture to the pulmonary artery, and from there part goes to the lungs and part passes through the duct to the aorta and the whole body.",
+ "blood": {
+  "RA": "mixed",
+  "RV": "mixed",
+  "PA": "mixed",
+  "Ao": "mixed"
+ },
+ "features": [
+  {
+   "kind": "atresia",
+   "id": "mitral-atresia",
+   "at": "mitral",
+   "note": "Mitral atresia: the valve between the left atrium and left ventricle never formed an opening. Oxygen-rich blood returning from the lungs cannot go forward, so it crosses the atrial septum to the right atrium."
+  },
+  {
+   "kind": "atresia",
+   "id": "aortic-atresia",
+   "at": "aortic",
+   "note": "Aortic atresia: the outlet valve of the left ventricle never formed an opening, so the left ventricle sends nothing to the body. All blood flow to the body, including the heart's own, has to come from the right ventricle through the duct."
+  },
+  {
+   "kind": "hypoplasia",
+   "id": "small-lv",
+   "of": "LV",
+   "note": "The left ventricle is tiny (hypoplasia: too small) and cannot pump. The right ventricle must supply both the lungs and the body, in parallel and at the same pressure."
+  },
+  {
+   "kind": "hypoplasia",
+   "id": "small-aao",
+   "of": "AAo",
+   "factor": 0.35,
+   "note": "The ascending aorta is thread-like because the aortic valve is closed and no blood enters it from the left ventricle. It serves only as the path to the coronary arteries."
+  },
+  {
+   "kind": "retrograde",
+   "id": "retrograde-aao",
+   "of": "AAo",
+   "note": "Flow here is backwards. Blood from the duct runs round the arch to the head and arms and then down the ascending aorta to the coronary arteries."
+  },
+  {
+   "kind": "asd",
+   "id": "asd",
+   "flow": "LR",
+   "size": "moderate",
+   "blood": "arterial",
+   "note": "Oxygen-rich blood from the lungs crosses this opening to reach the right atrium. If it is small, blood dams back into the lungs and the septum must be opened urgently; a moderately small opening slightly limits lung flow and can help the balance."
+  },
+  {
+   "kind": "pda",
+   "id": "duct",
+   "flow": "RL",
+   "size": "large",
+   "label": "Duct",
+   "note": "The duct carries all blood flow to the body, including the heart's own: a duct-dependent systemic circulation. When it closes the baby goes into profound shock, so prostaglandin E1 is given to keep it open."
+  }
+ ]
+}

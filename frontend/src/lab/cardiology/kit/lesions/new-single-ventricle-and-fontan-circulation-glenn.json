@@ -1,0 +1,88 @@
+{
+ "format": 1,
+ "name": "new-single-ventricle-and-fontan-circulation-glenn",
+ "article": 676,
+ "title": "Stage 2: bidirectional Glenn",
+ "alt": "Schematic of a single left ventricle (tricuspid atresia) after the bidirectional Glenn operation; values are typical. The superior vena cava has been cut from the right atrium and sewn to the right pulmonary artery, so oxygen-poor blood from the head and arms flows to both lungs without passing through the heart, at a mean pressure of about 13 mmHg, against a left atrial pressure of about 7 mmHg. The shunt has been removed and the pulmonary trunk closed. Oxygen-poor blood from the inferior vena cava still enters the right atrium, crosses the atrial septum and mixes with oxygen-rich blood from the pulmonary veins (98%), and the left ventricle pumps the mixture to the body at a saturation of about 80 to 85%.",
+ "blood": {
+  "LA": "mixed",
+  "LV": "mixed",
+  "RV": "mixed",
+  "Ao": "mixed",
+  "PA": "venous"
+ },
+ "values": {
+  "SVC": {
+   "p": "m 13",
+   "note": "No ventricle drives this blood, so the vein's own pressure must push it across the lungs. It has to exceed left atrial pressure by the transpulmonary gradient (the pressure lost across the lungs), about 3 to 8 mmHg. A normal superior vena cava is at 3 to 5 mmHg."
+  },
+  "PVs": {
+   "sat": 98,
+   "note": "Blood leaving the lungs is fully oxygenated, about 98%. After the Glenn all of it is blood from the head and arms that reached the lungs without being pumped."
+  },
+  "LA": {
+   "p": "m 7",
+   "note": "Left atrial pressure is the pressure downstream of the lungs, and the vein's pressure must stay above it for blood to cross. A stiff ventricle or a leaking inlet valve raises it, and the pressure in the head and arm veins must then rise with it."
+  },
+  "Ao": {
+   "sat": "80–85%",
+   "note": "In an infant about half of the venous return comes through the superior vena cava and is oxygenated; the other half bypasses the lungs. The mixture is much as it was with the shunt, but the ventricle pumps one unit of flow where before it pumped two."
+  }
+ },
+ "labels": {
+  "PA": {
+   "hide": true
+  },
+  "RV": {
+   "at": [
+    154,
+    394
+   ]
+  }
+ },
+ "features": [
+  {
+   "kind": "atresia",
+   "id": "tricuspid-atresia",
+   "at": "tricuspid",
+   "note": "Tricuspid atresia: the valve between the right atrium and the right ventricle never formed an opening. Blood from the inferior vena cava still enters the right atrium and can leave only across the atrial septum, so it mixes with lung blood on the left side."
+  },
+  {
+   "kind": "hypoplasia",
+   "id": "small-rv",
+   "of": "RV",
+   "note": "Hypoplastic (small) right ventricle: with no inlet valve of its own it fills only through the hole in the ventricular septum and never grew. It cannot pump the lungs' circulation, which is why the veins are being joined directly to the pulmonary arteries."
+  },
+  {
+   "kind": "divide",
+   "id": "pa-divided",
+   "of": "MPA",
+   "note": "The pulmonary trunk has been closed (drawn dashed) and the shunt tied off, so the ventricle sends no blood to the lungs. Its volume load falls from about twice normal to normal: it now pumps only the body's flow."
+  },
+  {
+   "kind": "asd",
+   "id": "asd",
+   "size": "large",
+   "flow": "RL",
+   "blood": "venous",
+   "note": "Atrial septal defect: the hole between the atria. Oxygen-poor blood from the lower body still returns to the right atrium and crosses here to mix with oxygenated blood from the lungs. This blood bypasses the lungs, which is why the child is still blue."
+  },
+  {
+   "kind": "vsd",
+   "id": "vsd",
+   "type": "outlet",
+   "size": "moderate",
+   "flow": "LR",
+   "blood": "mixed",
+   "note": "Ventricular septal defect: the hole between the ventricles. Mixed blood from the left ventricle moves in and out of the small right ventricle through it; that chamber is now blind, because the pulmonary trunk above it is closed."
+  },
+  {
+   "kind": "glenn",
+   "id": "glenn",
+   "note": "Bidirectional Glenn: the superior vena cava is cut from the right atrium and sewn to the right pulmonary artery. Blood from the head and arms flows to both lungs (hence bidirectional) without passing through the heart, so the ventricle no longer pumps the lungs' flow."
+  }
+ ],
+ "sources": [
+  "Saturation about 80-85% after the bidirectional Glenn (Rudolph's Pediatrics, ch. 492); Glenn pressure in the low to mid teens and transpulmonary gradient 3-8 mmHg (Texas Children's single-ventricle chapter); pulmonary veins 98% (kit normal set)."
+ ]
+}

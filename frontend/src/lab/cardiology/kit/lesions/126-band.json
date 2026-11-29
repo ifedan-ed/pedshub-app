@@ -1,0 +1,48 @@
+{
+ "format": 1,
+ "name": "126-band",
+ "article": 126,
+ "extends": "126-swiss",
+ "title": "After pulmonary artery banding",
+ "alt": "Schematic of the same heart with multiple muscular ventricular septal defects after a pulmonary artery band, with typical target values. A tape tied round the main pulmonary artery narrows it. Both ventricles still contract at about 100 mmHg, but beyond the band the pulmonary artery systolic pressure has fallen to about 40 mmHg, less than half of systemic. Because the band adds resistance on the way to the lungs, less blood crosses the defects from left to right and pulmonary artery saturation falls towards the venous value (78% in this worked example). The shunt is still left to right, so the left ventricle and aorta carry fully saturated blood (98%); a band tight enough to push saturation below the low 90s would mean blood is crossing from right to left.",
+ "values": {
+  "PA": {
+   "sat": 78,
+   "p": "40 syst",
+   "note": "Pressure is lost in forcing blood through the band, so beyond it the systolic pressure is about 40 mmHg, less than half of systemic. Less blood crosses the defects, so saturation falls towards the venous value, 78% in this worked example."
+  },
+  "Ao": {
+   "sat": 98,
+   "p": "100 syst",
+   "note": "The shunt is still left to right, so the aorta stays fully saturated. A fall below the low 90s while the band is tightened means it has gone too far and blood is crossing from right to left."
+  },
+  "RV": {
+   "p": "100 syst",
+   "note": "Below the band the right ventricle still contracts at about 100 mmHg, because the defects are still open. It stays thick-walled until the band is removed and the holes are closed."
+  },
+  "LV": {
+   "sat": 98,
+   "p": "100 syst",
+   "note": "The left ventricle still contracts at about 100 mmHg, but with less blood going round the lungs it has less extra volume to pump, and the heart failure is controlled. Its blood is fully saturated."
+  },
+  "LA": {
+   "sat": 98,
+   "note": "Less blood now returns from the lungs, so the left atrium is less overfilled, its pressure falls and the lungs are less congested."
+  },
+  "PVs": {
+   "sat": 98,
+   "note": "Blood returning from the lungs is fully saturated. There is less of it than before the band, because the band has reduced pulmonary flow."
+  }
+ },
+ "features": [
+  {
+   "kind": "pa_band",
+   "id": "band",
+   "note": "Pulmonary artery band: a tape tied round the main pulmonary artery to narrow it. It closes nothing. It adds a fixed resistance on the way to the lungs, so less blood goes there and more goes to the body. The band does not grow, so it becomes relatively tighter as the baby does."
+  }
+ ],
+ "sources": [
+  "Stark & de Leval, Surgery for Congenital Heart Defects, 3rd ed., ch. 17: distal pulmonary artery systolic pressure about 40 mmHg or about half systemic; systemic pressure rises 10-20 mmHg; no desaturation beyond the low 90s; for a VSD the target is close to the normal 30 mmHg, about 40 mmHg in very small babies",
+  "Pulmonary artery saturation 78%: worked example for Qp:Qs 1.4"
+ ]
+}

@@ -1,0 +1,81 @@
+{
+ "format": 1,
+ "name": "new-ebstein-anomaly-newborn",
+ "title": "Severe Ebstein anomaly, first days",
+ "alt": "Schematic of severe Ebstein anomaly in a newborn with functional pulmonary atresia. The tricuspid valve opens low in the right ventricle and leaks freely; the small right ventricle cannot open the pulmonary valve against the high resistance of the newborn lungs, so no blood goes forward into the pulmonary artery. All blood returning from the body crosses the foramen ovale to the left atrium, the left ventricle pumps the mixture to the aorta, and the lungs are supplied backwards from the aorta through the ductus arteriosus.",
+ "caption": "Functional pulmonary atresia: the right ventricle cannot open the pulmonary valve, all venous blood crosses the foramen ovale, and the lungs are fed from the aorta through the duct.",
+ "blood": {
+  "LA": "mixed",
+  "LV": "mixed",
+  "Ao": "mixed",
+  "PA": "mixed"
+ },
+ "features": [
+  {
+   "kind": "ebstein",
+   "id": "ebstein",
+   "label": "Atrialized RV",
+   "note": "The tricuspid valve opens low in the right ventricle and leaks freely. The part of the ventricle above it (the atrialized right ventricle) acts as part of a huge right atrium, and the small, thin-walled chamber below cannot build much pressure."
+  },
+  {
+   "kind": "asd",
+   "id": "pfo",
+   "type": "pfo",
+   "size": "moderate",
+   "flow": "RL",
+   "blood": "venous",
+   "note": "The foramen ovale, the flap-covered fetal opening between the atria. Because the right ventricle sends nothing forward, all the blood returning from the body crosses here to the left atrium, so the blood in the aorta is heavily weighted with venous blood."
+  },
+  {
+   "kind": "pda",
+   "id": "ductus",
+   "size": "moderate",
+   "flow": "LR",
+   "note": "The ductus arteriosus, the fetal vessel joining the aorta to the pulmonary artery. Blood runs through it from the aorta into the pulmonary artery, and while it is wide open it holds the pulmonary artery pressure near the pressure in the aorta."
+  },
+  {
+   "kind": "flow",
+   "of": "MPA",
+   "arrows": []
+  },
+  {
+   "kind": "flow",
+   "of": "LPA",
+   "arrows": [
+    [
+     200,
+     160,
+     180
+    ],
+    [
+     268,
+     160,
+     180
+    ]
+   ]
+  },
+  {
+   "kind": "note",
+   "text": "Valve|stays|shut",
+   "at": [
+    144,
+    204
+   ],
+   "anchor": "end",
+   "to": [
+    151,
+    343
+   ]
+  }
+ ],
+ "labels": {
+  "PA": {
+   "at": [
+    186,
+    204
+   ],
+   "anchor": "start"
+  }
+ },
+ "article": 678
+}

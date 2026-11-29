@@ -1,0 +1,107 @@
+{
+ "format": 1,
+ "name": "166-paivs",
+ "article": 166,
+ "title": "Pulmonary atresia, intact septum",
+ "alt": "Schematic of pulmonary atresia with an intact ventricular septum. The pulmonary valve is a closed plate and the septum has no hole, so the small, thick-walled right ventricle has no exit except back through the tricuspid valve or, in some babies, through abnormal channels into the coronary arteries. Blood from the body crosses the foramen ovale to the left heart, and the lungs are supplied only from the aorta through the ductus arteriosus.",
+ "blood": {
+  "LA": "mixed",
+  "LV": "mixed",
+  "Ao": "mixed",
+  "PA": "mixed"
+ },
+ "features": [
+  {
+   "kind": "atresia",
+   "id": "pulmonary-atresia",
+   "at": "pulmonary",
+   "note": "Atresia: the valve never formed an opening. The pulmonary valve is a closed plate and the septum has no hole, so the right ventricle has an inlet and no outlet; blood that enters it can leave only by going back through the tricuspid valve."
+  },
+  {
+   "kind": "hypoplasia",
+   "id": "small-rv",
+   "of": "RV",
+   "factor": 0.55,
+   "note": "The right ventricle contracts against a closed exit, so its wall becomes very thick and its cavity small, and its pressure can exceed that of the left ventricle. How small it is decides whether it can ever be used as a pump."
+  },
+  {
+   "kind": "asd",
+   "id": "pfo",
+   "type": "pfo",
+   "size": "moderate",
+   "flow": "RL",
+   "blood": "venous",
+   "note": "The foramen ovale is the flap-covered opening in the atrial septum. With no way forward through the right ventricle, the whole venous return from the body crosses here to the left heart and mixes with blood from the lungs, so the aortic blood is desaturated."
+  },
+  {
+   "kind": "pda",
+   "id": "ductus",
+   "size": "moderate",
+   "flow": "LR",
+   "note": "The ductus arteriosus is the fetal vessel joining the aorta and the pulmonary artery, and here it is the only supply of blood to the lungs. The baby deteriorates when it closes, so prostaglandin E1 to keep it open is life-saving."
+  },
+  {
+   "kind": "vessel",
+   "id": "rv-coronary",
+   "name": "RV-coronary connection",
+   "path": [
+    [
+     125,
+     408
+    ],
+    [
+     125,
+     446
+    ],
+    [
+     192,
+     446
+    ]
+   ],
+   "width": 5,
+   "blood": "venous",
+   "arrows": [
+    [
+     160,
+     446,
+     0
+    ]
+   ],
+   "layer": "over",
+   "radius": 6,
+   "note": "Under very high pressure, fetal channels between the right ventricular cavity and the coronary arteries persist. If part of the heart muscle is supplied only through them, opening the pulmonary valve lets the pressure fall and that muscle infarcts, so the coronaries are studied first."
+  },
+  {
+   "kind": "flow",
+   "of": "MPA",
+   "arrows": []
+  },
+  {
+   "kind": "flow",
+   "of": "LPA",
+   "arrows": [
+    [
+     200,
+     160,
+     180
+    ],
+    [
+     268,
+     160,
+     180
+    ]
+   ]
+  }
+ ],
+ "notes": [
+  {
+   "text": "to coronary|arteries",
+   "at": [
+    112,
+    462
+   ],
+   "anchor": "start"
+  }
+ ],
+ "caption": "The right ventricle has no exit; blue blood crosses the foramen ovale and the lungs depend on the duct. In some babies the ventricle empties into the coronary arteries."
+}

@@ -1,0 +1,76 @@
+{
+ "format": 1,
+ "name": "new-single-ventricle-and-fontan-circulation-band",
+ "article": 676,
+ "title": "Too much lung flow: pulmonary artery band",
+ "alt": "Schematic of a single left ventricle with too much blood flow to the lungs, after a pulmonary artery band; saturations are typical values. The example is tricuspid atresia with transposed great arteries: all venous blood crosses the atrial septum and mixes in the left atrium and left ventricle, the pulmonary trunk rises directly from the left ventricle, and the aorta rises from the small right ventricle, which fills through a ventricular septal defect. A band tied round the pulmonary trunk narrows it, so less of the ventricle's output goes to the lungs and the lung arteries beyond the band are at low pressure. Aortic saturation is about 80%, venous blood about 55% and pulmonary venous blood 98%.",
+ "blood": {
+  "LA": "mixed",
+  "LV": "mixed",
+  "RV": "mixed",
+  "PA": "mixed",
+  "Ao": "mixed"
+ },
+ "values": {
+  "SVC": {
+   "sat": 55,
+   "note": "Blood returning from the head and arms is about 25 points below the arterial saturation, which is roughly what the tissues extract when the output is adequate. With 80% in the aorta, that gives about 55%."
+  },
+  "IVC": {
+   "sat": 55,
+   "note": "Blood returning from the lower body is about 25 points below the arterial saturation, which is roughly what the tissues extract when the output is adequate. With 80% in the aorta, that gives about 55%."
+  },
+  "PVs": {
+   "sat": 98,
+   "note": "Blood leaving the lungs is fully oxygenated, about 98%, whatever the heart defect. The low saturation in the aorta comes from mixing inside the heart, not from the lungs."
+  },
+  "Ao": {
+   "sat": 80,
+   "note": "The aorta carries the mixture made in the left ventricle. The surgeon tightens the band while watching the saturation fall and the blood pressure rise; a little over 80% is the target for a single ventricle and corresponds to roughly equal flows."
+  }
+ },
+ "features": [
+  {
+   "kind": "tga",
+   "id": "tga",
+   "note": "Transposed great arteries: the aorta rises from the small right ventricle and the pulmonary trunk from the left ventricle. Nothing obstructs the way from the working ventricle to the lungs, so they are flooded as lung resistance falls in the first weeks of life."
+  },
+  {
+   "kind": "atresia",
+   "id": "tricuspid-atresia",
+   "at": "tricuspid",
+   "note": "Tricuspid atresia: the valve between the right atrium and the right ventricle never formed an opening. Blood from the body cannot enter the right ventricle and must cross the atrial septum, so the left ventricle is the only working pump."
+  },
+  {
+   "kind": "hypoplasia",
+   "id": "small-rv",
+   "of": "RV",
+   "note": "Hypoplastic (small) right ventricle: with no inlet valve of its own it never grew. Here it is only an outlet chamber beneath the aorta, filled from the left ventricle through the hole in the septum."
+  },
+  {
+   "kind": "asd",
+   "id": "asd",
+   "size": "large",
+   "flow": "RL",
+   "blood": "venous",
+   "note": "Atrial septal defect: a hole between the two atria. In tricuspid atresia it is the only way out of the right atrium, so all the oxygen-poor blood from the body crosses it and mixes with oxygen-rich blood from the lungs in the left atrium."
+  },
+  {
+   "kind": "vsd",
+   "id": "vsd",
+   "type": "outlet",
+   "size": "large",
+   "flow": "LR",
+   "blood": "mixed",
+   "note": "Ventricular septal defect, here also called the bulboventricular foramen: the hole through which all the body's blood must pass to reach the aorta. After banding the muscle around it thickens and it can narrow, obstructing the outflow to the body."
+  },
+  {
+   "kind": "pa_band",
+   "id": "band",
+   "note": "Pulmonary artery band: a tape tightened round the pulmonary trunk to make a fixed narrowing. Less blood goes to the lungs and most of the pressure is lost across the band, which protects the lung arteries and takes excess volume off the ventricle."
+  }
+ ],
+ "sources": [
+  "Arterial saturation 75-85% after any first-stage palliation (Common Cardiac Issues in Pediatrics, AAP 2019, ch. 19); band tightened to a saturation not usually below 80% (Stark & de Leval 3e, ch. 17); systemic venous saturation 20-25 points below arterial (Feinstein et al., JACC 2012); pulmonary veins 98% (kit normal set, Fuhrman & Zimmerman Fig. 30.1)."
+ ]
+}

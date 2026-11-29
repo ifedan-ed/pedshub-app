@@ -1,0 +1,124 @@
+{
+ "format": 1,
+ "name": "new-pulmonary-atresia-with-intact-ventricular-septum-fontan",
+ "title": "Single-ventricle route, completed: Fontan",
+ "alt": "Circulation diagram of the Fontan circulation in pulmonary atresia with intact ventricular septum. The superior vena cava is joined to the right pulmonary artery (Glenn connection) and the inferior vena cava is carried to the pulmonary arteries by a tube outside the heart, so all venous blood reaches the lungs without a pump, at a venous pressure of about 12 mmHg. The pulmonary valve is still closed. The heart now holds almost only oxygen-rich blood (the heart muscle's own venous blood still drains into the right atrium): it returns from the lungs to the left atrium, the left ventricle pumps it to the body at a saturation of about 93%, and some crosses the atrial opening to fill the small right ventricle, which is still at high pressure and now sends oxygen-rich blood through its channels to the coronary arteries. Values are typical.",
+ "caption": "Both venae cavae drain to the lungs without a pump. The small right ventricle, still sealed and at high pressure, now fills with oxygen-rich blood across the atrial opening (with a little of the heart's own venous blood), so the muscle it feeds receives red blood. Typical values.",
+ "blood": {
+  "RA": "arterial",
+  "RV": "arterial",
+  "PA": "venous",
+  "MPA": "venous"
+ },
+ "values": {
+  "SVC": {
+   "p": "m 12",
+   "note": "Mean venous pressure. With no ventricle behind it, blood crosses the lungs only because the pressure in the veins is higher than the pressure in the left atrium, so the veins run at a higher pressure than in a normal circulation."
+  },
+  "IVC": {
+   "p": "m 12",
+   "note": "The inferior vena cava drains through the conduit into the same pulmonary arteries, so its mean pressure equals the superior vena cava's. The liver sits at this raised pressure, which is why liver scarring is one of the late problems of a Fontan circulation."
+  },
+  "LA": {
+   "p": "m 7",
+   "note": "Mean left atrial pressure, the pressure at the far end of the lungs. The difference between it and the venous pressure is all that moves blood through the lungs, so it has to stay low."
+  },
+  "PVs": {
+   "sat": 98,
+   "note": "Blood leaving the lungs is fully saturated. All of the body's venous blood now passes through the lungs before it returns to the heart."
+  },
+  "Ao": {
+   "sat": 93,
+   "note": "Not quite 98% because coronary venous blood still drains into the heart and small veins may bypass the lungs."
+  }
+ },
+ "labels": {
+  "PA": {
+   "hide": true
+  }
+ },
+ "features": [
+  {
+   "kind": "atresia",
+   "id": "pulmonary-atresia",
+   "at": "pulmonary",
+   "note": "The pulmonary valve is left sealed. This route is taken when the right ventricle is too small to use, or when coronary arteries depend on its high pressure, in which case opening the valve would cut off their supply."
+  },
+  {
+   "kind": "hypoplasia",
+   "id": "small-rv",
+   "of": "RV",
+   "factor": 0.55,
+   "note": "The small right ventricle is still there, still sealed and still at high pressure. It no longer receives the body's venous blood, because both venae cavae have been led away to the lungs."
+  },
+  {
+   "kind": "asd",
+   "id": "asd",
+   "size": "large",
+   "flow": "LR",
+   "blood": "arterial",
+   "note": "After the Fontan the atria hold the blood returning from the lungs, plus the heart's own venous blood from the coronary sinus; a little crosses to the right atrium and fills the small right ventricle."
+  },
+  {
+   "kind": "vessel",
+   "id": "rv-coronary",
+   "name": "RV-coronary connection",
+   "path": [
+    [
+     125,
+     408
+    ],
+    [
+     125,
+     446
+    ],
+    [
+     192,
+     446
+    ]
+   ],
+   "width": 5,
+   "blood": "arterial",
+   "arrows": [
+    [
+     160,
+     446,
+     0
+    ]
+   ],
+   "layer": "over",
+   "radius": 6,
+   "note": "The right ventricle now fills with oxygen-rich blood, so the coronary territory it supplies receives red blood at high pressure."
+  },
+  {
+   "kind": "flow",
+   "id": "mpa-flow",
+   "of": "MPA",
+   "arrows": []
+  },
+  {
+   "kind": "glenn",
+   "id": "glenn",
+   "note": "The bidirectional Glenn, done at about three to six months: the superior vena cava is cut from the right atrium and sewn to the right pulmonary artery, so the upper body's venous blood flows to both lungs without a pump."
+  },
+  {
+   "kind": "fontan",
+   "id": "fontan",
+   "note": "The Fontan operation, at about two to four years: a Gore-Tex tube outside the heart (the extracardiac conduit) carries the inferior vena cava's blood to the pulmonary arteries. All venous blood now reaches the lungs without a pump, and the left ventricle pumps only oxygenated blood."
+  }
+ ],
+ "notes": [
+  {
+   "text": "to coronary|arteries",
+   "at": [
+    112,
+    462
+   ],
+   "anchor": "start"
+  }
+ ],
+ "sources": [
+  "Typical Fontan values as in the single-ventricle article (676): venous pressure about 12 mmHg, left atrial pressure about 7, saturation about 93%."
+ ],
+ "article": 682
+}

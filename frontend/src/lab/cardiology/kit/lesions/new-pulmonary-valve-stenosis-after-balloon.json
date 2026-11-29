@@ -1,0 +1,57 @@
+{
+ "format": 1,
+ "name": "new-pulmonary-valve-stenosis-after-balloon",
+ "extends": "new-pulmonary-valve-stenosis-severe",
+ "drop": [
+  "ps",
+  "thick"
+ ],
+ "title": "After balloon valvuloplasty",
+ "alt": "Circulation diagram of the same heart after balloon pulmonary valvuloplasty. The fused valve has been split open, so the wedges of the obstruction are gone. The right ventricle now generates about 45 mmHg to deliver about 25 mmHg to the pulmonary artery, a residual gradient of about 20 mmHg. A two-headed arrow at the valve and the words \"Small leak\" show that some blood now falls back into the right ventricle in diastole (pulmonary regurgitation), and the pulmonary artery diastolic pressure is a little lower at about 8 mmHg. The right ventricular wall is still thick; it thins over months. Saturations are normal. Values are typical.",
+ "caption": "After the balloon the gradient is about 20 mmHg instead of 75, at the cost of a small leak. The thick wall thins over months. Typical values.",
+ "values": {
+  "RV": {
+   "sat": 70,
+   "p": "45/5",
+   "note": "The balloon has split the fused leaflets, so the ventricle needs about 45 mmHg to deliver 25, a residual gradient of about 20. Part of what remains just after the procedure is often the thick muscle below the valve, which relaxes and thins over weeks to months."
+  },
+  "PA": {
+   "sat": 70,
+   "p": "25/8",
+   "note": "The torn valve no longer seals fully, so some blood falls back into the ventricle in diastole (pulmonary regurgitation) and the diastolic pressure is a little lower. At these low pressures a small leak is tolerated for decades."
+  },
+  "RA": {
+   "sat": 70,
+   "p": "m 4",
+   "note": "As the ventricle's wall thins it becomes easier to fill, and the right atrial pressure returns towards normal."
+  }
+ },
+ "features": [
+  {
+   "kind": "arrow",
+   "id": "pr",
+   "at": [
+    165,
+    338
+   ],
+   "angle": 90,
+   "length": 22,
+   "both": true
+  }
+ ],
+ "notes": [
+  {
+   "text": "Small leak",
+   "at": [
+    148,
+    452
+   ],
+   "anchor": "middle",
+   "on_blood": true
+  }
+ ],
+ "sources": [
+  "Typical values chosen to illustrate. Nelson Textbook of Pediatrics 22e, chap. 476.1: pulmonary artery pressure beyond the valve normal or low; severe = RV-PA gradient above 60 mmHg or RV pressure above systemic. VACA registry (Stanger 1990): mean gradient 71 mmHg before and 28 mmHg after balloon valvuloplasty. Normal values as in normal.json."
+ ],
+ "article": 683
+}

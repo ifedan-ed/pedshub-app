@@ -1,0 +1,96 @@
+{
+  "expo": {
+    "name": "PedsHub",
+    "slug": "pedshub",
+    "version": "1.3.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "scheme": "pedshub",
+    "backgroundColor": "#f0f4f8",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.pedshub.app",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false,
+        "UIBackgroundModes": [
+          "audio"
+        ]
+      },
+      "associatedDomains": [
+        "webcredentials:pedshub.com"
+      ]
+    },
+    "android": {
+      "package": "com.pedshub.app",
+      "predictiveBackGestureEnabled": false,
+      "adaptiveIcon": {
+        "backgroundColor": "#0f172a",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      }
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro",
+      "output": "single"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      "expo-web-browser",
+      "expo-image",
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/notification-icon.png",
+          "color": "#2563eb",
+          "defaultChannel": "daily-practice"
+        }
+      ],
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#0f172a",
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 180,
+          "dark": {
+            "backgroundColor": "#0b1220"
+          }
+        }
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "PedsHub uses the camera to read the code on a computer you are signing in to.",
+          "recordAudioAndroid": false
+        }
+      ],
+      [
+        "@sentry/react-native/expo",
+        {
+          "url": "https://errors.danvics.com/",
+          "organization": "danitex",
+          "project": "pedshub-app"
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "029795ea-216c-45ba-b00a-ed60c97e886e"
+      }
+    },
+    "owner": "danvicss-team",
+    "updates": {
+      "url": "https://u.expo.dev/029795ea-216c-45ba-b00a-ed60c97e886e"
+    },
+    "runtimeVersion": {
+      "policy": "fingerprint"
+    }
+  }
+}

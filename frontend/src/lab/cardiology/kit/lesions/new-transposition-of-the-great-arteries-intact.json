@@ -1,0 +1,48 @@
+{
+ "format": 1,
+ "name": "new-transposition-of-the-great-arteries-intact",
+ "article": 674,
+ "title": "Transposition, intact septum",
+ "alt": "Schematic of transposition with an intact ventricular septum. The aorta rises from the right ventricle and the pulmonary artery from the left ventricle, so oxygen-poor blood goes round the body and back to the right heart, and oxygen-rich blood goes round the lungs and back to the left heart. The only crossings are a small foramen ovale, where blood moves both ways, and the ductus arteriosus, where blood passes from the aorta to the pulmonary artery. Aortic saturation is about 65%, a typical value before septostomy; pulmonary venous blood is 98% saturated.",
+ "blood": {
+  "Ao": "venous",
+  "PA": "arterial"
+ },
+ "values": {
+  "Ao": {
+   "sat": 65,
+   "note": "The aorta rises from the right ventricle, so it carries blood returning from the body plus only the little oxygen-rich blood that crossed at the foramen ovale. With poor mixing the saturation is often between 50 and 70%; 65% is a typical value."
+  },
+  "PVs": {
+   "sat": 98,
+   "note": "Blood leaving the lungs is fully loaded with oxygen, about 98% saturated (a typical value). The lungs are normal in this lesion; the trouble is where this blood goes next."
+  }
+ },
+ "features": [
+  {
+   "kind": "tga",
+   "id": "transposition",
+   "note": "Transposition: the two great arteries have exchanged places, so the aorta rises from the right ventricle and the pulmonary artery from the left. Body and lungs become two separate loops in parallel, and the body receives only the oxygen that crosses between them."
+  },
+  {
+   "kind": "asd",
+   "id": "pfo",
+   "type": "pfo",
+   "size": "small",
+   "flow": "both",
+   "note": "The foramen ovale is the flap-covered opening in the atrial septum, and the best place for the two circuits to exchange blood because flow goes both ways. It is small, and the flap is pressed shut when left atrial pressure is the higher, so the exchange is small."
+  },
+  {
+   "kind": "pda",
+   "id": "ductus",
+   "size": "moderate",
+   "flow": "LR",
+   "note": "The ductus arteriosus is the fetal vessel joining the aorta and the pulmonary artery. Here it carries oxygen-poor blood from the aorta to the lungs, which is only half of an exchange: it raises the saturation only if the atrial opening lets the same volume cross back."
+  }
+ ],
+ "sources": [
+  "Preductal saturation before and after balloon atrial septostomy in transposition with intact septum: 67% (SD 18) and 81% (SD 11), Sehgal K et al. World J Pediatr Surg 2021 (PMC9717414); rounded to 65% and 80%",
+  "Pulmonary venous saturation 98%: Fuhrman & Zimmerman Fig. 30.1"
+ ],
+ "caption": "Two circuits side by side. Oxygen-poor blood goes round the body and back to the right heart; oxygen-rich blood goes round the lungs and back to the left heart. The only exchange is through a small foramen ovale and the closing duct. Saturations are typical values."
+}

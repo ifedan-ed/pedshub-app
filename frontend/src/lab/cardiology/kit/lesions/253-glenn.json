@@ -1,0 +1,51 @@
+{
+ "format": 1,
+ "name": "253-glenn",
+ "article": 253,
+ "extends": "253-norwood-bt",
+ "drop": [
+  "bt-shunt",
+  "mitral-atresia",
+  "aortic-atresia"
+ ],
+ "title": "After the bidirectional Glenn (stage 2)",
+ "alt": "Schematic of the circulation after the bidirectional Glenn operation in a child who had a Norwood operation; values are typical. The superior vena cava has been cut from the right atrium and joined to the right pulmonary artery, so oxygen-poor blood from the head and arms flows to both lungs without passing through the heart, at a mean pressure of about 13 mmHg. The shunt has been removed. Oxygen-poor blood from the inferior vena cava still enters the right atrium and mixes with oxygen-rich blood from the pulmonary veins (98%), and the right ventricle pumps the mixture (about 80%) through the neo-aorta to the body.",
+ "blood": {
+  "PA": "venous"
+ },
+ "values": {
+  "SVC": {
+   "p": "m 13",
+   "note": "No ventricle pushes this blood through the lungs: the pressure in the superior vena cava is the only driving force. It must exceed the left atrial pressure by enough to move blood across the lung vessels, so it sits in the low to mid teens."
+  },
+  "IVC": {
+   "sat": ""
+  },
+  "Ao": {
+   "sat": 80,
+   "note": "Blood from the lower body still returns to the right atrium and mixes with oxygenated blood from the lungs, so the saturation stays at about 75 to 85%. The ventricle now pumps only the body's flow, so its volume load has fallen to normal."
+  }
+ },
+ "features": [
+  {
+   "kind": "glenn",
+   "id": "glenn",
+   "note": "Bidirectional Glenn: the superior vena cava is cut off the right atrium and sewn to the right pulmonary artery. Because the two pulmonary arteries are still joined to each other, blood from the head and arms flows to both lungs without passing through the heart."
+  },
+  {
+   "kind": "atresia",
+   "id": "mitral-atresia",
+   "at": "mitral",
+   "note": "Mitral atresia: the inlet valve of the left ventricle never formed an opening. No blood enters the left ventricle, so blood returning from the lungs can leave the left atrium only by crossing the atrial septum."
+  },
+  {
+   "kind": "atresia",
+   "id": "aortic-atresia",
+   "at": "aortic",
+   "note": "Aortic atresia: the outlet valve of the left ventricle never formed an opening, so nothing is pumped forwards into the aorta. The right ventricle has to supply the body, and the coronary arteries are filled by blood running backwards down the native ascending aorta."
+  }
+ ],
+ "sources": [
+  "Arterial saturation 75-85% (stage 2 >80%: SPA case guide 2023); Glenn pressure low-to-mid teens (Texas Children's single-ventricle chapter); pulmonary veins 98% (kit normal set)."
+ ]
+}

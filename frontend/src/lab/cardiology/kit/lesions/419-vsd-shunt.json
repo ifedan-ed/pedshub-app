@@ -1,0 +1,57 @@
+{
+ "format": 1,
+ "name": "419-vsd-shunt",
+ "article": 419,
+ "title": "Large ventricular septal defect: left-to-right shunt",
+ "alt": "Schematic of a large ventricular septal defect at about two months of age, with the saturations of the worked example in the text (illustrative values). Oxygen-rich blood (98%) crosses the defect from the left ventricle to the right ventricle and joins oxygen-poor blood from the body (70%), so pulmonary artery blood is 85% saturated. That extra blood goes round the lungs again and returns to the left atrium and left ventricle. Aortic blood stays fully saturated (98%). From these numbers pulmonary flow is about twice systemic flow.",
+ "blood": {
+  "RV": "mixed",
+  "PA": "mixed"
+ },
+ "values": {
+  "SVC": {
+   "sat": 70,
+   "note": "Venous blood from the upper body, sampled upstream of the shunt. It is about 70% saturated because the tissues take roughly a quarter to a third of the oxygen out on each pass."
+  },
+  "IVC": {
+   "sat": 70,
+   "note": "Venous blood from the lower body, sampled upstream of the shunt, at the normal 70% or so."
+  },
+  "RA": {
+   "sat": 70,
+   "note": "Still venous blood. The shunt is at ventricular level, so nothing has joined it yet."
+  },
+  "PA": {
+   "sat": 85,
+   "note": "A step-up: fully saturated blood from the left ventricle has joined the venous blood on its way to the lungs, so the pulmonary artery is 85% and not 70%. This rise is how a left-to-right shunt is detected."
+  },
+  "PVs": {
+   "sat": 98,
+   "note": "Blood leaving the lungs is 98% saturated. Each unit picked up only 13 points on the way through, less than half of what a unit gives up in the body, so more than twice as much blood must be passing through the lungs."
+  },
+  "LA": {
+   "sat": 98,
+   "note": "The extra blood that has been round the lungs returns here. The left atrium and left ventricle have to hold it during filling, so these are the chambers that enlarge."
+  },
+  "LV": {
+   "sat": 98,
+   "note": "The left ventricle pumps the body's flow and the shunted flow as well. The blood crossing the defect is already oxygenated, so it does no useful work in the lungs: a volume load."
+  },
+  "Ao": {
+   "sat": 98,
+   "note": "The blood crossing the defect is already oxygenated, so aortic blood stays fully saturated and the child is pink. Qp:Qs, the ratio of lung flow to body flow, is (98 − 70) ÷ (98 − 85) = 2.2."
+  }
+ },
+ "features": [
+  {
+   "kind": "vsd",
+   "id": "vsd",
+   "size": "large",
+   "flow": "LR",
+   "note": "Large hole: the two ventricles are at the same pressure, so the resistances downstream decide where blood goes."
+  }
+ ],
+ "sources": [
+  "Worked example; normal venous and arterial saturations from Normal values: Fuhrman & Zimmerman's Pediatric Critical Care, 6th ed., Fig. 30.1"
+ ]
+}

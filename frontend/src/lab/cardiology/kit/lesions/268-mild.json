@@ -1,0 +1,81 @@
+{
+ "format": 1,
+ "name": "268-mild",
+ "article": 268,
+ "title": "Tetralogy of Fallot: mild obstruction (\"pink tet\")",
+ "alt": "Schematic of tetralogy of Fallot with mild obstruction, the pink tet. The outflow from the right ventricle is only slightly narrowed, so the path to the lungs resists flow less than the path to the body. Blood crosses the large ventricular septal defect from left to right, the right ventricle and pulmonary artery carry a mixture at about 78%, and the aorta receives almost only left ventricular blood at about 97%. Both ventricles still reach 100 mmHg. Values are a worked example with typical figures.",
+ "blood": {
+  "RV": "mixed",
+  "PA": "mixed"
+ },
+ "values": {
+  "SVC": {
+   "sat": 70,
+   "note": "Blood returning from the upper body, 70% saturated in this worked example. The aorta is almost fully saturated, so the tissues are well supplied and venous saturation is not pulled down."
+  },
+  "RA": {
+   "sat": 70,
+   "note": "The right atrium collects the venous return from the body, 70% saturated."
+  },
+  "RV": {
+   "sat": 78,
+   "p": "100/6",
+   "note": "Venous blood at 70% is joined by fully saturated blood crossing the hole from the left ventricle, giving a 78% mixture. The pressure still reaches 100 mmHg, equal to the left ventricle, because the hole is large."
+  },
+  "PA": {
+   "sat": 78,
+   "note": "The pulmonary artery carries the right ventricle's 78% mixture. Some of that blood has just come from the lungs and is going round them again, so pulmonary flow is greater than systemic flow."
+  },
+  "PVs": {
+   "sat": 98,
+   "note": "Blood returning from the lungs is fully saturated, about 98%."
+  },
+  "LA": {
+   "sat": 98,
+   "note": "The left atrium receives only the blood returning from the lungs, so it is fully saturated."
+  },
+  "LV": {
+   "sat": 98,
+   "p": "100/8",
+   "note": "The left ventricle fills with fully saturated blood and pumps at 100 mmHg. Most of it goes to the aorta; some crosses the hole to the right ventricle and returns to the lungs."
+  },
+  "Ao": {
+   "sat": 97,
+   "p": "100/60",
+   "note": "The aorta receives almost pure left ventricular blood, so its saturation is in the upper 90s and the child looks pink: the pink tet."
+  }
+ },
+ "features": [
+  {
+   "kind": "override",
+   "id": "override",
+   "note": "Overriding aorta: the aortic valve sits astride the crest of the septum, directly above the ventricular septal defect, so it opens over both ventricles and not over the left one alone. It comes from the same displacement of the outlet septum that leaves the hole."
+  },
+  {
+   "kind": "vsd",
+   "id": "vsd",
+   "type": "outlet",
+   "size": "large",
+   "flow": "LR",
+   "note": "Ventricular septal defect (VSD): the gap left where the displaced outlet septum failed to meet the muscular septum. It is large, so both ventricles reach the same pressure. Here the lungs are the easier exit, so some left ventricular blood crosses to the right: a left-to-right shunt."
+  },
+  {
+   "kind": "stenosis",
+   "id": "infundibular",
+   "at": "subpulmonary",
+   "note": "Mild narrowing below the pulmonary valve, in the infundibulum (the muscular funnel that leads to the valve). Because it is only slight, the lungs are the easier of the two exits and the child stays pink."
+  },
+  {
+   "kind": "hypertrophy",
+   "id": "rvh",
+   "of": "RV",
+   "note": "Right ventricular hypertrophy: a thick right ventricular wall. It is a response, not a separate malformation: the large hole makes the right ventricle pump at the same pressure as the left, and a ventricle that works at systemic pressure builds a thick wall."
+  }
+ ],
+ "sources": [
+  "Pressures: right and left ventricular systolic pressures identical through the large VSD; RV 90 -> infundibular chamber 40 -> pulmonary artery 15 mmHg systolic; SVC 65%, 15% fall from left atrium to aorta (UMEDIC tetralogy catheterisation case, library.jefferson.edu/find/videos/umedic_cardiology/tet/cathIntroduction.html).",
+  "Pulmonary artery pressure normal or below normal; systemic saturation set by RVOT resistance against systemic resistance (Kannan BRJ. Ann Pediatr Cardiol 2008;1:135-138).",
+  "Left-sided values (98%, LV 100/8, aorta 100/60) are the kit's normal set (Fuhrman & Zimmerman Fig. 30.1) so the figures can be compared with normal.json.",
+  "Pink tetralogy: pulmonary flow exceeds systemic flow (Kannan 2008). Saturations are a worked example: Qp:Qs = (97-70)/(98-78) = 1.35."
+ ]
+}

@@ -1,0 +1,65 @@
+{
+ "format": 1,
+ "name": "new-transposition-of-the-great-arteries-atrial-switch",
+ "article": 674,
+ "title": "After an atrial switch",
+ "alt": "Schematic after an atrial switch for transposition. The great arteries are left transposed. Inside the atria a baffle shaped like a pair of trousers carries oxygen-poor blood from both venae cavae across to the mitral valve, the left ventricle and the pulmonary artery. Oxygen-rich blood from the pulmonary veins passes over the baffle to the tricuspid valve, the right ventricle and the aorta. Saturations are normal, but the right ventricle and the tricuspid valve work at systemic pressure for life.",
+ "blood": {
+  "RA": "arterial",
+  "RV": "arterial",
+  "Ao": "arterial",
+  "LA": "venous",
+  "LV": "venous",
+  "PA": "venous"
+ },
+ "values": {
+  "Ao": {
+   "sat": 98,
+   "note": "Oxygen-rich blood from the pulmonary veins passes over the baffle to the tricuspid valve, the right ventricle and the aorta, so the saturation is normal. The price is a right ventricle and tricuspid valve working at systemic pressure for life."
+  },
+  "PA": {
+   "sat": 70,
+   "note": "The baffle leads oxygen-poor blood from both venae cavae to the mitral valve, the left ventricle and the pulmonary artery. The lungs therefore receive ordinary venous blood, about 70% saturated, as in a normal heart."
+  }
+ },
+ "features": [
+  {
+   "kind": "tga",
+   "id": "transposition",
+   "note": "The great arteries are left transposed: the aorta still rises from the right ventricle and the pulmonary artery from the left. The operation corrects the route of the blood, not this connection, so the right ventricle remains the pump for the body."
+  },
+  {
+   "kind": "atrial_switch",
+   "id": "baffle",
+   "label": false,
+   "note": "The baffle is a partition built inside the atria, shaped like a pair of trousers, that leads blood from both venae cavae to the mitral valve and left ventricle; pulmonary venous blood passes over it to the tricuspid valve. It can leak or narrow, and the atrial scars cause arrhythmias."
+  }
+ ],
+ "sources": [
+  "Normal saturations: Fuhrman & Zimmerman's Pediatric Critical Care 6e, Fig. 30.1"
+ ],
+ "labels": {
+  "RA": {
+   "at": [
+    120,
+    284
+   ]
+  }
+ },
+ "notes": [
+  {
+   "text": "Baffle",
+   "at": [
+    46,
+    318
+   ],
+   "anchor": "end",
+   "bold": true,
+   "to": [
+    70,
+    312
+   ]
+  }
+ ],
+ "caption": "Mustard or Senning operation. A baffle inside the atria carries caval blood to the mitral valve and left ventricle; pulmonary venous blood passes over it to the tricuspid valve. Saturations are normal (typical values), but the right ventricle stays the systemic pump."
+}

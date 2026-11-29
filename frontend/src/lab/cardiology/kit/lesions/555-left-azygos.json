@@ -1,0 +1,15 @@
+{
+ "format": 1,
+ "name": "555-left-azygos",
+ "article": 555,
+ "title": "Interrupted IVC, azygos continuation",
+ "alt": "Schematic of the systemic veins in left isomerism, drawn with an otherwise normal heart. The inferior vena cava does not reach the heart: blood from the lower body turns into the azygos vein, climbs the back of the chest behind the root of the right lung and joins the superior vena cava, which therefore carries almost all the body's venous blood into the atrium from above. Only the hepatic veins, from the liver, enter the atrium from below.",
+ "caption": "Lower-body blood reaches the heart through the azygos vein and the superior vena cava; only the liver's veins enter the atrium from below.",
+ "features": [
+  {
+   "kind": "azygos_continuation",
+   "id": "azygos",
+   "note": "The inferior vena cava is interrupted: its segment between the kidneys and the liver never formed. Lower-body blood climbs the azygos vein beside the spine and joins the superior vena cava, which then carries nearly all the body's venous blood. Only the liver's veins enter the atrium from below."
+  }
+ ]
+}

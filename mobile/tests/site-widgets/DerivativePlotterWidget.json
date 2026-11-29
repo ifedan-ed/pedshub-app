@@ -1,0 +1,33 @@
+{
+"answers": [
+{"value":["const step = Math.max(0.001, Number(((xMax - xMin) / 600).toPrecision(1)))","Math.max(0.001, Number(((xMax - xMin) / 600).toPrecision(1)))"]},
+{"value":[-6,6]},
+{"value":2000},
+{"value":5},
+{"value":0},
+{"value":10},
+{"value":[{"key":"x2","label":"x²","expr":"x^2","range":[-3,3]},{"key":"x3","label":"x³","expr":"x^3","range":[-2,2]},{"key":"sin","label":"sin x","expr":"sin(x)","range":[-6.3,6.3]},{"key":"exp","label":"eˣ","expr":"exp(x)","range":[-2,2]},{"key":"inv","label":"1/x","expr":"1/x","range":[0.3,4],"window":[-2,4]},{"key":"sqrt","label":"√x","expr":"sqrt(x)","range":[0,6]},{"key":"abs","label":"|x|","expr":"abs(x)","range":[-2,2]},{"key":"cubic","label":"x³ − 3x","expr":"x^3 - 3x","range":[-2.5,2.5]},{"key":"tan","label":"tan x","expr":"tan(x)","range":[-4.5,4.5]},{"key":"cbrt","label":"∛x","expr":"x^(1/3)","range":[-3,3]}]},
+{"value":{"range":[-5,5]}},
+{"value":{"error":"Type a number in both x-range fields."}},
+{"value":{"error":"The right end of the x-range must be bigger than the left."}},
+{"value":{"error":"Keep the x-range under 2000 wide."}},
+{"value":{"error":"The x-range is too narrow to draw."}},
+{"value":"f′ = 0 and f″ > 0: a local minimum"},
+{"value":"f′ = 0 and f″ < 0: a local maximum"},
+{"value":"f′ = 0 and f″ = 0: the test is silent — look at f′ either side"},
+{"value":"f′ = 0 but f″ is undefined here: the test is silent"},
+{"value":"f′ ≠ 0, so not a turning point; f″ > 0: concave up, the slope is increasing"},
+{"value":"f′ ≠ 0, so not a turning point; f″ < 0: concave down, the slope is decreasing"},
+{"value":"f′ ≠ 0, so not a turning point; f″ ≈ 0: no bend here (a possible inflection point)"},
+{"value":null}
+],
+"asked": {
+"exec /const step = (.+)/": [0],
+"value DEFAULT_RANGE": [1],
+"value MAX_SPAN": [2],
+"arrow clamp": [3,4,5,4],
+"value PLOTTER_PRESETS": [6],
+"function function readRange(loText, hiText) {": [7,8,8,8,9,10,11],
+"function export function secondDerivativeVerdict(fp, fpp) {": [12,13,14,15,16,17,18,19]
+}
+}

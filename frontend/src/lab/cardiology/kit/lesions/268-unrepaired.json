@@ -1,0 +1,97 @@
+{
+ "format": 1,
+ "name": "268-unrepaired",
+ "article": 268,
+ "title": "Tetralogy of Fallot: moderate obstruction",
+ "alt": "Schematic of unrepaired tetralogy of Fallot with moderate obstruction. A large ventricular septal defect lies under an aorta that sits astride the septum; the outflow from the right ventricle is narrowed below and at the pulmonary valve, the pulmonary arteries are small and the right ventricular wall is thick. Both ventricles reach 100 mmHg. Oxygen-poor blood at 65% crosses the defect into the aorta and mixes with 98% blood from the left ventricle, giving about 82% in the aorta. Pressure beyond the narrowing is low, about 15/8 mmHg. Values are typical, not from one patient.",
+ "blood": {
+  "Ao": "mixed"
+ },
+ "values": {
+  "SVC": {
+   "sat": 65,
+   "note": "Blood returning from the upper body, about 65% saturated. It is lower than in a normal circulation because the tissues are taking their oxygen from aortic blood that is already a mixture."
+  },
+  "IVC": {
+   "sat": 65,
+   "note": "Blood returning from the lower body, about 65% for the same reason as in the upper body: the tissues were supplied with mixed aortic blood."
+  },
+  "RA": {
+   "sat": 65,
+   "note": "The right atrium collects the venous return from the body, so it carries the same 65% blood."
+  },
+  "RV": {
+   "sat": 65,
+   "p": "100/6",
+   "note": "Venous blood at 65%, pumped at 100 mmHg, the same systolic pressure as the left ventricle. The large hole cannot hold a pressure difference, so the two ventricles behave as one chamber with two exits."
+  },
+  "PA": {
+   "sat": 65,
+   "p": "15/8",
+   "note": "The blood that gets through the narrowing is unmixed venous blood, 65%. Pressure is lost across the obstruction, so it falls from 100 mmHg in the ventricle to about 15 mmHg beyond it."
+  },
+  "PVs": {
+   "sat": 98,
+   "note": "Blood returning from the lungs is fully saturated, about 98%. The lungs oxygenate normally; in tetralogy the difficulty is getting blood to them."
+  },
+  "LA": {
+   "sat": 98,
+   "note": "The left atrium receives only the blood returning from the lungs, so it is fully saturated."
+  },
+  "LV": {
+   "sat": 98,
+   "p": "100/8",
+   "note": "The left ventricle fills with fully saturated blood from the lungs and pumps it at 100 mmHg. Any venous blood that reaches the body joins at the hole and in the aorta above it, not here."
+  },
+  "Ao": {
+   "sat": 82,
+   "p": "100/60",
+   "note": "The aorta receives roughly equal parts of 98% blood from the left ventricle and 65% blood from the right, so its saturation is close to 82%. Oxygen by mask does little to raise it, because the blood that lowers it never went to the lungs."
+  }
+ },
+ "features": [
+  {
+   "kind": "override",
+   "id": "override",
+   "note": "Overriding aorta: the aortic valve sits astride the crest of the septum, directly above the ventricular septal defect, so it opens over both ventricles and not over the left one alone. It comes from the same displacement of the outlet septum that leaves the hole."
+  },
+  {
+   "kind": "vsd",
+   "id": "vsd",
+   "type": "outlet",
+   "size": "large",
+   "flow": "RL",
+   "note": "Ventricular septal defect (VSD): the gap left where the displaced outlet septum failed to meet the muscular septum. It is large, so both ventricles reach the same pressure. Here the lungs are the harder exit, so part of the right ventricle's blood crosses to the aorta: a right-to-left shunt."
+  },
+  {
+   "kind": "stenosis",
+   "id": "infundibular",
+   "at": "subpulmonary",
+   "note": "Narrowing below the pulmonary valve, in the infundibulum (the muscular funnel that leads to the valve). The displaced outlet septum squeezes the funnel against thickened muscle bands, and how tight it is decides how much blood can reach the lungs this way."
+  },
+  {
+   "kind": "stenosis",
+   "id": "valvar",
+   "at": "pulmonary",
+   "note": "Narrowing at the pulmonary valve itself. Less blood passed through the outflow during fetal life, so the valve grew poorly: it is often small and may have two leaflets instead of three."
+  },
+  {
+   "kind": "hypoplasia",
+   "id": "small-pa",
+   "of": "PA",
+   "factor": 0.7,
+   "note": "Small pulmonary trunk and branches. Little blood passed through them during fetal life, so they grew poorly, as the valve did."
+  },
+  {
+   "kind": "hypertrophy",
+   "id": "rvh",
+   "of": "RV",
+   "note": "Right ventricular hypertrophy: a thick right ventricular wall. It is a response, not a separate malformation: the large hole makes the right ventricle pump at the same pressure as the left, and a ventricle that works at systemic pressure builds a thick wall."
+  }
+ ],
+ "sources": [
+  "Pressures: right and left ventricular systolic pressures identical through the large VSD; RV 90 -> infundibular chamber 40 -> pulmonary artery 15 mmHg systolic; SVC 65%, 15% fall from left atrium to aorta (UMEDIC tetralogy catheterisation case, library.jefferson.edu/find/videos/umedic_cardiology/tet/cathIntroduction.html).",
+  "Pulmonary artery pressure normal or below normal; systemic saturation set by RVOT resistance against systemic resistance (Kannan BRJ. Ann Pediatr Cardiol 2008;1:135-138).",
+  "Left-sided values (98%, LV 100/8, aorta 100/60) are the kit's normal set (Fuhrman & Zimmerman Fig. 30.1) so the figures can be compared with normal.json."
+ ]
+}

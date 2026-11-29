@@ -1,0 +1,39 @@
+{
+ "format": 1,
+ "name": "279-mechanical-valve",
+ "article": 279,
+ "extends": "normal",
+ "title": "Mechanical aortic valve",
+ "alt": "Schematic of the heart after replacement of the aortic valve with a mechanical prosthesis, drawn in the surgical colour at the root of the aorta. While the valve is large enough for the child it leaves little gradient, so the left ventricle (about 100/8 mmHg) and the aorta (about 100/60 mmHg) are drawn at the same systolic pressure. Saturations are normal. The prosthesis does not grow and needs lifelong anticoagulation with warfarin. Values are typical.",
+ "features": [
+  {
+   "kind": "prosthetic_valve",
+   "id": "avr",
+   "at": "aortic",
+   "note": "A mechanical valve: a ring carrying two rigid carbon leaflets that open and close like a pair of doors. It lasts for decades but does not grow, and blood clots on artificial surfaces, so the patient takes warfarin for life."
+  }
+ ],
+ "notes": [
+  {
+   "text": "Fixed-size valve",
+   "at": [
+    268,
+    452
+   ],
+   "anchor": "middle",
+   "on_blood": true
+  }
+ ],
+ "values": {
+  "LV": {
+   "sat": 98,
+   "p": "100/8",
+   "note": "While the prosthesis is large enough for the child it leaves little gradient, so the ventricle works at a normal pressure. As the child grows and output rises, a valve of fixed size becomes a narrowing and this pressure climbs again."
+  },
+  "Ao": {
+   "sat": 98,
+   "p": "100/60",
+   "note": "Aortic pressure and saturation are normal. Compare the systolic figure with the left ventricle's: equal pressures on the two sides of the valve mean it is not obstructing."
+  }
+ }
+}

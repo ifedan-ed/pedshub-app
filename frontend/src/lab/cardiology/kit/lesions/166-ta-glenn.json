@@ -1,0 +1,49 @@
+{
+ "format": 1,
+ "name": "166-ta-glenn",
+ "article": 166,
+ "extends": "166-tricuspid-atresia",
+ "drop": [
+  "ps",
+  "small-pa"
+ ],
+ "title": "Tricuspid atresia: Glenn",
+ "alt": "The same heart after the bidirectional Glenn operation. The superior vena cava is cut from the right atrium and sewn to the right pulmonary artery, so blood from the upper body flows straight to both lungs without being pumped. The shunt is removed and the pulmonary trunk closed. Blood from the lower body still crosses the atrial septum and mixes in the left heart, so aortic saturation is typically about 80 to 85%.",
+ "blood": {
+  "PA": "venous"
+ },
+ "labels": {
+  "PA": {
+   "hide": true
+  },
+  "RV": {
+   "at": [
+    154,
+    394
+   ]
+  }
+ },
+ "features": [
+  {
+   "kind": "divide",
+   "id": "pa-divided",
+   "of": "MPA",
+   "note": "The pulmonary trunk is closed (dashed) at the Glenn operation, as in most children. The left ventricle no longer pumps blood to the lungs through the septal defect; the lungs receive their blood directly from the veins."
+  },
+  {
+   "kind": "glenn",
+   "id": "glenn",
+   "note": "Bidirectional Glenn: the superior vena cava is cut from the right atrium and sewn to the right pulmonary artery, so blood from the head and arms flows to both lungs without a pump. The left ventricle no longer pumps the lung flow, and its output falls from about double to about normal."
+  }
+ ],
+ "caption": "Stage 2: the superior vena cava is joined to the pulmonary artery, so upper-body blood reaches the lungs without being pumped. Lower-body blood still mixes; typical saturation shown.",
+ "values": {
+  "Ao": {
+   "sat": "80-85%",
+   "note": "Only blood from the upper body, about half of the venous return in an infant, now passes through the lungs. Blood from the lower body still returns to the right atrium, crosses the septum and mixes into the aorta, so the saturation settles at about 80 to 85%."
+  }
+ },
+ "sources": [
+  "Saturation about 80-85% after bidirectional Glenn; fenestrated Fontan high 80s to low 90s: Rudolph's Pediatrics"
+ ]
+}

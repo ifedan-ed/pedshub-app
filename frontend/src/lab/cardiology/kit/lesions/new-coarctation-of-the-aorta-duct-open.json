@@ -1,0 +1,84 @@
+{
+ "format": 1,
+ "name": "new-coarctation-of-the-aorta-duct-open",
+ "article": 675,
+ "title": "Critical coarctation, duct open",
+ "alt": "Schematic of the circulation in a newborn with critical coarctation of the aorta while the ductus arteriosus is open, either in the first days of life or after prostaglandin E1 has reopened it. The aorta is severely narrowed just before the duct joins it. The left ventricle supplies the head and arms with oxygen-rich blood, so the right arm has a strong pulse and a normal saturation. The lower body is supplied mainly by the right ventricle: oxygen-poor blood passes from the pulmonary artery through the duct into the descending aorta, where it mixes with the little oxygen-rich blood that crosses the narrowing. The legs therefore have a pulse but a lower saturation than the right hand.",
+ "caption": "Duct open: the left ventricle supplies the upper body and the right ventricle the lower body through the duct, so the feet are perfused but less saturated.",
+ "blood": {
+  "DAo": "mixed"
+ },
+ "features": [
+  {
+   "kind": "stenosis",
+   "id": "coarctation",
+   "at": [
+    279,
+    79,
+    "h",
+    26
+   ],
+   "note": "Coarctation: a shelf of thickened tissue projecting into the aorta opposite the mouth of the duct. While the duct is open its wide, funnel-shaped aortic end leaves room for blood to pass the shelf, so the narrowing is less tight than it will become."
+  },
+  {
+   "kind": "pda",
+   "id": "duct",
+   "flow": "RL",
+   "size": "large",
+   "label": "Duct",
+   "note": "While the duct is open the right ventricle goes on supplying the lower body through it, as it did before birth. This is possible because a newborn's pulmonary artery pressure is still high. The femoral pulses are present, but the blood is oxygen-poor."
+  },
+  {
+   "kind": "vessel",
+   "id": "arch-beyond-duct",
+   "path": [
+    [
+     298,
+     79
+    ],
+    [
+     384,
+     79
+    ],
+    [
+     384,
+     125
+    ]
+   ],
+   "width": 26,
+   "radius": 24,
+   "blood": "mixed",
+   "arrows": [
+    [
+     330,
+     79,
+     0
+    ]
+   ],
+   "halo": false,
+   "layer": "over",
+   "name": "arch beyond the duct",
+   "note": "Beyond the duct the aorta carries a mixture: oxygen-poor blood from the right ventricle and the little oxygen-rich blood that crosses the narrowing. So the feet read lower than the right hand, which is why screening measures both (pre-ductal and post-ductal)."
+  },
+  {
+   "kind": "note",
+   "text": "Right arm:|strong pulse,|normal saturation",
+   "at": [
+    108,
+    50
+   ]
+  },
+  {
+   "kind": "note",
+   "text": "Legs:|pulse present,|lower saturation",
+   "at": [
+    108,
+    104
+   ]
+  }
+ ],
+ "sources": [
+  "Nelson Textbook of Pediatrics, 22nd ed., ch. 476.6 (right ventricle supplies the descending aorta through the duct; differential cyanosis)",
+  "Jonas RA. Comprehensive Surgical Management of Congenital Heart Disease, 2nd ed., ch. 16"
+ ]
+}

@@ -1,0 +1,92 @@
+{
+ "format": 1,
+ "name": "new-tricuspid-atresia-type-ib",
+ "title": "Type Ib: too little lung flow",
+ "alt": "Schematic of tricuspid atresia with normally related great arteries, a small ventricular septal defect and pulmonary stenosis (type Ib), with saturations from a worked example in which lung flow is a little below body flow. There is no opening from the right atrium to the small right ventricle, so all blood returning from the body, about 45% saturated, crosses the atrial septum to the left atrium and mixes there with blood from the lungs at 98%. The left ventricle pumps the mixture, about 70% saturated, to the aorta and, through the small septal defect, the small right ventricle and a narrow pulmonary outlet, to the lungs. The aorta and the pulmonary artery carry the same blood.",
+ "caption": "All venous blood crosses the atrial septum and mixes; the left ventricle pumps the mixture to the aorta and, through a small septal defect, to the lungs. Saturations are a worked example (lung flow a little below body flow).",
+ "blood": {
+  "LA": "mixed",
+  "LV": "mixed",
+  "RV": "mixed",
+  "PA": "mixed",
+  "Ao": "mixed"
+ },
+ "values": {
+  "SVC": {
+   "sat": 45,
+   "note": "Venous blood returns about 25 points below the arterial saturation, which is roughly what the tissues extract when the output is adequate. With 70% in the aorta that gives about 45%."
+  },
+  "IVC": {
+   "sat": 45,
+   "note": "Venous blood returns about 25 points below the arterial saturation, which is roughly what the tissues extract when the output is adequate. With 70% in the aorta that gives about 45%."
+  },
+  "PVs": {
+   "sat": 98,
+   "note": "Blood leaving the lungs is fully oxygenated, about 98%, whatever the heart defect. The low saturation in the aorta comes from mixing in the left atrium, not from the lungs."
+  },
+  "PA": {
+   "sat": 70,
+   "note": "The pulmonary artery is filled from the left ventricle through the septal defect, so it carries the same mixture as the aorta. Finding the same saturation in both great arteries is the mark of complete mixing."
+  },
+  "Ao": {
+   "sat": 70,
+   "note": "The aorta carries the mixture made in the left atrium. About 70% corresponds to a little less blood going to the lungs than to the body; the figure falls as the duct closes and as the septal defect narrows."
+  }
+ },
+ "features": [
+  {
+   "kind": "atresia",
+   "id": "tricuspid-atresia",
+   "at": "tricuspid",
+   "note": "Tricuspid atresia: the valve never formed an opening. In most hearts a muscular floor, often with a small dimple, lies where the valve should be, so the right atrium has no way into the right ventricle."
+  },
+  {
+   "kind": "hypoplasia",
+   "id": "small-rv",
+   "of": "RV",
+   "note": "With no inlet valve the right ventricle never grew. It is reduced to a small chamber under the pulmonary valve that fills only through the ventricular septal defect, and it cannot work as a pump."
+  },
+  {
+   "kind": "asd",
+   "id": "asd",
+   "size": "large",
+   "flow": "RL",
+   "blood": "venous",
+   "note": "The opening in the atrial septum, usually a stretched foramen ovale, is the only way out of the right atrium. All the blood returning from the body crosses it: an obligatory right-to-left shunt. If it is small, pressure rises in the right atrium and the veins behind it."
+  },
+  {
+   "kind": "vsd",
+   "id": "vsd",
+   "type": "outlet",
+   "size": "small",
+   "flow": "LR",
+   "blood": "mixed",
+   "note": "The ventricular septal defect is the only way into the small right ventricle and so the only route from the heart to the lungs. Its rim is muscle, and it tends to narrow over the first months, which reduces lung flow and deepens the cyanosis."
+  },
+  {
+   "kind": "stenosis",
+   "id": "ps",
+   "at": "subpulmonary",
+   "note": "The outlet under the pulmonary valve is narrow as well. Together with the small septal defect it limits the flow to the lungs."
+  },
+  {
+   "kind": "hypoplasia",
+   "id": "small-pa",
+   "of": "PA",
+   "factor": 0.75,
+   "note": "The pulmonary arteries are small because little blood has flowed through them."
+  }
+ ],
+ "labels": {
+  "RV": {
+   "at": [
+    130,
+    394
+   ]
+  }
+ },
+ "sources": [
+  "Illustrative saturations from the mixing arithmetic at a lung-to-body flow ratio of about 0.9: systemic venous saturation about 25 points below arterial when output is adequate (Feinstein et al., JACC 2012); pulmonary veins 98% (kit normal set, Fuhrman & Zimmerman Fig. 30.1)"
+ ],
+ "article": 680
+}

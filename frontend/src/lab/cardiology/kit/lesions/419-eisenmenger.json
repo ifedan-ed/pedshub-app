@@ -1,0 +1,63 @@
+{
+ "format": 1,
+ "name": "419-eisenmenger",
+ "article": 419,
+ "title": "Eisenmenger syndrome: the shunt reversed",
+ "alt": "Schematic of the same large ventricular septal defect years later, untreated, with illustrative saturations. The lungs' small arteries have thickened and their resistance now exceeds the body's, so oxygen-poor blood (65%) crosses the defect from the thick-walled right ventricle to the left ventricle and aorta. Aortic blood is a mixture (85%) and the child is cyanotic. Little blood goes to the lungs.",
+ "blood": {
+  "LV": "mixed",
+  "Ao": "mixed"
+ },
+ "values": {
+  "SVC": {
+   "sat": 65,
+   "note": "Venous blood returning from the upper body. Arterial blood is desaturated, so the blood coming back from the body is lower than the normal 70%."
+  },
+  "IVC": {
+   "sat": 65,
+   "note": "Venous blood returning from the lower body. Arterial blood is desaturated, so the blood coming back from the body is lower than the normal 70%."
+  },
+  "RA": {
+   "sat": 65,
+   "note": "Venous blood from the body, upstream of the shunt. This is the mixed venous saturation used to work out Qp:Qs, the ratio of lung flow to body flow."
+  },
+  "RV": {
+   "sat": 65,
+   "note": "The right ventricle holds only venous blood, because the shunt now runs away from it. It cannot force its whole output through the diseased lungs, so part escapes through the defect to the aorta."
+  },
+  "PA": {
+   "sat": 65,
+   "note": "Pulmonary artery blood is the same as venous blood: nothing crosses from left to right any more, so there is no step-up. Little of it gets through the lungs, whose small arteries have thickened and scarred."
+  },
+  "PVs": {
+   "sat": 98,
+   "note": "The blood that does pass through the lungs still leaves them 98% saturated. The trouble is how little gets through, not how well it is oxygenated."
+  },
+  "LA": {
+   "sat": 98,
+   "note": "The left atrium receives only the blood returning from the lungs, so it is fully saturated. The desaturation happens further on, in the left ventricle."
+  },
+  "Ao": {
+   "sat": 85,
+   "note": "Oxygen-poor blood crossing the defect joins the left ventricle's blood, so the aorta is 85% and the child is cyanotic. From these numbers Qp:Qs = (85 − 65) ÷ (98 − 65) = 0.6: the lungs now receive less blood than the body."
+  }
+ },
+ "features": [
+  {
+   "kind": "vsd",
+   "id": "vsd",
+   "size": "large",
+   "flow": "RL",
+   "note": "The same large ventricular septal defect, now shunting from right to left because the lungs' resistance exceeds the body's. It has become the right ventricle's escape route, so at this stage it cannot be closed."
+  },
+  {
+   "kind": "hypertrophy",
+   "id": "rvh",
+   "of": "RV",
+   "note": "Hypertrophy: thickening of a ventricle's wall in response to a pressure load. Through the large defect the right ventricle has always worked at the same pressure as the left, and it now faces the high resistance of the diseased lungs."
+  }
+ ],
+ "sources": [
+  "Illustrative worked example"
+ ]
+}

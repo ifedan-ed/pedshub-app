@@ -1,0 +1,81 @@
+{
+ "format": 1,
+ "name": "166-tricuspid-atresia",
+ "article": 166,
+ "title": "Tricuspid atresia before surgery",
+ "alt": "Schematic of tricuspid atresia with normally related great arteries. There is no opening from the right atrium to the small right ventricle, so all blood returning from the body crosses the atrial septum to the left atrium, where it mixes with oxygen-rich blood from the lungs. The left ventricle pumps this mixture to the aorta and, through a ventricular septal defect and a narrow pulmonary outlet, to the lungs. Aorta and pulmonary artery carry the same mixed blood, typically 75 to 85% saturated.",
+ "blood": {
+  "LA": "mixed",
+  "LV": "mixed",
+  "RV": "mixed",
+  "PA": "mixed",
+  "Ao": "mixed"
+ },
+ "values": {
+  "Ao": {
+   "sat": "75-85%",
+   "note": "All the blood from the body and from the lungs mixes in the left atrium, so the aorta and the pulmonary artery carry the same mixture. Balanced flows give about 80%, in practice 75 to 85%; lower means too little lung flow, higher means the lungs are flooded."
+  },
+  "PVs": {
+   "sat": 98,
+   "note": "Blood leaving the lungs is fully loaded with oxygen, about 98% saturated (a typical value). The lungs are normal; in this heart their blood enters the left atrium as usual."
+  }
+ },
+ "features": [
+  {
+   "kind": "atresia",
+   "id": "tricuspid-atresia",
+   "at": "tricuspid",
+   "note": "Atresia: the valve never formed an opening. A muscular floor lies where the tricuspid valve should be, so the right atrium has no way into the right ventricle."
+  },
+  {
+   "kind": "hypoplasia",
+   "id": "small-rv",
+   "of": "RV",
+   "note": "With no tricuspid valve to fill it, the right ventricle is small and is reached only through the ventricular septal defect. It cannot work as a pump, so the left ventricle is the only pump this heart has."
+  },
+  {
+   "kind": "asd",
+   "id": "asd",
+   "size": "large",
+   "flow": "RL",
+   "blood": "venous",
+   "note": "The atrial septal defect is the only way out of the right atrium, so all the venous blood arriving there must cross to the left atrium: an obligatory right-to-left shunt. If the opening is small, the right atrium has to squeeze hard to empty."
+  },
+  {
+   "kind": "vsd",
+   "id": "vsd",
+   "type": "outlet",
+   "size": "small",
+   "flow": "LR",
+   "blood": "mixed",
+   "note": "The ventricular septal defect, a hole in the wall between the ventricles, is the only way into the small right ventricle. While the pulmonary trunk is open it is the route by which left ventricular blood reaches the lungs, and it often becomes smaller during the first months."
+  },
+  {
+   "kind": "stenosis",
+   "id": "ps",
+   "at": "subpulmonary",
+   "note": "Stenosis: a narrowing. The outlet under the pulmonary valve is narrow, which restricts flow to the lungs. The picture resembles tetralogy of Fallot: a blue baby whose cyanosis deepens as the duct closes."
+  },
+  {
+   "kind": "hypoplasia",
+   "id": "small-pa",
+   "of": "PA",
+   "factor": 0.75,
+   "note": "The pulmonary arteries are drawn small because the small septal defect and narrow outlet let little blood through them. Too little lung flow shows as an aortic saturation below the balanced range."
+  }
+ ],
+ "sources": [
+  "Systemic saturation 75-85% with complete mixing in a single ventricle: Rao PS, Children 2021;8:441",
+  "Pulmonary venous saturation 98%: Fuhrman & Zimmerman Fig. 30.1"
+ ],
+ "labels": {
+  "RV": {
+   "at": [
+    130,
+    394
+   ]
+  }
+ },
+ "caption": "All systemic venous blood crosses the atrial septum; the left ventricle pumps the mixture to the aorta and, through the septal defect, to the lungs. Typical saturations."
+}

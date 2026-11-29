@@ -1,0 +1,51 @@
+{
+ "format": 1,
+ "name": "166-ta-fontan",
+ "article": 166,
+ "extends": "166-ta-glenn",
+ "title": "Tricuspid atresia: Fontan",
+ "alt": "The same heart after the Fontan operation. A conduit outside the heart carries blood from the inferior vena cava up to the pulmonary arteries, so blood from the whole body now reaches the lungs without a pump, driven by venous pressure alone. The left ventricle receives only oxygen-rich blood from the lungs and pumps it to the body. A small fenestration lets a little oxygen-poor blood pass from the conduit to the atrium, so aortic saturation is typically about 90%.",
+ "blood": {
+  "RA": "arterial",
+  "LA": "arterial",
+  "LV": "arterial",
+  "RV": "arterial",
+  "Ao": "arterial"
+ },
+ "values": {
+  "Ao": {
+   "sat": "~90%",
+   "note": "The left ventricle now receives blood from the lungs only, except for a little oxygen-poor blood that passes through the fenestration and joins it. That keeps the saturation in the high 80s to low 90s; without a fenestration it is almost normal."
+  }
+ },
+ "features": [
+  {
+   "kind": "asd",
+   "id": "asd-f",
+   "size": "large",
+   "flow": "RL",
+   "blood": "arterial",
+   "note": "After the Fontan operation neither vena cava opens into the right atrium, so the atrial defect no longer carries the body's venous return. The two atria work as one chamber, and only the small flow through the fenestration reaches it from the venous side."
+  },
+  {
+   "kind": "vsd",
+   "id": "vsd-f",
+   "type": "outlet",
+   "size": "moderate",
+   "flow": "LR",
+   "blood": "arterial",
+   "note": "The ventricular septal defect still joins the left ventricle to the small right ventricle, but with the pulmonary trunk closed that chamber leads nowhere. It holds the same oxygen-rich blood as the left ventricle."
+  },
+  {
+   "kind": "fontan",
+   "id": "fontan",
+   "fenestration": true,
+   "note": "Fontan operation: a tube outside the heart (extracardiac conduit) carries inferior vena cava blood to the pulmonary arteries, so all venous blood crosses the lungs driven by venous pressure alone. A small hole, the fenestration, lets some blood escape to the atrium and keeps the ventricle filled."
+  }
+ ],
+ "drop": [
+  "asd",
+  "vsd"
+ ],
+ "caption": "Stage 3: a conduit carries inferior vena cava blood to the lungs as well. The ventricle pumps only oxygenated blood; the fenestration lets a little blue blood through."
+}

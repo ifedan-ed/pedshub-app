@@ -1,0 +1,86 @@
+{
+ "format": 1,
+ "name": "555-right-stage1",
+ "article": 555,
+ "extends": "555-right-isomerism",
+ "drop": [
+  "veins",
+  "vein-obstruction",
+  "duct",
+  "obstruction-note",
+  "lpa-from-duct"
+ ],
+ "title": "After vein repair and a shunt",
+ "alt": "The same heart after the first operation; the saturation shown is typical. The pulmonary veins have been joined to the back of the atrium (suture line), so oxygen-rich blood from the lungs (98%) now enters the heart directly and the narrowed descending vein is gone. The ductus arteriosus is closed and a tube of synthetic material (a Blalock-Taussig-Thomas shunt) carries blood from an arch branch to the right pulmonary artery, which is now the only supply to the lungs. Blood from both superior venae cavae, the inferior vena cava and the pulmonary veins still mixes in the common atrium, and the ventricles pump the mixture to the aorta at a saturation of about 75 to 85%.",
+ "caption": "Stage 1: the pulmonary veins are joined to the atrium and a shunt replaces the duct. Mixing is still complete; typical saturation shown.",
+ "blood": {
+  "IVC": "venous"
+ },
+ "values": {
+  "Ao": {
+   "sat": "75–85%",
+   "note": "All the venous returns still mix in the common atrium, so the aorta carries the mixture. Its saturation is set by how much blood returns from the lungs relative to the body: when the two flows are about equal it is 75 to 85%."
+  },
+  "PVs": {
+   "sat": 98,
+   "note": "The pulmonary veins now drain straight into the back of the atrium, so blood leaves the lungs freely and fully oxygenated. In these hearts the veins are small and the join scars and narrows again in a substantial minority."
+  }
+ },
+ "features": [
+  {
+   "kind": "bt_shunt",
+   "id": "shunt",
+   "blood": "mixed",
+   "label": false,
+   "note": "Blalock-Taussig-Thomas shunt: a tube of synthetic material from a branch of the aorta to a pulmonary artery. It replaces the duct as the lungs' only supply, a permanent one that does not depend on prostaglandin."
+  },
+  {
+   "kind": "pda",
+   "id": "duct-closed",
+   "closure": "ligation",
+   "label": false,
+   "note": "The duct is closed once the shunt supplies the lungs. A duct closes by itself in the first days of life and could be kept open only by a prostaglandin infusion, so it cannot serve as a lasting supply."
+  },
+  {
+   "kind": "suture",
+   "id": "vein-anastomosis",
+   "at": [
+    325,
+    247
+   ],
+   "width": 34
+  },
+  {
+   "kind": "note",
+   "id": "shunt-note",
+   "text": "BT shunt",
+   "at": [
+    198,
+    40
+   ],
+   "anchor": "end",
+   "bold": true
+  },
+  {
+   "kind": "flow",
+   "id": "lpa-from-shunt",
+   "of": "LPA",
+   "arrows": [
+    [
+     188,
+     160,
+     0
+    ],
+    [
+     262,
+     160,
+     0
+    ]
+   ]
+  }
+ ],
+ "sources": [
+  "Target arterial saturation 75-80% for a single ventricle with complete mixing (Qp:Qs near 1 to 2): Jonas, Comprehensive Surgical Management of Congenital Heart Disease 2e, ch. 24; 75-85% as in drafts/166 and 253",
+  "Pulmonary veins 98%: kit normal set"
+ ]
+}

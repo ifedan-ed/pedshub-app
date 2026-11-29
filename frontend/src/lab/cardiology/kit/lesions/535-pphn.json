@@ -1,0 +1,112 @@
+{
+ "format": 1,
+ "name": "535-pphn",
+ "article": 535,
+ "title": "PPHN: blood bypasses the lungs",
+ "alt": "Schematic of persistent pulmonary hypertension of the newborn, with illustrative saturations. The arteries of the lungs are drawn narrow because they have stayed constricted, and the right ventricle is thick-walled. Pressure in the pulmonary artery is higher than in the aorta, so oxygen-poor blood takes the two fetal channels: from the right atrium through the foramen ovale (FO) into the left atrium, and from the pulmonary artery through the ductus arteriosus into the descending aorta. The little blood that passes through the lungs returns fully oxygenated (98%), is mixed in the left atrium with blood from the foramen ovale and leaves the left ventricle at about 90%, which is what the right hand reads. Beyond the duct more oxygen-poor blood joins, and the feet read about 80%.",
+ "caption": "The lung arteries stay constricted, so oxygen-poor blood crosses the foramen ovale (FO) and the duct instead. The feet read lower than the right hand. Illustrative values.",
+ "blood": {
+  "LA": "mixed",
+  "LV": "mixed",
+  "Ao": "mixed",
+  "DAo": "mixed"
+ },
+ "values": {
+  "SVC": {
+   "sat": 55,
+   "note": "Venous blood returns at about 55%, well below the usual 70%, because the arterial blood reaching the tissues is already short of oxygen."
+  },
+  "IVC": {
+   "sat": 55,
+   "note": "Blood returning from the lower body, which was supplied with the least saturated arterial blood through the duct."
+  },
+  "RA": {
+   "sat": 55,
+   "note": "Oxygen-poor blood from the body. Part of it crosses the foramen ovale to the left atrium without ever reaching the lungs."
+  },
+  "RV": {
+   "sat": 55,
+   "note": "The right ventricle receives oxygen-poor blood and must generate a pressure at or above the aorta's to eject it into the constricted lung arteries."
+  },
+  "PA": {
+   "sat": 55,
+   "note": "Pulmonary artery pressure is higher than aortic pressure because the lung arteries are constricted. Much of this oxygen-poor blood leaves through the duct to the descending aorta and bypasses the lungs."
+  },
+  "PVs": {
+   "sat": 98,
+   "note": "The little blood that does pass through the lungs returns fully oxygenated. Raising the inspired oxygen helps little, because the shunted blood never meets it."
+  },
+  "LV": {
+   "sat": 90,
+   "note": "Fully oxygenated blood from the lungs mixes in the left atrium with oxygen-poor blood from the foramen ovale, and the left ventricle ejects the mixture at about 90%. A probe on the right hand reads this blood (preductal)."
+  },
+  "DAo": {
+   "sat": 80,
+   "note": "Beyond the duct more oxygen-poor blood joins from the pulmonary artery, so the feet (postductal) read lower than the right hand. A difference of more than 5 to 10 percentage points is significant, but an absent difference does not exclude PPHN."
+  }
+ },
+ "labels": {
+  "DAo": {
+   "name": "Feet"
+  }
+ },
+ "features": [
+  {
+   "kind": "asd",
+   "id": "pfo",
+   "type": "pfo",
+   "flow": "RL",
+   "label": "FO",
+   "note": "Foramen ovale: the flap-covered opening between the atria. The right ventricle is stiff and little blood returns from the lungs, so right atrial pressure exceeds left, the flap is pushed open and oxygen-poor blood crosses. This lowers saturation everywhere equally, hand and foot alike."
+  },
+  {
+   "kind": "pda",
+   "id": "duct",
+   "flow": "RL",
+   "size": "large",
+   "label": "Duct",
+   "note": "Ductus arteriosus: the fetal vessel joining the pulmonary artery to the descending aorta. With pulmonary artery pressure at or above aortic pressure, oxygen-poor blood passes through it into the descending aorta, so the feet read lower than the right hand."
+  },
+  {
+   "kind": "hypertrophy",
+   "id": "rvh",
+   "of": "RV",
+   "note": "The right ventricle is thick-walled and stiff, still pumping against a pressure at or above the aorta's. Its high filling pressure raises right atrial pressure, which is what pushes the foramen ovale open."
+  },
+  {
+   "kind": "hypoplasia",
+   "id": "rpa-narrow",
+   "of": "RPA",
+   "factor": 0.7,
+   "note": "The lung arteries have stayed constricted after birth, so resistance stays high and blood goes on taking the fetal route round the lungs. They are reactive: handling, suctioning, a noise or a fall in pH tightens them further and the saturation plunges."
+  },
+  {
+   "kind": "hypoplasia",
+   "id": "lpa-narrow",
+   "of": "LPA",
+   "factor": 0.7,
+   "note": "Low oxygen and acidosis are the strongest constrictors of these arteries, and right-to-left shunting produces both, so the process feeds itself. Treatment aims to interrupt that circle."
+  }
+ ],
+ "notes": [
+  {
+   "text": "Right hand 90%",
+   "at": [
+    150,
+    46
+   ],
+   "anchor": "middle"
+  },
+  {
+   "text": "Lung arteries|constricted",
+   "at": [
+    160,
+    124
+   ],
+   "anchor": "middle"
+  }
+ ],
+ "sources": [
+  "Illustrative worked example: a preductal-postductal difference of 10 points, the upper end of the 5 to 10 point criterion (Lakshminrusimha & Keszler, NeoReviews 2015)"
+ ]
+}

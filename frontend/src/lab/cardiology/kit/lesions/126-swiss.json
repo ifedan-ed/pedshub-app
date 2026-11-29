@@ -1,0 +1,89 @@
+{
+ "format": 1,
+ "name": "126-swiss",
+ "article": 126,
+ "title": "Multiple muscular VSDs",
+ "alt": "Schematic of a septum with several muscular ventricular septal defects (a Swiss cheese septum), with typical values. Three holes are drawn one below the other in the muscular septum. Together they behave as one large defect: systolic pressure is about 100 mmHg in both ventricles and both great arteries, blood crosses from left to right through every hole, and pulmonary artery saturation is raised to about 85%.",
+ "blood": {
+  "RV": "mixed",
+  "PA": "mixed"
+ },
+ "values": {
+  "SVC": {
+   "sat": 70,
+   "note": "Blood returning from the upper body, about 70% saturated after the tissues have taken their oxygen. A left-to-right shunt does not change it, because the body still receives fully saturated blood."
+  },
+  "IVC": {
+   "sat": 70,
+   "note": "Blood returning from the lower body, about 70% saturated, as in a normal circulation."
+  },
+  "RA": {
+   "sat": 70,
+   "note": "The right atrium is not on the path of the shunt. It receives only the normal venous return from the body, at 70%, and stays normal in size."
+  },
+  "PVs": {
+   "sat": 98,
+   "note": "Blood returning from the lungs is fully saturated. There is about twice the normal amount of it, because blood that crossed the septum has gone round the lungs again."
+  },
+  "LA": {
+   "sat": 98,
+   "note": "All the extra blood comes back through the pulmonary veins, so the left atrium receives far more than its normal inflow. It dilates and its pressure rises, which congests the lungs and makes the baby breathe fast."
+  },
+  "RV": {
+   "p": "100 syst",
+   "note": "The right ventricle contracts at the same pressure as the left, about 100 mmHg, four times its normal pressure. Shunted blood passes almost straight across and out to the pulmonary artery, so this ventricle thickens from the pressure but does not dilate much."
+  },
+  "PA": {
+   "sat": 85,
+   "p": "100 syst",
+   "note": "Oxygen-rich blood that crossed the septum joins the 70% venous blood, raising pulmonary artery saturation to about 85%: pulmonary flow is about twice systemic flow. The artery is at systemic pressure, which in time damages the small arteries of the lungs."
+  },
+  "LV": {
+   "sat": 98,
+   "p": "100 syst",
+   "note": "The left ventricle must accept and pump the whole of the increased return from the lungs to deliver a normal flow to the body. This is a volume load, so the ventricle dilates. Its blood is fully saturated."
+  },
+  "Ao": {
+   "sat": 98,
+   "p": "100 syst",
+   "note": "Aortic saturation is normal, because all the blood reaching the body has been through the lungs. The problem is too much blood flow through the lungs, not too little oxygen."
+  }
+ },
+ "features": [
+  {
+   "kind": "vsd",
+   "id": "v0",
+   "type": "muscular",
+   "size": "moderate",
+   "flow": "LR",
+   "y": 388,
+   "label": false,
+   "note": "One of several muscular defects; a septum with many holes is called a Swiss cheese septum. Together the holes behave as one large defect, and blood crosses from left to right through each of them."
+  },
+  {
+   "kind": "vsd",
+   "id": "v1",
+   "type": "muscular",
+   "size": "moderate",
+   "flow": "LR",
+   "y": 422,
+   "label": false,
+   "note": "A second muscular defect. Seen from the right ventricle these holes are hidden among the trabeculations (coarse muscle ridges) and are hard to find at operation, which is why multiple defects are difficult to close surgically."
+  },
+  {
+   "kind": "vsd",
+   "id": "v2",
+   "type": "muscular",
+   "size": "moderate",
+   "flow": "LR",
+   "y": 456,
+   "label": false,
+   "note": "A third muscular defect, towards the apex. Each hole is ringed by muscle that thickens as the heart grows, so over the following months some of these defects close or shrink."
+  }
+ ],
+ "sources": [
+  "Normal values: Fuhrman & Zimmerman's Pediatric Critical Care, 6th ed., Fig. 30.1",
+  "Nelson Textbook of Pediatrics, 22nd ed. (2024), ch. 475.6: a restrictive defect leaves right ventricular pressure normal; a nonrestrictive defect equalizes right and left ventricular pressure",
+  "Saturations: worked example (Qp:Qs 2.2)"
+ ]
+}

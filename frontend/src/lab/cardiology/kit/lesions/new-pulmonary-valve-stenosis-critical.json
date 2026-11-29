@@ -1,0 +1,97 @@
+{
+ "format": 1,
+ "name": "new-pulmonary-valve-stenosis-critical",
+ "title": "Critical pulmonary stenosis, duct open",
+ "alt": "Circulation diagram of critical pulmonary valve stenosis in a newborn on prostaglandin. The pulmonary valve has only a pinhole opening and the thick-walled right ventricle, at a pressure above that of the aorta, pushes only a trickle of blood through it. Most of the oxygen-poor blood returning from the body, saturation about 55%, crosses the foramen ovale from the right atrium to the left atrium, mixes there with oxygen-rich blood from the lungs at 98%, and the left ventricle pumps the mixture, about 80%, into the aorta. The lungs are filled mainly from the aorta through the ductus arteriosus. When the duct closes the lungs lose this supply and the baby becomes deeply blue. Values are typical.",
+ "caption": "Venous blood crosses the foramen ovale, right to left, and the lungs fill from the aorta through the duct. The baby is blue. Typical values on prostaglandin.",
+ "blood": {
+  "LA": "mixed",
+  "LV": "mixed",
+  "Ao": "mixed",
+  "PA": "mixed"
+ },
+ "values": {
+  "SVC": {
+   "sat": 55,
+   "note": "Venous blood is more desaturated than normal because the arterial blood it came from was only about 80% saturated."
+  },
+  "IVC": {
+   "sat": 55,
+   "note": "Venous blood from the lower body, at the same low saturation as the superior vena cava. Most of it will cross the foramen ovale without passing through the lungs."
+  },
+  "RV": {
+   "sat": 55,
+   "p": "90/10",
+   "note": "Behind a pinhole valve the right ventricle generates a pressure at or above the aorta's, yet moves very little blood forward. Its thick, stiff wall also resists filling, which is why blood leaves the right atrium through the foramen ovale instead."
+  },
+  "PVs": {
+   "sat": 98,
+   "note": "Blood leaving the lungs is fully saturated; the lungs are normal."
+  },
+  "LV": {
+   "sat": 80,
+   "note": "The left ventricle receives the lung's return and most of the body's venous return mixed together, and pumps for both circulations."
+  },
+  "Ao": {
+   "sat": 80,
+   "p": "65/40",
+   "note": "A mixture of venous blood (55%) and blood from the lungs (98%). The more blood reaches the lungs through the duct, the higher this number; it falls as the duct closes."
+  },
+  "PA": {
+   "sat": 80,
+   "note": "The pulmonary arteries are filled mainly from the aorta through the duct, so they carry nearly aortic blood, with a little venous blood added through the pinhole."
+  },
+  "RA": {
+   "sat": 55,
+   "note": "Body venous return; most of it leaves through the foramen ovale because the stiff right ventricle fills poorly."
+  }
+ },
+ "features": [
+  {
+   "kind": "stenosis",
+   "id": "ps",
+   "at": "pulmonary",
+   "note": "Critical stenosis: the leaflets are fused into a dome with a pinhole. So little blood crosses it that the murmur may be soft, and the gradient understates the severity."
+  },
+  {
+   "kind": "hypertrophy",
+   "id": "rvh",
+   "of": "RV",
+   "by": 12,
+   "note": "The right ventricle is thick-walled and its cavity is often small. It has three well-formed parts in most babies, which separates critical stenosis from the small ventricles of pulmonary atresia with intact septum."
+  },
+  {
+   "kind": "asd",
+   "id": "pfo",
+   "type": "pfo",
+   "size": "moderate",
+   "flow": "RL",
+   "blood": "venous",
+   "label": "PFO",
+   "note": "Foramen ovale. The stiff right ventricle fills poorly, right atrial pressure exceeds left, and venous blood crosses to the left atrium. This is where the cyanosis comes from."
+  },
+  {
+   "kind": "pda",
+   "id": "duct",
+   "size": "moderate",
+   "flow": "LR",
+   "label": "Duct",
+   "note": "The ductus arteriosus carries blood from the aorta into the pulmonary arteries and is the main supply of the lungs. Prostaglandin E1 holds it open until the valve has been dilated."
+  }
+ ],
+ "notes": [
+  {
+   "text": "Pinhole valve",
+   "at": [
+    148,
+    452
+   ],
+   "anchor": "middle",
+   "on_blood": true
+  }
+ ],
+ "sources": [
+  "Typical values chosen to illustrate and to agree with the pulmonary atresia with intact septum figure (aorta about 80% on prostaglandin). Nelson 22e chap. 476.1 (RV pressure may exceed systemic; right-to-left shunt at the foramen ovale); Aggarwal 2024 (neonatal critical PS: mean gradient 84 mmHg before valvuloplasty)."
+ ],
+ "article": 683
+}

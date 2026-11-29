@@ -1,0 +1,104 @@
+{
+ "format": 1,
+ "name": "126-debanded",
+ "article": 126,
+ "title": "Band removed, defects closed",
+ "alt": "Schematic of the heart after the second operation for multiple muscular ventricular septal defects, with normal values. The defects have been closed, here one with a patch and two with devices, the band has been removed and the main pulmonary artery repaired where it was narrowed. Pressures and saturations are normal: right ventricle 25/3 and pulmonary artery 25/10 mmHg with 70% saturation, left ventricle and aorta 100 mmHg with 98% saturation.",
+ "values": {
+  "SVC": {
+   "sat": 70,
+   "note": "Blood returning from the upper body, about 70% saturated after the tissues have taken their oxygen."
+  },
+  "IVC": {
+   "sat": 70,
+   "note": "Blood returning from the lower body, about 70% saturated, as in a normal circulation."
+  },
+  "RA": {
+   "sat": 70,
+   "p": "m 3",
+   "note": "The right atrium receives the venous return from the body at 70%. Its mean pressure (m) is normal; it was never on the path of the shunt."
+  },
+  "PVs": {
+   "sat": 98,
+   "note": "Blood returning from the lungs is fully saturated, and now in normal amount: pulmonary flow equals systemic flow."
+  },
+  "LA": {
+   "sat": 98,
+   "p": "m 8",
+   "note": "With no shunt the left atrium receives a normal return from the lungs, so its mean pressure (m) is normal and it returns towards normal size over the following months."
+  },
+  "RV": {
+   "sat": 70,
+   "p": "25/3",
+   "note": "The right ventricle worked at systemic pressure for as long as the band was in place and thickened. With the defects closed it returns to normal pressure and carries venous blood only."
+  },
+  "PA": {
+   "sat": 70,
+   "p": "25/10",
+   "note": "With the band removed and the artery repaired where it was narrowed, pulmonary artery pressure is normal. No oxygen-rich blood crosses the septum, so its saturation equals the venous 70%."
+  },
+  "LV": {
+   "sat": 98,
+   "p": "100/8",
+   "note": "The left ventricle is relieved of its volume load: it pumps only what the body needs, at about 100 mmHg, and none of it crosses the septum."
+  },
+  "Ao": {
+   "sat": 98,
+   "p": "100/60",
+   "note": "The aorta carries fully saturated blood at normal pressure, as it did before closure. Saturation was never the problem; the excess flow to the lungs was."
+  }
+ },
+ "features": [
+  {
+   "kind": "vsd",
+   "id": "v0",
+   "type": "muscular",
+   "size": "moderate",
+   "closure": "patch",
+   "y": 388,
+   "label": false,
+   "note": "This defect has been closed with a patch at the second operation. With every hole closed no blood crosses the septum, and pulmonary flow equals systemic flow."
+  },
+  {
+   "kind": "vsd",
+   "id": "v1",
+   "type": "muscular",
+   "size": "moderate",
+   "closure": "device",
+   "y": 422,
+   "label": false,
+   "note": "This defect has been closed with a device: two discs joined by a short waist that sits in the hole. Muscular defects suit a device because they have a rim of muscle all round and lie away from the valves and the conduction tissue."
+  },
+  {
+   "kind": "vsd",
+   "id": "v2",
+   "type": "muscular",
+   "size": "moderate",
+   "closure": "device",
+   "y": 456,
+   "label": false,
+   "note": "A second device. After months with a band some defects have closed or shrunk, and those that remain are easier to close in a larger heart."
+  },
+  {
+   "kind": "suture",
+   "at": [
+    165,
+    197
+   ]
+  }
+ ],
+ "notes": [
+  {
+   "text": "Repair",
+   "at": [
+    182,
+    201
+   ],
+   "anchor": "start",
+   "bold": true
+  }
+ ],
+ "sources": [
+  "Normal values: Fuhrman & Zimmerman's Pediatric Critical Care, 6th ed., Fig. 30.1"
+ ]
+}

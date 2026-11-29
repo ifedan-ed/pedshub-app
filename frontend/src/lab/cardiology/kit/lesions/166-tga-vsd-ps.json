@@ -1,0 +1,50 @@
+{
+ "format": 1,
+ "name": "166-tga-vsd-ps",
+ "article": 166,
+ "title": "Transposition with VSD and pulmonary stenosis",
+ "alt": "Schematic of transposition with a large ventricular septal defect and a narrow pulmonary outlet. The aorta rises from the right ventricle and the pulmonary artery from the left ventricle, but the outlet to the pulmonary artery is narrowed under and at the valve, so little blood reaches the lungs. Blood crosses the large septal defect in both directions, so both ventricles and both great arteries carry mixed blood; with little lung flow there is little oxygen-rich blood to share, and the aortic blood is poorly saturated. A small foramen ovale also allows some exchange. No saturations are printed.",
+ "blood": {
+  "Ao": "mixed",
+  "PA": "mixed",
+  "RV": "mixed",
+  "LV": "mixed"
+ },
+ "features": [
+  {
+   "kind": "tga",
+   "id": "transposition",
+   "note": "Transposition: the aorta rises from the right ventricle and the pulmonary artery from the left, so body and lungs form two loops in parallel. Here the loops exchange blood mainly through the ventricular septal defect."
+  },
+  {
+   "kind": "vsd",
+   "id": "vsd",
+   "type": "outlet",
+   "size": "large",
+   "flow": "both",
+   "note": "A large ventricular septal defect, a hole in the wall between the ventricles, lets blood cross both ways and so mixes the two circuits. It is also the surgeon's route: in the Rastelli operation the left ventricle is tunneled through this defect to the aorta."
+  },
+  {
+   "kind": "stenosis",
+   "id": "ps",
+   "at": "pulmonary",
+   "note": "Pulmonary stenosis: the outlet from the left ventricle to the lungs is narrowed under and at the valve. It protects the lungs from high flow and pressure, so there is no heart failure, but with little lung flow there is little oxygen-rich blood to share and the baby is blue."
+  },
+  {
+   "kind": "hypoplasia",
+   "id": "small-pa",
+   "of": "PA",
+   "factor": 0.75,
+   "note": "The pulmonary arteries are drawn small because the narrow outlet lets little blood through them. An arterial switch would not help here: this narrow valve would become the aortic valve and obstruct the left ventricle's outlet to the body."
+  },
+  {
+   "kind": "asd",
+   "id": "asd",
+   "type": "pfo",
+   "size": "small",
+   "flow": "both",
+   "note": "The foramen ovale, the flap-covered opening in the atrial septum, lets a little blood pass both ways between the atria. It adds to the exchange, but in this heart most of the mixing takes place at the ventricular septal defect."
+  }
+ ],
+ "caption": "The narrow pulmonary outlet limits flow to the lungs; left ventricular blood crosses the septal defect to the aorta."
+}

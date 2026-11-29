@@ -1,0 +1,116 @@
+{
+ "format": 1,
+ "name": "253-fetal",
+ "article": 253,
+ "title": "Hypoplastic left heart syndrome before birth",
+ "alt": "Schematic of the fetal circulation in hypoplastic left heart syndrome with mitral and aortic atresia. Oxygenated blood from the placenta returns through the umbilical vein and ductus venosus to the right atrium. The left ventricle is tiny and has no inlet or outlet, so the small amount of blood returning from the lungs to the left atrium crosses the foramen ovale from left to right, the reverse of normal. The right ventricle pumps all the blood into the pulmonary trunk; most of it passes through the ductus arteriosus to the aorta, where part flows down to the body and placenta and part flows backwards round the arch to the head, arms and, through the thread-like ascending aorta, the coronary arteries. No saturations are printed.",
+ "blood": {
+  "SVC": "venous",
+  "RA": "mixed",
+  "RV": "mixed",
+  "PA": "mixed",
+  "PVs": "venous",
+  "LA": "venous",
+  "LV": "venous",
+  "Ao": "mixed",
+  "IVC": "mixed",
+  "IVC_low": "venous",
+  "UV": "arterial",
+  "DV": "arterial",
+  "UA": "mixed"
+ },
+ "labels": {
+  "IVC_low": {
+   "name": "Low IVC"
+  },
+  "UV": {
+   "name": "Umbilical vein"
+  },
+  "UA": {
+   "name": "Umbilical arteries"
+  },
+  "DV": {
+   "name": "Ductus venosus"
+  },
+  "DAo": {
+   "hide": true
+  }
+ },
+ "features": [
+  {
+   "kind": "fetal",
+   "id": "placenta",
+   "note": "Before birth the placenta, not the lungs, adds oxygen to the blood. Blood from the placenta and the body all returns to the right atrium, so every organ receives the same placental mixture and the fetus is not short of oxygen."
+  },
+  {
+   "kind": "asd",
+   "id": "foramen-ovale",
+   "type": "fo",
+   "size": "moderate",
+   "flow": "LR",
+   "blood": "venous",
+   "note": "Left to right, the reverse of normal: the only way out of the left atrium."
+  },
+  {
+   "kind": "pda",
+   "id": "ductus-arteriosus",
+   "flow": "RL",
+   "size": "large",
+   "blood": "mixed",
+   "label": "DA",
+   "note": "The ductus arteriosus is a wide fetal vessel joining the pulmonary artery to the aorta. The right ventricle supplies the whole body through it, which is why one ventricle is enough before birth."
+  },
+  {
+   "kind": "hypoplasia",
+   "id": "small-rpa",
+   "of": "RPA",
+   "factor": 0.6,
+   "note": "The right pulmonary artery carries little blood before birth. The lungs are filled with fluid and their arteries are tightly constricted, so their resistance is high and most blood takes the ductus instead."
+  },
+  {
+   "kind": "hypoplasia",
+   "id": "small-lpa",
+   "of": "LPA",
+   "factor": 0.6,
+   "note": "The left pulmonary artery carries little blood before birth. The lungs are filled with fluid and their arteries are tightly constricted, so their resistance is high and most blood takes the ductus instead."
+  },
+  {
+   "kind": "hypoplasia",
+   "id": "small-aao",
+   "of": "AAo",
+   "factor": 0.33,
+   "note": "The ascending aorta is a thread, often only 1 to 3 mm across, because no blood has ever flowed forwards through it. Its only task is to carry blood backwards to the coronary arteries, which arise from its root."
+  },
+  {
+   "kind": "arrow",
+   "id": "retrograde-arch",
+   "at": [
+    262,
+    79
+   ],
+   "angle": 180
+  },
+  {
+   "kind": "atresia",
+   "id": "mitral-atresia",
+   "at": "mitral",
+   "note": "Mitral atresia: the inlet valve of the left ventricle never formed an opening. No blood enters the left ventricle, so blood returning from the lungs can leave the left atrium only by crossing the atrial septum."
+  },
+  {
+   "kind": "atresia",
+   "id": "aortic-atresia",
+   "at": "aortic",
+   "note": "Aortic atresia: the outlet valve of the left ventricle never formed an opening, so nothing is pumped forwards into the aorta. The right ventricle has to supply the body, and the coronary arteries are filled by blood running backwards down the native ascending aorta."
+  },
+  {
+   "kind": "hypoplasia",
+   "id": "small-lv",
+   "of": "LV",
+   "factor": 0.45,
+   "note": "Hypoplasia means too small. With no way in and no way out, the left ventricle carried no blood in fetal life and did not grow (no flow, no grow). It is a slit in the back wall of the heart and takes no part in the circulation."
+  }
+ ],
+ "sources": [
+  "Flow pattern: Rudolph, Congenital Diseases of the Heart, 3rd ed.; Feinstein et al., JACC 2012. No numbers printed."
+ ]
+}

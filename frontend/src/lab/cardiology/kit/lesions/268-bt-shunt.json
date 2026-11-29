@@ -1,0 +1,69 @@
+{
+ "format": 1,
+ "name": "268-bt-shunt",
+ "article": 268,
+ "extends": "268-severe",
+ "title": "Modified Blalock-Taussig-Thomas shunt",
+ "alt": "Schematic of tetralogy of Fallot with severe obstruction after a modified Blalock-Taussig-Thomas shunt. A tube of synthetic graft joins the artery to the right arm, a branch of the aorta, to the right pulmonary artery. Mixed blood from the aorta flows through the tube to both lungs, adding to the small flow that still passes the narrowed outflow, and aortic saturation rises to a typical 75 to 85%. The heart itself is unchanged: the ventricular septal defect and the narrowing remain.",
+ "blood": {
+  "RPA": "mixed",
+  "LPA": "mixed"
+ },
+ "values": {
+  "SVC": {
+   "sat": "",
+   "p": ""
+  },
+  "RA": {
+   "sat": "",
+   "p": ""
+  },
+  "RV": {
+   "sat": "",
+   "p": "100/6",
+   "note": "The shunt leaves the heart itself untouched. The hole is still open, so the right ventricle still pumps at the same systolic pressure as the left."
+  },
+  "PA": {
+   "sat": "",
+   "p": ""
+  },
+  "Ao": {
+   "sat": "75–85%",
+   "p": "",
+   "note": "More blood now reaches the lungs and comes back oxygenated, so the mixture in the aorta rises to a target of 75 to 85%. It should not be higher: above 90% means too much of the heart's output is going to the lungs and too little to the body."
+  },
+  "LV": {
+   "sat": 98,
+   "p": "100/8",
+   "note": "The left ventricle receives fully saturated blood returning from the lungs, now including the blood that went through the shunt. It pumps the body's flow plus the shunt's, which is a volume load."
+  }
+ },
+ "features": [
+  {
+   "kind": "bt_shunt",
+   "id": "bt",
+   "blood": "mixed",
+   "note": "Modified Blalock-Taussig-Thomas shunt: a tube of synthetic graft between a branch of the aorta and the right pulmonary artery. It sends the aorta's mixed blood to both lungs for a second pass. It stays open in diastole, so blood also drains from the aorta between beats (diastolic run-off)."
+  },
+  {
+   "kind": "flow",
+   "id": "rpa-flow",
+   "of": "RPA",
+   "arrows": [
+    [
+     56,
+     160,
+     180
+    ],
+    [
+     142,
+     160,
+     0
+    ]
+   ]
+  }
+ ],
+ "sources": [
+  "Target arterial saturation after a modified Blalock-Taussig-Thomas shunt 75-85% (Ruiz Perez, Front Pediatr 2026;14, doi 10.3389/fped.2026.1767112; Hammett & Griksaitis, Front Pediatr 2023;11:1104533 give 75-80% at Qp:Qs 1-1.5)."
+ ]
+}

@@ -1,0 +1,45 @@
+{
+ "format": 1,
+ "name": "new-ebstein-anomaly-child",
+ "title": "Ebstein anomaly, older child",
+ "alt": "Schematic of Ebstein anomaly in an older child. The tricuspid valve opens low in the right ventricle and leaks, so the part of the ventricle above it works as part of a large right atrium. The small right ventricle below still pumps blood forward to the pulmonary artery and lungs. Some oxygen-poor blood crosses an atrial septal defect from the right atrium to the left atrium and mixes with oxygen-rich blood from the lungs, so the left ventricle and aorta carry mixed blood, about 85% saturated in this typical example; pulmonary venous blood is 98% saturated.",
+ "caption": "The valve opens low and leaks. The small right ventricle still feeds the lungs, but part of the venous return crosses the atrial septum, so aortic saturation is a little low (typical values).",
+ "blood": {
+  "LA": "mixed",
+  "LV": "mixed",
+  "Ao": "mixed"
+ },
+ "values": {
+  "Ao": {
+   "sat": 85,
+   "note": "A mixture of fully saturated blood from the lungs and the venous blood that crossed the atrial septum. The larger the share of venous return that bypasses the lungs, the lower this number, which is why it falls on exertion."
+  },
+  "PVs": {
+   "sat": 98,
+   "note": "Blood leaving the lungs is fully saturated; the lungs themselves are normal. The child is blue only because part of the venous blood never reaches them."
+  }
+ },
+ "features": [
+  {
+   "kind": "ebstein",
+   "id": "ebstein",
+   "label": "Atrialized RV",
+   "note": "Two leaflets of the tricuspid valve never peeled away from the ventricular wall, so the valve opens low in the ventricle and leaks. The part of the ventricle above it (the atrialized right ventricle) fills and empties with the atrium, leaving only a small chamber below to pump."
+  },
+  {
+   "kind": "asd",
+   "id": "asd",
+   "type": "secundum",
+   "size": "moderate",
+   "flow": "RL",
+   "blood": "venous",
+   "label": "ASD",
+   "note": "An atrial septal defect, an opening in the wall between the atria. The overfilled right atrium runs at a higher pressure than the left, so oxygen-poor blood crosses here. That causes the cyanosis, and it also keeps the left ventricle filled when the right ventricle cannot carry the whole output."
+  }
+ ],
+ "sources": [
+  "Aortic saturation 85% with right-to-left atrial shunt: Nelson Textbook of Pediatrics 22e, Fig. 479.11",
+  "Pulmonary venous saturation 98%: Fuhrman & Zimmerman Fig. 30.1"
+ ],
+ "article": 678
+}

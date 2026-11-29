@@ -1,0 +1,64 @@
+{
+ "format": 1,
+ "name": "126-patch",
+ "article": 126,
+ "title": "After patch closure",
+ "alt": "Schematic of the heart after surgical patch closure of a ventricular septal defect, with normal values. A patch sewn over the hole separates the ventricles again. Right ventricular and pulmonary artery pressure have fallen to normal (25/3 and 25/10 mmHg), pulmonary artery saturation equals venous saturation (70%) because no oxygen-rich blood crosses, and the left ventricle and aorta are at 100 mmHg with 98% saturation.",
+ "values": {
+  "SVC": {
+   "sat": 70,
+   "note": "Blood returning from the upper body, about 70% saturated after the tissues have taken their oxygen."
+  },
+  "IVC": {
+   "sat": 70,
+   "note": "Blood returning from the lower body, about 70% saturated, as in a normal circulation."
+  },
+  "RA": {
+   "sat": 70,
+   "p": "m 3",
+   "note": "The right atrium receives the venous return from the body at 70%. Its mean pressure (m) is normal; it was never on the path of the shunt."
+  },
+  "PVs": {
+   "sat": 98,
+   "note": "Blood returning from the lungs is fully saturated, and now in normal amount: pulmonary flow equals systemic flow."
+  },
+  "LA": {
+   "sat": 98,
+   "p": "m 8",
+   "note": "With no shunt the left atrium receives a normal return from the lungs, so its mean pressure (m) is normal and it returns towards normal size over the following months."
+  },
+  "RV": {
+   "sat": 70,
+   "p": "25/3",
+   "note": "With the patch in place the ventricles are separate again. The right ventricle carries venous blood only and its pressure falls to normal, about 25 mmHg in systole."
+  },
+  "PA": {
+   "sat": 70,
+   "p": "25/10",
+   "note": "No oxygen-rich blood crosses the septum any more, so pulmonary artery saturation equals the venous 70%. Pressure falls to normal if the lung arteries are healthy, which they are when a large defect is closed in the first months of life."
+  },
+  "LV": {
+   "sat": 98,
+   "p": "100/8",
+   "note": "The left ventricle is relieved of its volume load: it pumps only what the body needs, at about 100 mmHg, and none of it crosses the septum."
+  },
+  "Ao": {
+   "sat": 98,
+   "p": "100/60",
+   "note": "The aorta carries fully saturated blood at normal pressure, as it did before closure. Saturation was never the problem; the excess flow to the lungs was."
+  }
+ },
+ "features": [
+  {
+   "kind": "vsd",
+   "id": "vsd",
+   "size": "large",
+   "closure": "patch",
+   "label": "Patch",
+   "note": "A patch of synthetic cloth or of the child's own pericardium, sewn to the rim of the defect on its right ventricular side. Stitches are kept clear of the bundle of His (the cable that carries each heartbeat's signal to the ventricles), because catching it causes complete heart block."
+  }
+ ],
+ "sources": [
+  "Normal values: Fuhrman & Zimmerman's Pediatric Critical Care, 6th ed., Fig. 30.1"
+ ]
+}

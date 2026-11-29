@@ -1,0 +1,31 @@
+{
+ "format": 1,
+ "name": "419-tga-septostomy",
+ "article": 419,
+ "title": "Transposition after balloon atrial septostomy",
+ "alt": "Schematic of transposition of the great arteries after balloon atrial septostomy. The aorta arises from the right ventricle and the pulmonary artery from the left, so oxygen-poor blood returns to the body and oxygen-rich blood returns to the lungs. The balloon has torn a large opening in the atrial septum, through which blood crosses in both directions, so some oxygen-rich blood reaches the right heart and the aorta.",
+ "blood": {
+  "Ao": "mixed",
+  "PA": "mixed",
+  "RA": "mixed",
+  "RV": "mixed",
+  "LA": "mixed",
+  "LV": "mixed"
+ },
+ "features": [
+  {
+   "kind": "tga",
+   "id": "tga",
+   "note": "Transposition: the aorta arises from the right ventricle and the pulmonary artery from the left, so the body and the lungs are two closed loops side by side. The baby lives on whatever blood crosses between them."
+  },
+  {
+   "kind": "asd",
+   "id": "septostomy",
+   "size": "large",
+   "created": "septostomy",
+   "flow": "both",
+   "label": false,
+   "note": "Balloon atrial septostomy: a balloon is pulled back sharply through the foramen ovale, tearing its thin flap and turning a flap valve into a hole. Blood can then cross in both directions, and the aortic saturation rises within minutes."
+  }
+ ]
+}

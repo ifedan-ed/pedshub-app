@@ -1,0 +1,56 @@
+{
+ "format": 1,
+ "name": "new-pulmonary-valve-stenosis-severe",
+ "extends": "normal",
+ "title": "Severe pulmonary valve stenosis",
+ "alt": "Circulation diagram of a child with severe pulmonary valve stenosis. The pulmonary valve is narrowed. To push a normal output through it the right ventricle generates about 95 mmHg in systole, close to the 100 mmHg of the left ventricle, while the pulmonary artery beyond the valve receives only about 20 mmHg: a gradient of about 75 mmHg. The right ventricular wall is thick, and the right atrial pressure is slightly raised to about 6 mmHg because the thick ventricle is stiff. There is no hole between the two sides, so oxygen-poor blood (70%) goes only to the lungs and all blood reaching the body is fully saturated (98%). The left heart is normal. Values are typical.",
+ "caption": "Severe stenosis: the right ventricle generates about 95 mmHg to deliver 20 mmHg beyond the valve, and its wall thickens. The child stays pink. Typical values.",
+ "values": {
+  "RV": {
+   "sat": 70,
+   "p": "95/8",
+   "note": "The lungs still need about 20 mmHg beyond the valve and the valve costs about 75, so the right ventricle must generate about 95 mmHg on every beat, close to the left ventricle's pressure. Its thick wall is stiff and needs a higher pressure to fill, so the second figure is raised to 8."
+  },
+  "PA": {
+   "sat": 70,
+   "p": "20/10",
+   "note": "Beyond the valve the pressure is normal or a little low: the lung's vessels are healthy and offer little resistance. The difference between the two systolic pressures, 95 and 20, is the peak-to-peak gradient."
+  },
+  "RA": {
+   "sat": 70,
+   "p": "m 6",
+   "note": "A thick right ventricle is stiff, so the right atrium must contract harder to fill it and its pressure rises. If the foramen ovale is still open, this is the pressure that can push venous blood across to the left atrium."
+  }
+ },
+ "features": [
+  {
+   "kind": "stenosis",
+   "id": "ps",
+   "at": "pulmonary",
+   "note": "The pulmonary valve opening is too small: the leaflets are fused along their edges into a dome with a hole at the top. The same volume of blood must cross it faster, and that speed is paid for in pressure, here about 75 mmHg."
+  },
+  {
+   "kind": "hypertrophy",
+   "id": "rvh",
+   "of": "RV",
+   "by": 9,
+   "note": "The wall thickens so that the high pressure is shared by more muscle. It works for years, but a thick wall is stiff, and thick muscle in the funnel below the valve can itself narrow the way out."
+  },
+  {
+   "kind": "note",
+   "id": "thick",
+   "text": "Thick wall",
+   "at": [
+    148,
+    452
+   ],
+   "anchor": "middle",
+   "on_blood": true
+  }
+ ],
+ "notes": [],
+ "sources": [
+  "Typical values chosen to illustrate. Nelson Textbook of Pediatrics 22e, chap. 476.1: pulmonary artery pressure beyond the valve normal or low; severe = RV-PA gradient above 60 mmHg or RV pressure above systemic. VACA registry (Stanger 1990): mean gradient 71 mmHg before and 28 mmHg after balloon valvuloplasty. Normal values as in normal.json."
+ ],
+ "article": 683
+}

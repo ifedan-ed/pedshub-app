@@ -1,0 +1,69 @@
+{
+ "format": 1,
+ "name": "new-single-ventricle-and-fontan-circulation-kawashima",
+ "article": 676,
+ "title": "Kawashima operation",
+ "alt": "Schematic of a single-ventricle heart with left isomerism after the Kawashima operation; the saturation shown is typical. The superior vena cava, which also carries the lower body's blood because the azygos vein joins it, has been cut from the atrium and sewn to the right pulmonary artery, and the pulmonary trunk is closed. All systemic venous blood except that of the liver therefore flows to both lungs without being pumped. The hepatic veins still drain oxygen-poor blood from the liver into the atrium, where it mixes with oxygen-rich blood from the pulmonary veins, and the ventricles pump the mixture to the aorta at a saturation of about 85 to 90%.",
+ "blood": {
+  "RA": "mixed",
+  "LA": "mixed",
+  "RV": "mixed",
+  "LV": "mixed",
+  "Ao": "mixed",
+  "PA": "venous"
+ },
+ "labels": {
+  "PA": {
+   "hide": true
+  },
+  "RA": {
+   "name": "Atrium"
+  },
+  "LA": {
+   "name": "Atrium"
+  }
+ },
+ "values": {
+  "Ao": {
+   "sat": "85–90%",
+   "note": "Only blood from the liver and the heart's own veins still bypasses the lungs, a minor part of the venous return, so the saturation is well above that of an ordinary Glenn. A steady fall over months points to pulmonary arteriovenous malformations, which carry blood past the capillaries."
+  }
+ },
+ "features": [
+  {
+   "kind": "azygos_continuation",
+   "id": "azygos",
+   "note": "Azygos continuation: in left atrial isomerism (a form of heterotaxy) the inferior vena cava is often interrupted below the liver. Blood from the lower body climbs the azygos vein to join the superior vena cava, and only the liver's veins enter the atrium directly."
+  },
+  {
+   "kind": "asd",
+   "id": "common-atrium",
+   "size": "large",
+   "flow": "both",
+   "label": false,
+   "note": "Common atrium: the wall between the atria is largely missing. Oxygen-poor blood from the hepatic veins and oxygen-rich blood from the pulmonary veins mix freely here before passing to the ventricles."
+  },
+  {
+   "kind": "avsd",
+   "id": "common-valve",
+   "flow": "both",
+   "label": "Common valve",
+   "note": "Common atrioventricular valve: one valve serves both ventricles in place of separate tricuspid and mitral valves, as in an atrioventricular septal defect. When the ventricles cannot be separated for a two-ventricle repair, the heart is taken along the single-ventricle route."
+  },
+  {
+   "kind": "divide",
+   "id": "pa-divided",
+   "of": "MPA",
+   "note": "The pulmonary trunk has been closed (drawn dashed), so the heart sends no blood to the lungs. The lungs receive only venous blood through the Kawashima connection, and the heart pumps only the body's flow."
+  },
+  {
+   "kind": "glenn",
+   "id": "kawashima",
+   "label": "Kawashima",
+   "note": "Kawashima operation: a Glenn made with the azygos vein left open, so the superior vena cava carries upper and lower body blood to both lungs in one step. Liver blood still bypasses the lungs, and without it pulmonary arteriovenous malformations (direct artery-to-vein channels) form."
+  }
+ ],
+ "sources": [
+  "Mean SpO2 85.1 +/- 6% between Kawashima and completion: Kutty S et al., Ann Thorac Surg 2010;90:1609-13; median 89% (85-92%) early after: McElhinney DB et al., Ann Thorac Surg 2005;80:1597-603"
+ ]
+}

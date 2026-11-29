@@ -1,0 +1,90 @@
+{
+ "format": 1,
+ "name": "196-partial",
+ "article": 196,
+ "title": "Partial AVSD (primum ASD)",
+ "alt": "Schematic of a partial atrioventricular septal defect with typical illustrative values. There is a hole low in the atrial septum, just above the valves (a primum atrial septal defect); the ventricular septum is closed. Oxygen-rich blood (98%) crosses from the left atrium to the right atrium and mixes with oxygen-poor blood from the body (70%), so the right atrium, right ventricle and pulmonary artery carry blood about 84% saturated, twice the normal flow, at normal pressure (25/10 mmHg in the pulmonary artery). A note marks the cleft in the left atrioventricular valve, through which blood leaks back from the left ventricle to the left atrium. The aorta is fully saturated.",
+ "blood": {
+  "RA": "mixed",
+  "RV": "mixed",
+  "PA": "mixed"
+ },
+ "values": {
+  "SVC": {
+   "sat": 70,
+   "note": "Blood returning from the upper body has given up oxygen to the tissues, so it comes back about 70% saturated."
+  },
+  "IVC": {
+   "sat": 70,
+   "note": "Blood returning from the lower body, about 70% saturated after the tissues have taken their oxygen."
+  },
+  "RA": {
+   "sat": 84,
+   "note": "Oxygen-rich blood crosses the primum defect from the left atrium, because the right ventricle fills more easily than the left. Mixed with venous blood it gives about 84%."
+  },
+  "RV": {
+   "sat": 84,
+   "p": "25/3",
+   "note": "The ventricular septum is closed, so the right ventricle works at normal pressure. It carries extra volume, not extra pressure."
+  },
+  "PA": {
+   "sat": 84,
+   "p": "25/10",
+   "note": "The lungs receive about twice the normal flow, but at normal pressure, and they tolerate that for decades. This is why a partial defect is repaired electively and not in early infancy."
+  },
+  "PVs": {
+   "sat": 98,
+   "note": "Blood leaving the lungs is fully oxygenated; more of it returns than normal because lung flow is about doubled."
+  },
+  "LA": {
+   "sat": 98,
+   "note": "Left atrial blood is fully oxygenated. Part of it crosses the primum defect, and blood leaking back through the cleft in the left valve also arrives here (cleft: the join between two leaflets, with nothing beneath it to hold its edges together)."
+  },
+  "LV": {
+   "sat": 98,
+   "p": "100/8",
+   "note": "The left ventricle is separated from the right, so it pumps only to the aorta at normal pressure. If the cleft in the left valve leaks heavily it is volume loaded as well, and the child can be in heart failure in infancy despite having no ventricular hole."
+  },
+  "Ao": {
+   "sat": 98,
+   "p": "100/60",
+   "note": "Blood crosses only from left to right at atrial level, so the aorta is fully saturated and its pressure is normal."
+  }
+ },
+ "features": [
+  {
+   "kind": "asd",
+   "id": "primum",
+   "type": "primum",
+   "size": "large",
+   "flow": "LR",
+   "label": false,
+   "note": "Primum atrial septal defect: a hole low in the atrial septum, just above the valves. The ventricular part of the hole is sealed, because the valve leaflets are stuck down to the crest of the ventricular septum, so blood can cross only here."
+  }
+ ],
+ "notes": [
+  {
+   "text": "Primum ASD",
+   "at": [
+    252,
+    334
+   ],
+   "anchor": "start",
+   "on_blood": true
+  },
+  {
+   "text": "Cleft valve|leaks back",
+   "at": [
+    262,
+    372
+   ],
+   "anchor": "middle",
+   "on_blood": true
+  }
+ ],
+ "sources": [
+  "Normal venous and arterial saturations and left-sided pressures: Fuhrman & Zimmerman's Pediatric Critical Care, 6th ed., Fig. 30.1 (kit normal set)",
+  "Normal or only mildly raised pulmonary artery pressure in ostium primum defects: Nelson 22e ch. 475.5",
+  "Saturations illustrative: Qp:Qs = (98-70)/(98-84) = 2; atrial defects have Qp:Qs 1.5 to 4 (CURRENT Pediatrics 24e)"
+ ]
+}

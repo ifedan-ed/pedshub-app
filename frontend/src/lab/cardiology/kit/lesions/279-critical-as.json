@@ -1,0 +1,66 @@
+{
+ "format": 1,
+ "name": "279-critical-as",
+ "article": 279,
+ "title": "Critical aortic stenosis in a newborn",
+ "alt": "Schematic of critical aortic valve stenosis in a newborn while the ductus arteriosus is open. The aortic valve is severely narrowed and the failing left ventricle pushes only a little blood through it. Pressure backs up into the left atrium, and oxygen-rich blood crosses the foramen ovale (PFO) from left atrium to right atrium. The right ventricle pumps this mixture into the pulmonary artery; part goes to the lungs and part passes through the duct into the aorta. From the duct, blood runs down the descending aorta to the lower body and also backwards round the arch to the head and arms. When the duct closes the body loses this supply.",
+ "blood": {
+  "RA": "mixed",
+  "RV": "mixed",
+  "PA": "mixed",
+  "DAo": "mixed",
+  "arch": "mixed"
+ },
+ "features": [
+  {
+   "kind": "stenosis",
+   "id": "as",
+   "at": "aortic",
+   "note": "Critical stenosis: the valve is so narrow that the left ventricle cannot supply the body by itself. So little blood crosses it that the murmur may be faint and the measured gradient low, so the gradient is no guide to severity in a newborn."
+  },
+  {
+   "kind": "asd",
+   "id": "pfo",
+   "type": "pfo",
+   "flow": "LR",
+   "blood": "arterial",
+   "label": "PFO",
+   "note": "Foramen ovale: the flap-like opening between the atria. High left atrial pressure behind the failing ventricle stretches it open, and oxygen-rich blood crosses from left atrium to right, the reverse of its direction before birth."
+  },
+  {
+   "kind": "pda",
+   "id": "duct",
+   "flow": "RL",
+   "size": "large",
+   "label": "Duct",
+   "note": "The ductus arteriosus carries the right ventricle's mixed blood into the aorta, down to the lower body and backwards round the arch to the head and arms. When it closes the body loses this supply and the baby goes into shock; prostaglandin E1 holds it open."
+  },
+  {
+   "kind": "flow",
+   "of": "arch",
+   "arrows": [
+    [
+     266,
+     79,
+     180
+    ],
+    [
+     335,
+     79,
+     0
+    ]
+   ]
+  }
+ ],
+ "notes": [
+  {
+   "text": "Failing ventricle",
+   "at": [
+    268,
+    452
+   ],
+   "anchor": "middle",
+   "on_blood": true
+  }
+ ]
+}

@@ -1,0 +1,79 @@
+{
+ "format": 1,
+ "name": "new-ebstein-anomaly-starnes",
+ "title": "After the Starnes operation",
+ "alt": "Schematic of the circulation after the Starnes operation for severe neonatal Ebstein anomaly. A patch with a small hole in it closes the tricuspid valve opening, so the right ventricle is excluded and only decompresses through the hole. The atrial septum has been removed, so all blood from the body crosses to the left atrium and mixes with blood from the lungs. The left ventricle pumps the mixture to the aorta, and a small tube from the innominate artery to the right pulmonary artery supplies the lungs. The ductus arteriosus is closed. Aortic saturation is typically 75 to 85%.",
+ "caption": "The tricuspid opening is patched (with a small hole so the excluded ventricle can empty), the atrial septum is removed, and a shunt feeds the lungs: a single-ventricle circulation run by the left ventricle. Typical saturation.",
+ "blood": {
+  "RA": "mixed",
+  "LA": "mixed",
+  "LV": "mixed",
+  "Ao": "mixed",
+  "PA": "mixed"
+ },
+ "values": {
+  "Ao": {
+   "sat": "75-85%",
+   "note": "Venous blood from the body and oxygenated blood from the lungs mix completely in the common atrium, and the left ventricle pumps the mixture. Where the number falls in this range depends on the balance of flow between the lungs and the body."
+  }
+ },
+ "features": [
+  {
+   "kind": "av_patch",
+   "id": "patch",
+   "at": "tricuspid",
+   "note": "A patch of pericardium closes the tricuspid opening and takes the right ventricle out of the circulation. The small hole lets blood that still drains into the ventricle from the heart's own veins escape to the atrium, so the ventricle does not distend and bulge into the left ventricle."
+  },
+  {
+   "kind": "hypoplasia",
+   "id": "small-rv",
+   "of": "RV",
+   "factor": 0.6,
+   "note": "With nothing filling it, the excluded right ventricle shrinks over the following months, and the left ventricle regains its round shape and its function."
+  },
+  {
+   "kind": "asd",
+   "id": "septectomy",
+   "size": "large",
+   "flow": "RL",
+   "blood": "mixed",
+   "created": "septectomy",
+   "label": "",
+   "note": "The atrial septum has been cut out (atrial septectomy), so all venous blood from the body passes without obstruction to the left atrium and mixes completely with the blood returning from the lungs."
+  },
+  {
+   "kind": "pda",
+   "id": "ductus",
+   "closure": "ligation",
+   "note": "The duct is tied because the shunt now supplies the lungs. If the pulmonary valve leaks, the pulmonary trunk is tied or the valve closed as well, so that shunt blood cannot fall back into the right ventricle."
+  },
+  {
+   "kind": "bt_shunt",
+   "id": "shunt",
+   "blood": "mixed",
+   "note": "A small Gore-Tex tube from the innominate artery to the right pulmonary artery (a modified Blalock-Taussig-Thomas shunt). It is the only supply of blood to the lungs, so the left ventricle now carries both the body's flow and the lungs' flow."
+  },
+  {
+   "kind": "flow",
+   "of": "MPA",
+   "arrows": []
+  },
+  {
+   "kind": "note",
+   "text": "Patch|with hole",
+   "at": [
+    64,
+    362
+   ],
+   "anchor": "end",
+   "to": [
+    118,
+    346
+   ]
+  }
+ ],
+ "sources": [
+  "Systemic saturation 75-85% with complete mixing in a single ventricle: Rao PS, Children 2021;8:441"
+ ],
+ "article": 678
+}

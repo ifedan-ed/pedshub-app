@@ -1,0 +1,71 @@
+{
+ "format": 1,
+ "name": "126-eisenmenger",
+ "article": 126,
+ "title": "Eisenmenger syndrome",
+ "alt": "Schematic of a large ventricular septal defect left unrepaired for years, with illustrative values. The small arteries of the lungs are narrowed and their resistance now exceeds the body's. Systolic pressure is still equal in both ventricles and both great arteries, but oxygen-poor blood (65%) now crosses the defect from the thick-walled right ventricle to the left ventricle and aorta, so aortic blood is a mixture (85%) and the patient is cyanosed. Less blood than normal goes to the lungs.",
+ "blood": {
+  "LV": "mixed",
+  "Ao": "mixed"
+ },
+ "values": {
+  "SVC": {
+   "sat": 65,
+   "note": "Blood returning from the upper body, 65% in this illustrative example. It is lower than in a normal circulation because the aorta now delivers a desaturated mixture to the tissues."
+  },
+  "IVC": {
+   "sat": 65,
+   "note": "Blood returning from the lower body, 65% for the same reason: the tissues were supplied with a desaturated mixture."
+  },
+  "RA": {
+   "sat": 65,
+   "note": "The right atrium collects the venous return from the body, 65% saturated."
+  },
+  "RV": {
+   "sat": 65,
+   "p": "100 syst",
+   "note": "Oxygen-poor blood at systemic pressure. The right ventricle cannot force its whole output through the narrowed lung arteries, so part of it leaves through the hole to the left ventricle and aorta."
+  },
+  "PA": {
+   "sat": 65,
+   "p": "100 syst",
+   "note": "The pulmonary artery is still at systemic pressure, but the reason has changed: its small arteries are narrowed and scarred (pulmonary vascular obstructive disease), a permanent rise in resistance. Less blood than normal now goes to the lungs."
+  },
+  "PVs": {
+   "sat": 98,
+   "note": "The blood that does pass through the lungs returns fully saturated. The cyanosis comes from blood that never went to the lungs."
+  },
+  "LA": {
+   "sat": 98,
+   "note": "The left atrium receives the fully saturated return from the lungs. It is no longer overfilled, because the lungs now receive less blood than normal."
+  },
+  "LV": {
+   "p": "100 syst",
+   "note": "The left ventricle receives fully saturated blood from the left atrium and oxygen-poor blood through the hole, so it holds a mixture. Systolic pressure is still equal in the two ventricles."
+  },
+  "Ao": {
+   "sat": 85,
+   "p": "100 syst",
+   "note": "Aortic blood is a mixture of oxygen-rich blood from the lungs and oxygen-poor blood that crossed the hole, 85% in this example, so the patient is cyanosed. Chronic low oxygen brings clubbing of the fingers and a high red cell count."
+  }
+ },
+ "features": [
+  {
+   "kind": "vsd",
+   "id": "vsd",
+   "size": "large",
+   "flow": "RL",
+   "note": "The same large hole, but the shunt has reversed. Resistance in the diseased lung arteries now exceeds the body's, so oxygen-poor blood crosses from right to left. The hole must not be closed at this stage: it is the right ventricle's relief valve."
+  },
+  {
+   "kind": "hypertrophy",
+   "id": "rvh",
+   "of": "RV",
+   "note": "Right ventricular hypertrophy: a thick wall, built by years of contracting at systemic pressure instead of its normal pressure."
+  }
+ ],
+ "sources": [
+  "Nelson 22e ch. 482.2: systolic pressure generally equal in the systemic and pulmonary circulations; arterial saturation decreased according to the right-to-left shunt",
+  "Saturations: illustrative worked example of article 419"
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "format": 1,
+ "name": "419-glenn",
+ "article": 419,
+ "title": "Stage 2: bidirectional Glenn",
+ "alt": "Schematic of hypoplastic left heart syndrome after the bidirectional Glenn operation. The shunt has been removed. The superior vena cava has been cut from the right atrium and sewn to the right pulmonary artery, so oxygen-poor blood from the head and arms flows straight to both lungs without passing through the heart. Blood from the lower body still returns to the right atrium and mixes with oxygen-rich blood from the lungs, so aortic saturation is typically 75 to 85%.",
+ "extends": "419-norwood",
+ "drop": [
+  "bt"
+ ],
+ "blood": {
+  "PA": "venous"
+ },
+ "features": [
+  {
+   "kind": "glenn",
+   "id": "glenn",
+   "note": "Bidirectional Glenn: the superior vena cava is cut from the right atrium and sewn to the right pulmonary artery, so venous blood from the head and arms flows to both lungs without a pump. It has to wait until the lungs' resistance has fallen, at about three to six months."
+  }
+ ],
+ "sources": [
+  "Typical saturation after the Glenn operation: 75-85% (Cincinnati Children's)"
+ ],
+ "values": {
+  "Ao": {
+   "sat": "75–85%",
+   "note": "Blood from the lower body still returns to the right atrium and mixes with oxygen-rich blood from the lungs, so the child remains blue at about 75 to 85%. The ventricle now pumps only the body's flow, so its volume load has fallen to normal."
+  }
+ }
+}

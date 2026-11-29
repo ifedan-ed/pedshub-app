@@ -1,0 +1,35 @@
+{
+ "format": 1,
+ "name": "166-truncus",
+ "article": 166,
+ "title": "Truncus arteriosus before repair",
+ "alt": "Schematic of truncus arteriosus. One arterial trunk with one valve sits over a large ventricular septal defect and takes all the blood from both ventricles; the pulmonary arteries and the aorta both come off it. Aorta and pulmonary arteries therefore carry the same mixed blood at the same systemic pressure. The saturation shown, 90%, is what complete mixing gives when the lungs receive three times the body's flow (an illustrative calculation).",
+ "blood": {
+  "Ao": "mixed",
+  "PA": "mixed"
+ },
+ "values": {
+  "Ao": {
+   "sat": 90,
+   "note": "Both ventricles empty into the one trunk, so the aorta and the pulmonary arteries carry the same mixture. 90% is what complete mixing gives when the lungs take three times the body's flow (an illustrative figure): the pinker the baby, the more flooded the lungs."
+  }
+ },
+ "features": [
+  {
+   "kind": "truncus",
+   "id": "trunk",
+   "note": "Truncus arteriosus: the single arterial trunk of the embryo failed to divide, so one vessel with one valve leaves the heart and gives off the aorta, the pulmonary arteries and the coronary arteries. Nothing stands between the trunk and the lungs, which receive blood at systemic pressure."
+  },
+  {
+   "kind": "vsd",
+   "id": "vsd",
+   "type": "outlet",
+   "flow": "both",
+   "note": "The trunk sits over a large ventricular septal defect, a hole in the wall between the ventricles. Both ventricles empty through it into the trunk, so both work at systemic pressure and their blood mixes completely."
+  }
+ ],
+ "sources": [
+  "Complete-mixing calculation (pulmonary venous 100%, mixed venous 60%, Qp:Qs 3:1 gives 90%): NeoCardioLab, Truncus arteriosus"
+ ],
+ "caption": "One trunk takes the output of both ventricles and supplies the aorta and the pulmonary arteries with the same blood at the same pressure. The saturation is an illustrative value for pulmonary flow three times systemic."
+}

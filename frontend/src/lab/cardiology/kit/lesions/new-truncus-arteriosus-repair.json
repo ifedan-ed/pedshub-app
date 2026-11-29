@@ -1,0 +1,82 @@
+{
+ "format": 1,
+ "name": "new-truncus-arteriosus-repair",
+ "title": "After repair of truncus arteriosus",
+ "alt": "Schematic of the circulation after repair of truncus arteriosus. A patch closes the ventricular septal defect so that only the left ventricle opens into the trunk, which now serves as the aorta and carries blood 98% saturated. The pulmonary arteries have been cut off the trunk and the hole left in its wall has been closed. A valved conduit placed outside the heart carries oxygen-poor blood, 70% saturated, from an opening in the front of the right ventricle to the pulmonary arteries. The two circulations are in series again. Saturations are typical normal values.",
+ "caption": "The patch leaves the left ventricle alone opening into the trunk, now the aorta. The pulmonary arteries, detached from the trunk, are fed by a valved conduit from the right ventricle. The circulation is in series and the saturations are normal (typical values).",
+ "labels": {
+  "Ao": {
+   "name": "Ao"
+  }
+ },
+ "values": {
+  "SVC": {
+   "sat": 70,
+   "note": "Venous blood from the body, about 70% saturated as in a normal circulation."
+  },
+  "RA": {
+   "sat": 70,
+   "note": "The right atrium collects the venous return, about 70% saturated."
+  },
+  "RV": {
+   "sat": 70,
+   "note": "The right ventricle now holds only venous blood and sends all of it through the conduit to the lungs. It has an incision in its front wall where the conduit is attached."
+  },
+  "PA": {
+   "sat": 70,
+   "note": "The pulmonary arteries now carry only venous blood from the right ventricle, about 70% saturated, at a pressure that falls towards normal as the lung arteries relax."
+  },
+  "PVs": {
+   "sat": 98,
+   "note": "Blood returning from the lungs, fully saturated."
+  },
+  "LA": {
+   "sat": 98,
+   "note": "The left atrium receives a normal amount of blood from the lungs: the flooding has stopped."
+  },
+  "LV": {
+   "sat": 98,
+   "note": "The left ventricle pumps only oxygen-rich blood, and only as much as the body needs."
+  },
+  "Ao": {
+   "sat": 98,
+   "note": "Only the left ventricle opens into the trunk, so the aorta carries fully saturated blood. The truncal valve is now the aortic valve."
+  }
+ },
+ "features": [
+  {
+   "kind": "truncus",
+   "id": "trunk",
+   "note": "The trunk, with the pulmonary arteries cut away and the hole in its wall closed, is now the aorta. Its valve, the truncal valve, works as the aortic valve for life and may leak in later years."
+  },
+  {
+   "kind": "vsd",
+   "id": "vsd-patch",
+   "type": "outlet",
+   "closure": "patch",
+   "label": "Patch",
+   "note": "A patch closes the ventricular septal defect. It is sewn so that the whole truncal valve lies on the left ventricular side."
+  },
+  {
+   "kind": "truncus_repair",
+   "id": "conduit",
+   "label": "RV-PA conduit",
+   "note": "A valved tube, a preserved human artery with its valve (homograft) or a bovine jugular vein, sewn from an opening in the right ventricle to the detached pulmonary arteries. It does not grow and its valve wears out, so it is replaced later."
+  },
+  {
+   "kind": "note",
+   "id": "detach-note",
+   "text": "Arteries to the|lungs detached;|hole closed",
+   "at": [
+    140,
+    106
+   ],
+   "anchor": "middle"
+  }
+ ],
+ "sources": [
+  "Normal saturations: the kit's normal set (Fuhrman & Zimmerman, Fig. 30.1)",
+  "Operation: Jonas 2e, Fig. 29.1; Stark & de Leval 3e, ch. 38"
+ ],
+ "article": 679
+}

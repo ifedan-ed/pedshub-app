@@ -1,0 +1,1869 @@
+{
+ "format": 1,
+ "about": "Bedside cases for the cardiology lab. Each case is a short ward round: ordered steps, each with what the learner sees or does now ('prompt'), the picture to draw ('state') and single-best-answer questions with the reasoning. A state is one of: {lesion} a heart from lab/index.json; {model, lesion, inputs} a slider model from lab/models.json on a heart it is bound to, with the inputs to set on top of that binding's 'start' ('expect' repeats, rounded, the results the prompt quotes); {ecg} an ECG id from lab/ecg; {operation, step} a step of lab/operations.json, counted from 0. 'answer' is the index of the correct choice, counted from 0. Model numbers are teaching models, not patient readings. Written by lab/build_cases.py from lab/cases/*.json; schema in lab/cases.md.",
+ "cases": [
+  {
+   "id": "cyanotic-newborn",
+   "title": "The cyanotic newborn on day 1",
+   "articles": [
+    674,
+    419,
+    166
+   ],
+   "summary": "A term baby fails the pulse oximetry screen at 26 hours. Work from the screen through the hyperoxia test, the chest film and the ECG to the echocardiogram, then decide what prostaglandin can and cannot do and when a septostomy is needed.",
+   "steps": [
+    {
+     "title": "The screen",
+     "prompt": "A term boy, 3.4 kg, born after a normal pregnancy, has his pulse oximetry screen at 26 hours of age, breathing room air. The right hand reads 68% and the foot 68%. He is feeding, breathing 62 times a minute without grunting or indrawing, and no murmur is heard. The heart drawn here is the normal one the screen expects: the right hand is supplied before the duct joins the aorta and the foot after it, and both carry fully saturated blood.",
+     "state": {
+      "lesion": "normal"
+     },
+     "questions": [
+      {
+       "stem": "How should this screening result be handled?",
+       "choices": [
+        "It is a fail on this single measurement; he needs clinical assessment now",
+        "Repeat the measurement once, an hour later, and act only if it is still abnormal",
+        "It is a pass, because the hand and the foot differ by 3 points or less",
+        "Repeat it twice at hourly intervals before calling it a fail",
+        "It cannot be interpreted, because the screen was done after 24 hours"
+       ],
+       "answer": 0,
+       "explanation": "The screen has three outcomes. A pass needs 95% or more in both the right hand and the foot with a difference of 3 points or less. A reading below 90% in either site is a fail at once and is not repeated. Everything in between (90 to 94%, or a difference of 4 points or more) is repeated once, an hour later. At 68% this baby is far below 90%, so waiting an hour would only delay his assessment. Equal readings in hand and foot do not rescue a low number: the screen looks for two separate things, a low saturation and a difference. Testing at 24 hours or later is the correct timing, because earlier readings give more false alarms."
+      },
+      {
+       "stem": "Before any test is done, which statement about a failed screen is correct?",
+       "choices": [
+        "It establishes critical congenital heart disease, so an echocardiogram is the only test needed",
+        "It is most often caused by coarctation of the aorta, the duct-dependent lesion the screen was designed to find",
+        "It can be disregarded if the baby is feeding well and no murmur is heard",
+        "It shows hypoxemia, which sepsis, lung disease or pulmonary hypertension can cause as well as heart disease",
+        "It means the duct has already closed and the baby needs prostaglandin at once"
+       ],
+       "answer": 3,
+       "explanation": "The oximeter reports a low saturation, not its cause. A baby who fails is in fact more likely to have something other than critical heart disease, such as sepsis, pneumonia or persistent pulmonary hypertension, and these are worth finding too. If none explains the hypoxemia, an echocardiogram is needed before discharge. Coarctation is the lesion the screen misses most often, not the one it finds, because while the duct is open the blood reaching both sites can be fully saturated. A murmur needs blood forced through a narrow opening at speed, and several of the most dangerous lesions have none."
+      }
+     ]
+    },
+    {
+     "title": "The hyperoxia test",
+     "prompt": "Echocardiography is two hours away, so a hyperoxia test is done. A right radial arterial gas in room air shows a PaO2 of 28 mmHg. After 10 minutes of breathing 100% oxygen the PaO2 is 34 mmHg and the oximeter has risen from 68% to 71%. The heart drawn here is not this baby's: it is one of the test's two blind spots, persistent pulmonary hypertension of the newborn, a structurally normal heart in which blood bypasses the lungs through the foramen ovale and the duct.",
+     "state": {
+      "lesion": "535-pphn"
+     },
+     "questions": [
+      {
+       "stem": "Why did 100% oxygen raise this baby's arterial PaO2 by only 6 mmHg?",
+       "choices": [
+        "His alveoli are still filled with lung fluid, so oxygen cannot diffuse into the pulmonary capillaries fast enough to raise the PaO2",
+        "Fetal hemoglobin binds oxygen too weakly at high oxygen pressures to take up the extra oxygen",
+        "The desaturated blood in his aorta has not passed through the lungs, and the blood that has is already nearly fully saturated",
+        "Ten minutes of 100% oxygen is too short for the alveolar oxygen pressure to reach the arterial blood",
+        "Oxygen began to close the duct during the test, cutting lung flow as fast as it raised alveolar oxygen"
+       ],
+       "answer": 2,
+       "explanation": "Oxygen in the alveoli can only change blood that passes them. In cyanotic heart disease the blood that did pass through the lungs was already about 98% saturated, and hemoglobin that is full cannot carry more; extra oxygen can only dissolve in plasma, 0.003 mL per dL for each mmHg, which is a small amount. That slightly enriched blood is then mixed with venous blood that never went near the lungs, so the mixture barely moves. In lung disease the opposite holds: the blood does pass poorly ventilated alveoli, raising the inspired oxygen tops it up, and the PaO2 usually rises well above 150 mmHg. A PaO2 that stays below 50 mmHg is typical of transposition with an intact septum and of lesions with severely restricted lung flow."
+      },
+      {
+       "stem": "Which finding would point to persistent pulmonary hypertension, the heart drawn here, as the reason for a failed hyperoxia test?",
+       "choices": [
+        "A saturation that is equal in the hand and the foot and unchanged by crying",
+        "A PaO2 above 300 mmHg in 100% oxygen",
+        "Left axis deviation on the ECG",
+        "Weak pulses in all four limbs with a single loud second heart sound",
+        "A saturation in the right hand clearly higher than in the foot"
+       ],
+       "answer": 4,
+       "explanation": "In persistent pulmonary hypertension the lung arteries stay constricted, so blood shunts right to left through the foramen ovale and the duct, bypassing the lungs just as in heart disease, and the test is failed by a normal heart. Much of that shunt is through the duct, which joins the aorta beyond the artery to the right arm. The right hand therefore receives better saturated blood than the feet. When the desaturated blood enters the aorta before the artery to the right arm, as it does when blood mixes inside the heart, the same mixture reaches every limb and the two readings are equal, as they are in this baby. A PaO2 above 300 mmHg is the response of healthy lungs and a normal heart. Left axis deviation points to tricuspid atresia, and weak pulses everywhere to a left heart that cannot supply the body."
+      }
+     ]
+    },
+    {
+     "title": "The film and the ECG",
+     "prompt": "The chest film shows a heart of normal size with a narrow upper mediastinum and lung markings that are normal to slightly increased. The 12-lead ECG is the one drawn here: sinus rhythm at 135 a minute, QRS axis +134 degrees, an R wave of 15 mm in V1 and an upright T wave in V1.",
+     "state": {
+      "ecg": "tga-2d"
+     },
+     "questions": [
+      {
+       "stem": "What does this ECG contribute to the diagnosis?",
+       "choices": [
+        "It shows right ventricular hypertrophy for his age, which by itself proves that the baby has a cyanotic heart lesion",
+        "It is normal for a newborn; it cannot show transposition but helps exclude lesions with a dominant left ventricle",
+        "It is normal for a newborn, and a normal ECG at this age excludes transposition of the great arteries",
+        "It shows left axis deviation with left ventricular dominance, which points to tricuspid atresia",
+        "The upright T wave in V1 indicates right ventricular strain or ischemia of the heart muscle"
+       ],
+       "answer": 1,
+       "explanation": "Every newborn's right ventricle pumped at systemic pressure until birth, so a rightward axis, a tall R in V1 and an upright T in V1 are normal in the first days. In transposition the right ventricle goes on pumping to the aorta, which leaves that pattern unchanged, so at this age the ECG of transposition and of a healthy baby are the same and the trace neither makes nor excludes the diagnosis. What the ECG can do in a blue newborn is pick out the few lesions in which the right ventricle is tiny and the left ventricle dominates: tricuspid atresia, with a leftward and superior axis, and pulmonary atresia with intact septum. Neither is present here."
+      },
+      {
+       "stem": "On the chest film, which pattern would instead have suggested a lesion in which the right heart cannot send blood to the lungs, such as pulmonary atresia?",
+       "choices": [
+        "Wide vessels that can be followed into the outer third of the lung, with a large heart",
+        "Thin, sparse vessels with unusually black lung fields and a small or concave pulmonary artery segment",
+        "A round shadow above the heart formed by dilated veins",
+        "A small heart with a diffuse fine haze throughout both lungs",
+        "A normal heart and lungs with a right-sided pleural effusion"
+       ],
+       "answer": 1,
+       "explanation": "The lung markings on a film are blood vessels, so the film is a rough gauge of how much blood is in the lungs. When blood cannot reach the lungs the vessels are thin and sparse, the fields look black (oligemia) and the pulmonary artery segment is small: tetralogy, tricuspid atresia with a narrow outlet, pulmonary atresia, severe Ebstein anomaly. Wide vessels and a large heart mean too much lung flow, as in transposition and the mixing lesions with an open path to the lungs. A small heart with hazy lungs means blood can enter the lungs but cannot leave, which in a blue newborn is obstructed total anomalous pulmonary venous return. This baby's normal to increased markings with a narrow mediastinum fit transposition, in which the two great arteries lie one in front of the other."
+      }
+     ]
+    },
+    {
+     "title": "The echocardiogram",
+     "prompt": "The echocardiogram shows the two great arteries leaving the heart in parallel instead of crossing. The vessel from the left ventricle turns backward and forks; the vessel from the right ventricle gives off the arteries to the head and arms. The ventricular septum is intact, the foramen ovale is small and the duct is narrowing. This is transposition of the great arteries with an intact septum, drawn here with typical saturations: 65% in the aorta and 98% in the pulmonary veins. Tap the parts to follow the two loops.",
+     "state": {
+      "lesion": "new-transposition-of-the-great-arteries-intact"
+     },
+     "questions": [
+      {
+       "stem": "In this circulation, what decides the saturation of the blood in the aorta?",
+       "choices": [
+        "The volume of blood that crosses between the two loops, in both directions, at the foramen ovale and the duct",
+        "The total flow through the lungs, which carries fully oxygenated blood back to the heart",
+        "The inspired oxygen concentration, which sets how saturated the pulmonary venous blood and so the aortic blood will be",
+        "The systolic pressure the right ventricle generates in pumping blood to the aorta",
+        "The hemoglobin concentration, which sets how much oxygen each liter of blood carries"
+       ],
+       "answer": 0,
+       "explanation": "The aorta rises from the right ventricle, so blood returning from the body is pumped straight back to the body, and blood returning from the lungs is pumped straight back to the lungs. The two loops run side by side. The only oxygenated blood that reaches the aorta is the volume that crosses from the left loop to the right, and an equal volume must cross the other way or one loop would empty into the other. Lung flow is already plentiful and its blood is 98% saturated, so more lung flow or more inspired oxygen adds almost nothing unless it also increases the crossing. With only a small foramen ovale and a closing duct the exchange is small, which is why the aortic saturation is about 65%."
+      },
+      {
+       "stem": "Prostaglandin E1 is to be started. Which plan is correct?",
+       "choices": [
+        "0.05 to 0.1 micrograms/kg/min, but started only after a second echocardiogram has shown that the duct has actually closed",
+        "0.5 to 1 micrograms/kg/min by continuous infusion, reduced once the saturation is above 95%",
+        "A single intravenous bolus of 0.1 micrograms/kg, repeated every hour",
+        "0.05 to 0.1 micrograms/kg/min by continuous intravenous infusion, with a person and equipment ready for intubation",
+        "0.01 micrograms/kg/min, with 100% oxygen to bring the saturation to normal"
+       ],
+       "answer": 3,
+       "explanation": "The duct's muscle was kept relaxed before birth by prostaglandin from the placenta; the infusion replaces it. When the duct is closing or its state is unknown the starting dose is 0.05 to 0.1 micrograms/kg/min, given continuously because the effect is lost within minutes if the infusion stops, and reduced later to the lowest dose that keeps the duct open. It is started on suspicion, without waiting for more imaging. Apnea is the side effect that matters most, commonest in the first hours and at higher doses, so someone able to intubate must be present. The aim is not a pink baby: in transposition a saturation in the 70s or above with a normal lactate is acceptable, and high oxygen encourages the duct to close."
+      }
+     ]
+    },
+    {
+     "title": "Still blue on prostaglandin",
+     "prompt": "Two hours after the infusion was started the echocardiogram shows a wide open duct. The saturation is 60%, the lactate has risen from 2.8 to 5.1 mmol/L and he is breathing faster. The foramen ovale is a small opening with fast one-way flow and a bulging septum. The picture shows his circulation as it is now.",
+     "state": {
+      "operation": "balloon-septostomy",
+      "step": 0
+     },
+     "questions": [
+      {
+       "stem": "What is the best next step?",
+       "choices": [
+        "Double the prostaglandin dose to open the duct further and increase the exchange",
+        "Give 100% oxygen to lower lung resistance and repeat the blood gas in an hour",
+        "Stop the prostaglandin, because the extra lung flow it causes has made him worse",
+        "An emergency arterial switch operation within the hour, before the acidosis worsens",
+        "Balloon atrial septostomy now, at the cot side under echocardiographic guidance"
+       ],
+       "answer": 4,
+       "explanation": "The duct is only half of the exchange. An open duct sends aortic blood into the pulmonary artery, which increases lung flow and the return to the left atrium; that blood then has to cross the atrial septum to reach the right side and the aorta. If the foramen ovale is a tight flap, the lungs and left atrium fill with blood that cannot cross: the saturation stays low, left atrial pressure rises and the baby becomes more breathless. More prostaglandin only adds to the congestion. A baby with transposition who is still deeply hypoxemic or acidotic on prostaglandin has an inadequate atrial opening until proved otherwise, and tearing the flap with a balloon is the treatment. The switch follows once he is stable, not as the rescue."
+      },
+      {
+       "stem": "Before the balloon is pulled back, the echocardiogram is used above all to confirm what?",
+       "choices": [
+        "That the duct is still open, so that the exchange between the circuits continues while the balloon is pulled",
+        "That the coronary arteries arise in the usual pattern, ready for the arterial switch that follows",
+        "That the balloon lies free in the left atrium, not in a pulmonary vein, the appendage or the mitral valve",
+        "That the left ventricular wall is still thick enough to pump to the body after the switch",
+        "That the balloon has passed through the tricuspid valve into the right ventricle, ready to be withdrawn"
+       ],
+       "answer": 2,
+       "explanation": "The procedure works by force: the filled balloon is drawn back until it rests against the septum and then pulled sharply into the right atrium, so that it tears the thin flap of the foramen. Whatever the balloon is sitting in when it is pulled will be torn. In a pulmonary vein, in the left atrial appendage or across the mitral valve, the same pull would tear the vein, the atrial wall or the valve. Position therefore has to be certain before anything else is done, and showing it is the main purpose of the echocardiogram during the procedure. The coronary pattern and the left ventricle matter for the later switch, not for this step."
+      }
+     ]
+    },
+    {
+     "title": "After the septostomy",
+     "prompt": "The balloon is pulled across the septum three times, until it passes with no resistance. The echocardiogram shows a wide defect with flow in both directions. Within minutes the saturation is 80%, and over the next hours the lactate falls. The heart is drawn after septostomy, with a typical aortic saturation of about 80%.",
+     "state": {
+      "lesion": "new-transposition-of-the-great-arteries-septostomy"
+     },
+     "questions": [
+      {
+       "stem": "He is now stable with a saturation of 80%. What should the family be told to expect next?",
+       "choices": [
+        "Nothing more is needed; the septostomy has corrected the circulation for good",
+        "An arterial switch at 3 to 6 months, once he has grown and the operation is technically easier",
+        "A pulmonary artery band now to train the left ventricle, then an arterial switch in early childhood when he is bigger",
+        "An arterial switch within the first two weeks of life, while the left ventricle can still pump at systemic pressure",
+        "Oxygen at home until the saturation is above 95%, then an elective repair"
+       ],
+       "answer": 3,
+       "explanation": "The septostomy improves mixing but leaves the loops in parallel: he is still blue, safely so, with an expected saturation of about 70 to 85%. The arterial switch makes the left ventricle the pump for the body, so it has to be done while that ventricle is still prepared for the work. At birth it is, because pressure in the lung arteries is high. As lung resistance falls over the first weeks the left ventricle, pumping only to the lungs, works against less and less and its wall thins. With an intact septum the switch is therefore done in the first two weeks, in many centers within days. Waiting gains nothing and risks hypoxic injury, line infection and a thinning ventricle. A band to retrain the ventricle is for the baby who presents late."
+      },
+      {
+       "stem": "With a wide atrial opening and good mixing, what usually happens to the prostaglandin infusion?",
+       "choices": [
+        "It can often be reduced or stopped, which removes the risk of apnea and lets him feed",
+        "It is increased, so that the saturation can be kept above 90% until the operation",
+        "It must continue at the full starting dose until the operation, or the duct will close",
+        "It is replaced by indomethacin, to close the duct now that it is no longer needed",
+        "It is changed to an oral prostaglandin so that he can go home before the switch"
+       ],
+       "answer": 0,
+       "explanation": "Before the septostomy the duct was needed to drive blood through the lungs into the left atrium and across a reluctant flap. With no flap to press shut, the two atria behave almost as one chamber and blood washes to and fro with each beat and breath, so the exchange no longer depends on the duct. The atrial pressures equalize, the fall in left atrial pressure relieves the congestion of the lungs, and the acidosis clears. The prostaglandin, whose main danger is apnea, can then often be weaned or stopped. A target above 90% is not the aim in an unrepaired transposition, and closing the duct with a drug is not part of the treatment."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tet-spell",
+   "title": "The tet spell",
+   "articles": [
+    268
+   ],
+   "summary": "A 4-month-old with tetralogy of Fallot turns deeply blue after crying. Use the outflow-against-systemic-resistance model to see why the saturation falls, then work down the treatment ladder and say what each measure does to the two exits of the heart.",
+   "steps": [
+    {
+     "title": "Before the spell",
+     "prompt": "A 4-month-old girl has tetralogy of Fallot with moderate obstruction and is waiting for repair. On an ordinary day her saturation is about 82% and she has a loud systolic murmur. The model opens on her usual state: lung flow is about half of body flow and the aorta is 82% saturated. The numbers are those of a teaching model, not of a patient.",
+     "state": {
+      "model": "tet-spell",
+      "lesion": "268-unrepaired",
+      "inputs": {},
+      "expect": {
+       "s_ao": 82,
+       "s_sv": 65,
+       "qpqs": 0.5
+      }
+     },
+     "questions": [
+      {
+       "stem": "Both ventricles reach 100 mmHg. What decides how much of the right ventricle's blood goes to the lungs and how much crosses into the aorta?",
+       "choices": [
+        "The size of the ventricular septal defect, which limits how much blood can cross from the right ventricle into the aorta",
+        "The resistance of the narrowed outflow and lungs compared with the systemic vascular resistance",
+        "The oxygen saturation of the venous blood returning to the right atrium",
+        "The pressure in the left atrium, which sets how fast the left ventricle fills",
+        "The thickness of the right ventricular wall, which sets how hard it can pump"
+       ],
+       "answer": 1,
+       "explanation": "The defect in tetralogy is large and cannot hold a pressure difference, so the ventricles are one chamber and both exits are driven by the same pressure. With the same pressure at the start of both paths, the flows divide in inverse proportion to the resistance behind each: lung flow to body flow equals systemic resistance divided by the resistance of the outflow plus the lungs. Here the narrowed outflow makes the pulmonary path the harder one, so only about half as much blood goes to the lungs as to the body and the rest of the venous blood leaves through the aorta, bringing its saturation down to about 82%. The size of the hole no longer matters once it is large; it only makes the two pressures equal."
+      }
+     ]
+    },
+    {
+     "title": "The spell",
+     "prompt": "This morning she woke after a long sleep, cried hard and within minutes was deeply blue. Now she is restless and inconsolable, breathing fast and deep with a clear chest, and her saturation reads 52%. The murmur that was loud yesterday can hardly be heard. In the model the systemic resistance has fallen (18 to 14) and the infundibulum, the muscular part of the outflow, has tightened (33 to 50): lung flow drops to about a quarter of body flow and the aortic saturation to 52%.",
+     "state": {
+      "model": "tet-spell",
+      "lesion": "268-unrepaired",
+      "inputs": {
+       "svr": 14,
+       "r_rvot": 50
+      },
+      "expect": {
+       "s_ao": 52,
+       "s_sv": 35,
+       "qpqs": 0.3
+      }
+     },
+     "questions": [
+      {
+       "stem": "What does the softening of her murmur mean?",
+       "choices": [
+        "Very little blood is crossing the narrowed outflow, so the spell is severe",
+        "The ventricular septal defect has narrowed in the spell, so less blood crosses it",
+        "The infundibulum has relaxed, so the jet is slower and the spell is ending",
+        "A pericardial effusion has developed and is muffling the heart sounds",
+        "The stethoscope cannot pick up a murmur over fast breathing"
+       ],
+       "answer": 0,
+       "explanation": "The murmur of tetralogy is made by blood forced through the narrowed outflow to the lungs; the large septal defect, with equal pressure on both sides, makes almost none. The loudness and length of the murmur therefore follow the flow to the lungs. In a spell that flow falls steeply, because the venous blood leaves through the aorta instead, so the murmur shortens, softens and may disappear. A quiet chest in a deeply blue child with tetralogy is a warning, the opposite of reassurance. It will return as lung flow is restored."
+      },
+      {
+       "stem": "She is breathing fast and deep. How does this hyperpnea affect the spell?",
+       "choices": [
+        "It ends the spell by raising the oxygen in the alveoli and so in the pulmonary venous blood",
+        "It has no effect on the circulation; it is only a response to anxiety and distress",
+        "It raises systemic vascular resistance and so sends more of the blood through the narrowed outflow to the lungs",
+        "It draws more venous blood into the chest, which cannot pass the narrowing and so goes to the aorta",
+        "It slows the heart rate reflexly, which lengthens the filling time of the right ventricle"
+       ],
+       "answer": 3,
+       "explanation": "A spell is a circle in which each step produces the next. Lung flow falls; arterial oxygen falls and lactic acid accumulates; low oxygen and acid stimulate the respiratory center and the child breathes deeply. Deep breaths draw more venous blood into the chest, but that blood cannot get past the narrowing, so it crosses to the aorta and the saturation falls further. Low oxygen and distress also release catecholamines, which speed the heart and make the infundibulum contract harder, and acidosis dilates systemic arterioles. Each of these lowers lung flow again. The alveoli are not the problem: the blood that does reach the lungs is already fully loaded, which is why her chest is clear."
+      }
+     ]
+    },
+    {
+     "title": "Knee-chest",
+     "prompt": "Her mother holds her against the shoulder with the knees tucked up to the chest, and oxygen is held near her face without forcing a mask on her. Over a few minutes she quietens a little and the saturation climbs to the mid 60s. In the model the position changes one input, with the infundibulum still tight: the aortic saturation rises from 52% to 66%.",
+     "state": {
+      "model": "tet-spell",
+      "lesion": "268-unrepaired",
+      "inputs": {
+       "svr": 18,
+       "r_rvot": 50
+      },
+      "expect": {
+       "s_ao": 66,
+       "qpqs": 0.3
+      }
+     },
+     "questions": [
+      {
+       "stem": "Why does the knee-chest position raise her saturation?",
+       "choices": [
+        "It increases venous return to the right heart, which stretches the right ventricular outflow tract open",
+        "It lowers pulmonary vascular resistance by expanding the lungs more fully",
+        "It raises systemic vascular resistance, so more of the output takes the pulmonary exit",
+        "It compresses the septal defect and so reduces the right-to-left shunt across it",
+        "It slows her breathing by pressing on the diaphragm, which reduces oxygen demand"
+       ],
+       "answer": 2,
+       "explanation": "With one chamber and two exits, blood divides according to the resistance behind each exit. Folding the legs up against the chest raises the systemic vascular resistance. The pressure in the chamber is unchanged, so making the aortic path harder sends a larger share of the output through the outflow to the lungs, and more oxygenated blood returns to the heart. Being held and comforted also lowers catecholamines, which lets the infundibulum relax. An older child with tetralogy squats for the same reason. This alone ends many spells."
+      },
+      {
+       "stem": "Oxygen is given by a method she tolerates. What should be expected of it?",
+       "choices": [
+        "A prompt rise in saturation to normal, because her lungs themselves are healthy",
+        "No effect of any kind on the circulation, so it should not be given",
+        "A fall in saturation, because high inspired oxygen constricts the pulmonary vessels",
+        "Closure of the duct, so oxygen should be withheld during the spell",
+        "Little change at first, because most of the blood entering the aorta has bypassed the lungs"
+       ],
+       "answer": 4,
+       "explanation": "Oxygen in the alveoli cannot reach blood that never goes to the lungs, and in a spell most of the venous return is leaving through the aorta. The blood that does pass through the lungs is already almost fully saturated. So the oximeter changes little at first. Oxygen is still worth giving: it relaxes lung vessels, which lowers the resistance on the pulmonary side a little, and it fully loads whatever blood does reach the lungs. How it is given matters as much. A mask forced on a crying infant raises catecholamines and does harm, so it is held near the face or given in whatever way she accepts."
+      }
+     ]
+    },
+    {
+     "title": "Morphine and fluid",
+     "prompt": "She is still blue and crying, so morphine is given into the thigh without waiting for a vein. A cannula is then placed and a bolus of normal saline is run in, with the air cleared from the line. Ten minutes later she is drowsy and pinker, the saturation is 80% and the murmur is audible again. In the model the outflow resistance has relaxed from 50 to 35 with the systemic resistance at 18: lung flow is back to about half of body flow and the aortic saturation is 80%.",
+     "state": {
+      "model": "tet-spell",
+      "lesion": "268-unrepaired",
+      "inputs": {
+       "svr": 18,
+       "r_rvot": 35
+      },
+      "expect": {
+       "s_ao": 80,
+       "qpqs": 0.5
+      }
+     },
+     "questions": [
+      {
+       "stem": "Which morphine order is correct for this spell?",
+       "choices": [
+        "0.1 mg/kg intramuscularly, subcutaneously or intravenously, without waiting for a vein",
+        "1 mg/kg intravenously, once a cannula is in",
+        "0.01 mg/kg by mouth, repeated every 6 hours",
+        "0.1 mg/kg intravenously only, because absorption from muscle is unreliable in a child in a spell",
+        "Morphine is avoided, because it lowers blood pressure"
+       ],
+       "answer": 0,
+       "explanation": "Morphine breaks three links of the circle at once. It sedates, which cuts the release of catecholamines and lets the infundibulum relax; it slows the heart, so the right ventricle has longer to fill; and it suppresses the deep breathing that was pulling venous blood toward the aorta. The dose is 0.1 mg/kg (some units start at 0.05 mg/kg), and it can be given into muscle or under the skin, so treatment does not wait for a cannula in a struggling blue infant. Where no vein is available the alternatives are intranasal fentanyl or midazolam. A dose of 1 mg/kg is ten times too much."
+      },
+      {
+       "stem": "What is the fluid bolus for, and how much is given?",
+       "choices": [
+        "Dextrose 10% 5 mL/kg, to correct the hypoglycemia that triggers spells after a long sleep",
+        "Normal saline 10 mL/kg, repeated once if needed, to fill the right ventricle and hold its outflow open",
+        "Normal saline 40 mL/kg rapidly, to raise systemic vascular resistance and blood pressure",
+        "None: fluid is restricted, because a spell is a form of acute heart failure and her lungs are already congested",
+        "Packed red cells 20 mL/kg over minutes, to raise the oxygen content of the blood"
+       ],
+       "answer": 1,
+       "explanation": "An underfilled right ventricle lets the walls of its muscular outflow come together, and many spells start with dehydration after a long sleep, a fever or poor feeding. A bolus of normal saline, 10 mL/kg and repeated once if needed (10 to 20 mL/kg in all), fills the ventricle; a fuller ventricle holds the outflow tract open and pumps more forward into the lungs. Air is cleared from the line first, because with a right-to-left shunt a bubble in a vein can pass straight to the aorta and the brain. This is not heart failure: the lungs are receiving too little blood, not too much."
+      }
+     ]
+    },
+    {
+     "title": "If the spell had continued",
+     "prompt": "Suppose instead that she had stayed deeply blue with the infundibulum still tight after positioning, oxygen, morphine and fluid. The next rungs of the ladder are drugs given into a vein. In the model the infundibulum is left tight at 50 and the systemic resistance is raised to 23: the aortic saturation rises to 77% even though the obstruction has not changed.",
+     "state": {
+      "model": "tet-spell",
+      "lesion": "268-unrepaired",
+      "inputs": {
+       "svr": 23,
+       "r_rvot": 50
+      },
+      "expect": {
+       "s_ao": 77,
+       "qpqs": 0.4
+      }
+     },
+     "questions": [
+      {
+       "stem": "Which drug produces the change shown in the model, a higher systemic resistance with no direct effect on the heart?",
+       "choices": [
+        "Adrenaline 10 micrograms/kg as an intravenous bolus",
+        "Dobutamine 10 micrograms/kg/min by intravenous infusion",
+        "Phenylephrine 5 to 20 micrograms/kg as an intravenous bolus",
+        "Sodium nitroprusside 1 microgram/kg/min by intravenous infusion",
+        "Isoprenaline 0.1 micrograms/kg/min by intravenous infusion"
+       ],
+       "answer": 2,
+       "explanation": "Phenylephrine stimulates alpha receptors only. It constricts systemic arterioles without speeding or strengthening the heart, so systemic resistance and aortic pressure rise, the pressure in the common ventricular chamber rises with them, and more blood is driven through the narrowing to the lungs. It does with a drug what the knee-chest position does by posture. The bolus is 5 to 20 micrograms/kg (maximum 500 micrograms), repeated every 10 to 15 minutes, followed by an infusion of 0.1 to 0.5 micrograms/kg/min. Adrenaline, dobutamine and isoprenaline make the heart beat faster and harder, which tightens the infundibulum, and nitroprusside dilates systemic vessels and opens the aortic exit: all four make a spell worse."
+      },
+      {
+       "stem": "A beta-blocker is the next step. Through what mechanism does propranolol or esmolol help?",
+       "choices": [
+        "It raises the force of contraction, so more blood is driven through the outflow",
+        "It corrects the metabolic acidosis by reducing lactate production",
+        "It dilates the pulmonary arteries and so lowers resistance beyond the outflow",
+        "It blocks catecholamines: the infundibulum relaxes and the slower rate lengthens filling",
+        "It sedates the child and suppresses the deep breathing of the spell"
+       ],
+       "answer": 3,
+       "explanation": "The infundibulum is muscle, and catecholamines make it contract harder; they also speed the heart, which shortens the time for the right ventricle to fill. A beta-blocker removes both effects: the outflow relaxes and the heart slows. Propranolol is given by slow intravenous injection, starting at 0.015 to 0.02 mg/kg and repeated to effect, or esmolol as 0.1 to 0.5 mg/kg over a minute followed by an infusion. Its drawbacks in an emergency are hypotension and a weaker heartbeat, which is why some protocols place it after phenylephrine. Correcting acidosis is the job of sodium bicarbonate, 1 mEq/kg, which removes the drive to breathe deeply and the acid's dilating effect on systemic vessels."
+      }
+     ]
+    },
+    {
+     "title": "Afterward",
+     "prompt": "The spell is over. She is admitted, her hemoglobin and iron are checked and she is kept well hydrated. The cardiac center is called the same day. The picture shows the repair that is now being planned: the septal defect closed with a patch and the outflow widened, in her case with a patch across the valve ring.",
+     "state": {
+      "operation": "tof-repair-transannular",
+      "step": 2
+     },
+     "questions": [
+      {
+       "stem": "What does this single significant spell change in her management?",
+       "choices": [
+        "Nothing, provided she recovers fully; repair stays at the planned date",
+        "She should have oxygen at home",
+        "Repair is postponed until she is over 2 years old, when spells become rare",
+        "She should start a daily diuretic",
+        "Surgery is brought forward, and oral propranolol is started meanwhile to reduce recurrences"
+       ],
+       "answer": 4,
+       "explanation": "A spell shows that her outflow can shut down far enough to threaten her life, and a child who has had one can have another. A single significant spell is therefore taken as a reason to bring the operation forward instead of waiting for the usual elective repair at 3 to 6 months. While waiting, oral propranolol, 0.25 to 1 mg/kg every 6 hours, keeps the infundibulum relaxed and reduces recurrences. Iron deficiency is corrected because anemia makes spells more likely, and dehydration is avoided. A diuretic would underfill the right ventricle, which narrows the outflow, and home oxygen does not reach blood that bypasses the lungs."
+      },
+      {
+       "stem": "If a spell resists every drug on the ladder, what is the next step?",
+       "choices": [
+        "An adrenaline infusion to support the blood pressure while the spell settles",
+        "Intubation with paralysis and ventilation, then an emergency shunt, outflow stent or repair",
+        "Synchronized electrical cardioversion to slow the heart rate",
+        "A prostaglandin E1 infusion to reopen the duct and add lung flow",
+        "Observation in intensive care, because spells always end by themselves"
+       ],
+       "answer": 1,
+       "explanation": "When the measures that raise systemic resistance and relax the infundibulum have failed, the remaining options are to cut oxygen demand and to give the lungs a new source of blood. Intubation with paralysis and ventilation removes the work of breathing and lowers oxygen consumption; ketamine is the usual sedative because, unlike most, it raises systemic resistance. The child is then taken for an emergency shunt, a stent in the outflow tract or a repair, and some need extracorporeal support to get there. Adrenaline tightens the infundibulum. A 4-month-old's duct closed long ago and will not reopen. Untreated spells do not reliably end: the child becomes limp, may convulse and can die."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "vsd-heart-failure",
+   "title": "The six-week-old in heart failure",
+   "articles": [
+    126
+   ],
+   "summary": "A baby who went home well at two days is breathless, sweaty and not gaining weight at six weeks. Move the age slider on a large ventricular septal defect to see what changed, read the examination and the ECG, choose the medical treatment and decide when the defect should be closed.",
+   "steps": [
+    {
+     "title": "Day 1: a well baby",
+     "prompt": "Start six weeks back. On his first day this boy was examined in the nursery: pink, feeding, no murmur. He has a large ventricular septal defect that nobody knows about yet. The model is set to day 1: lung flow is only about 1.2 times body flow. The numbers are those of a teaching model.",
+     "state": {
+      "model": "pvr-fall",
+      "lesion": "126-large",
+      "inputs": {
+       "age_days": 1
+      },
+      "expect": {
+       "qpqs": 1.2,
+       "p_pa": 57
+      }
+     },
+     "questions": [
+      {
+       "stem": "Why was there no murmur on the first day?",
+       "choices": [
+        "Equal ventricular pressures and similar resistances beyond both exits let little blood cross, and slowly",
+        "The ductus arteriosus was still open and carried the extra blood away from the defect",
+        "The defect was still small at birth and enlarged to its present size over the following weeks as the heart grew",
+        "The newborn left ventricle was too weak to drive a fast jet through the defect",
+        "Fluid still in the newborn lungs muffled the sound of the murmur on the chest wall"
+       ],
+       "answer": 0,
+       "explanation": "A murmur needs blood moving fast through an opening. Here the hole is large, so it cannot hold a pressure difference and the two ventricles contract at the same pressure. Which way the blood goes is then decided by the resistance beyond each exit. On day 1 pulmonary vascular resistance is still close to systemic, so each ventricle sends its blood mostly to its own artery; little crosses the hole and what does cross moves slowly. Nothing about the hole changes over the next weeks. What changes is the resistance of the lungs. A small defect is the one that is heard in the first days, because it holds a pressure difference and its jet is fast."
+      }
+     ]
+    },
+    {
+     "title": "Six weeks: the presentation",
+     "prompt": "Now move the slider to 42 days. At six weeks he is brought in because feeds take 40 minutes and he falls asleep halfway through, his head is wet with sweat when he feeds, and he has gained only 300 g since birth. He breathes 68 times a minute with the lower ribs drawing in, his heart rate is 170, the liver is felt 3 cm below the ribs and his saturation is 98%. In the model the lung resistance has fallen to well under half of systemic: lung flow is now about 2.1 times body flow, and blood in the pulmonary artery is about 85% saturated because so much oxygen-rich blood has joined it.",
+     "state": {
+      "model": "pvr-fall",
+      "lesion": "126-large",
+      "inputs": {
+       "age_days": 42
+      },
+      "expect": {
+       "qpqs": 2.1,
+       "s_pa": 85,
+       "p_pa": 57
+      }
+     },
+     "questions": [
+      {
+       "stem": "What is the direct cause of his fast breathing?",
+       "choices": [
+        "A low arterial oxygen saturation, which drives breathing through the chemoreceptors",
+        "Metabolic acidosis from poor flow to the body, which he is compensating for by breathing off carbon dioxide",
+        "A raised left atrial pressure, which congests the lung veins and capillaries and makes the lungs stiff",
+        "A chest infection, to which babies with heart disease are prone",
+        "Compression of the trachea by an enlarged aorta and pulmonary artery"
+       ],
+       "answer": 2,
+       "explanation": "Everything that crosses the hole goes round the lungs and comes back. With lung flow at twice body flow, the left atrium receives twice its normal inflow and its pressure rises. The lung veins and capillaries drain into the left atrium, so their pressure rises with it, fluid is pushed into the lung tissue, and the lungs are also distended with blood on the arterial side. Wet, engorged lungs are stiff: each breath moves less air for the same effort, so he breathes fast and shallow with indrawing. His saturation is normal, because all the blood reaching the body has been through the lungs. This is too much flow through the lungs, not too little oxygen."
+      },
+      {
+       "stem": "Why does he sweat during feeds?",
+       "choices": [
+        "He has a low-grade fever from a chest infection, and his temperature peaks with the effort of each feed",
+        "The feeds are too concentrated and their calories raise his metabolic rate",
+        "The room is too warm for a baby who is breathing fast and wrapped for feeds",
+        "A raised venous pressure forces fluid out through the skin of the scalp",
+        "Sympathetic activity, raised to defend body flow, also drives the sweat glands, most in feeds"
+       ],
+       "answer": 4,
+       "explanation": "With so much of the left ventricle's output going back to the lungs, flow to the body tends to fall. The body defends it with the sympathetic nervous system and adrenaline-like hormones, which raise the heart rate and the force of contraction; that is why his resting rate is 170. The same nerves drive the sweat glands. Feeding is the hardest work a young infant does, so the drive, and the sweating, is greatest then and shows most on the head. The poor weight gain is arithmetic: energy is spent on breathing and on a heart pumping double its normal volume while intake is cut by short, tiring feeds."
+      },
+      {
+       "stem": "Which chambers would an echocardiogram show to be enlarged?",
+       "choices": [
+        "Right atrium and right ventricle",
+        "Right ventricle only",
+        "Right atrium and left atrium",
+        "Left atrium and left ventricle",
+        "All four chambers equally"
+       ],
+       "answer": 3,
+       "explanation": "Follow the extra blood. It leaves the left ventricle in systole, crosses the hole into a right ventricle that is already contracting with its outflow valve open, and passes almost straight out into the pulmonary artery. It returns through the pulmonary veins to the left atrium and then fills the left ventricle in diastole. The chambers that receive the extra volume during filling are the left atrium and the left ventricle, so they dilate. The right ventricle is a corridor for the shunt, not a reservoir: it carries a pressure load and thickens, but dilates little. The right atrium is not on the path at all and stays normal. An atrial septal defect, where blood crosses before the ventricles, loads the right atrium and right ventricle instead."
+      }
+     ]
+    },
+    {
+     "title": "The examination and the ECG",
+     "prompt": "On examination the apex beat is forceful and displaced. There is a soft systolic murmur at the lower left sternal border, a low-pitched rumble at the apex in the middle of diastole heard with the bell, and a loud second heart sound. The ECG drawn here is the lab's trace for a large VSD (drawn for 3 months; the pattern is the same): sinus tachycardia, a tall R wave in V6 with a q wave, a tall R wave in V1 and a broad notched P wave.",
+     "state": {
+      "ecg": "vsd-large-3m"
+     },
+     "questions": [
+      {
+       "stem": "What does the apical mid-diastolic rumble tell you?",
+       "choices": [
+        "He has congenital mitral stenosis as well as the septal defect",
+        "About twice the normal flow or more is crossing a normal mitral valve: the shunt is large",
+        "Pulmonary vascular resistance has risen and the shunt has begun to reverse",
+        "The aortic valve is leaking back into the left ventricle in diastole",
+        "The defect is small and restrictive, with a fast jet in diastole"
+       ],
+       "answer": 1,
+       "explanation": "The rumble reports volume. All the blood that went round the lungs has to pass from the left atrium to the left ventricle in diastole. A normal opening with a greatly increased flow behaves like a narrowed opening with a normal flow: the blood speeds up and becomes turbulent, giving a low-pitched rumble in the middle of diastole, when filling is fastest. It appears when lung flow is about twice body flow or more, so hearing it means the shunt is large whatever the systolic murmur sounds like. Nothing is wrong with the valve. A soft systolic murmur in an unwell infant with a big heart is not reassuring: it means the hole is so large that the ventricles are at equal pressure and the jet is slow."
+      },
+      {
+       "stem": "The ECG shows hypertrophy of both ventricles. If a later ECG showed right ventricular hypertrophy alone, with the left-sided signs gone, what would that suggest in a child who had not been operated on?",
+       "choices": [
+        "The defect has closed by itself, and the right ventricle has simply kept all the hypertrophy it had before closure",
+        "Less blood is crossing to the lungs: lung resistance has risen, or the outflow to the lungs has narrowed",
+        "The diuretic dose is too high and has left the left ventricle underfilled and small",
+        "The left ventricle has failed and is too weak to generate its usual voltage",
+        "A normal change with age, as the right ventricle stays dominant through infancy"
+       ],
+       "answer": 1,
+       "explanation": "The ECG follows the load on each ventricle. The left ventricle shows hypertrophy because it fills with and ejects the shunted volume; the right ventricle shows it because it works at systemic pressure. Remove the volume load and the left-sided signs go. In an unrepaired large defect the volume load disappears only if less blood is crossing to the lungs, which means either the resistance of the lung arteries has risen or an obstruction has developed on the way to the lungs, while the right ventricle is still at high pressure. Spontaneous closure would relieve both ventricles, not leave the right one hypertrophied. Right ventricular hypertrophy alone in a child with a large defect is therefore a warning of pulmonary vascular disease."
+      }
+     ]
+    },
+    {
+     "title": "Medical treatment",
+     "prompt": "The echocardiogram confirms a large perimembranous defect with left-to-right flow, a dilated left atrium and left ventricle, and pulmonary artery pressure equal to aortic. The heart is drawn at two months with typical values: 100 mmHg in both ventricles and both great arteries, 98% in the aorta, 85% in the pulmonary artery. A nurse asks whether he should have oxygen for his breathing, and whether his fluids should be restricted.",
+     "state": {
+      "lesion": "126-large"
+     },
+     "questions": [
+      {
+       "stem": "Which is the best initial treatment?",
+       "choices": [
+        "Oxygen by nasal cannula to keep the saturation at 100%, with furosemide at 10 mg/kg per dose",
+        "Digoxin and fluid restriction to two thirds of maintenance",
+        "Furosemide 1 to 2 mg/kg per dose every 6 to 12 hours, with feeds concentrated to 24 kcal/oz",
+        "Propranolol to slow the heart rate",
+        "Indomethacin to close the defect"
+       ],
+       "answer": 2,
+       "explanation": "The problem is too much volume passing through the lungs and the left heart, with a raised left atrial pressure pushing fluid into the lungs. A diuretic makes the kidneys excrete salt and water, the circulating volume and left atrial pressure fall, the lungs become drier and easier to move, and breathing and feeding improve. Furosemide is given at 1 to 2 mg/kg per dose every 6 to 12 hours; spironolactone, 1 to 3 mg/kg per day, is often added to offset the potassium furosemide loses. He needs more energy than normal and can take less volume, so each milliliter has to carry more: feeds are concentrated, usually to 24 kcal/oz, kept short and frequent, and topped up by nasogastric tube if needed. Restricting fluid takes away the calories that come with it. Digoxin has little to offer a muscle that is already contracting strongly, and no drug closes the hole."
+      },
+      {
+       "stem": "Why should he not be given oxygen routinely?",
+       "choices": [
+        "Oxygen is toxic to infant lungs at any concentration above air",
+        "Oxygen suppresses his drive to breathe and lets carbon dioxide rise",
+        "Oxygen would make the defect close too quickly and strain the right ventricle",
+        "Oxygen constricts the systemic arteries and raises the pressure the left ventricle faces",
+        "His saturation is normal, and oxygen lowers lung resistance and so increases the shunt"
+       ],
+       "answer": 4,
+       "explanation": "The pressure driving blood into his lungs is fixed at systemic level by the large hole, so flow to the lungs is set by their resistance: flow equals pressure divided by resistance. Oxygen relaxes pulmonary arteries. Lowering their resistance further sends still more blood round the lungs, raises left atrial pressure and makes the congestion worse, while adding nothing to a saturation that is already 98%. Anemia works in the same direction, because thinner blood flows through the lungs more easily, so iron deficiency is looked for and treated. A low saturation in a baby with a ventricular septal defect would itself be a reason to think again: it means another lesion, or a lung resistance high enough to reverse the shunt."
+      }
+     ]
+    },
+    {
+     "title": "When to close the defect",
+     "prompt": "After four weeks on furosemide, spironolactone and fortified feeds with nasogastric top-ups he is still breathing 60 times a minute and has gained 90 g. The heart is unchanged: the same large defect, the same pressures. His parents ask whether it would be safer to wait until he is bigger.",
+     "state": {
+      "lesion": "126-large"
+     },
+     "questions": [
+      {
+       "stem": "What is the best advice?",
+       "choices": [
+        "Wait until he weighs 6 kg, to lower the operative risk",
+        "Continue medical treatment until 2 years, because the defect may still close",
+        "Place a pulmonary artery band and close the defect at school age",
+        "Medical treatment has failed: refer for closure now, without waiting for a target weight",
+        "Close the defect only if the ratio of lung flow to body flow exceeds 3:1 at catheterization"
+       ],
+       "answer": 3,
+       "explanation": "Medical treatment has two purposes: to keep a baby growing until closure, and to give a defect that might shrink the time to do so. A baby who is still breathless and not gaining weight on full treatment has shown that neither is happening. Waiting gains nothing: he does not grow, and his lung arteries are exposed to systemic pressure and high flow the whole time. Operating on a small, undernourished baby is safer than waiting for a weight that never comes, and in practice these babies have surgery at three to six months. A band is a first stage for the few whose defects cannot be patched directly, such as multiple muscular defects, or who are unfit for bypass. Waiting to see whether a shunt above 2:1 persists after 24 months applies to a well child with normal pulmonary artery pressure, not to this one."
+      },
+      {
+       "stem": "A different infant of 5 months has a defect of the same size and a pulmonary artery pressure equal to aortic, but feeds well, breathes comfortably, is gaining weight and has a single loud second heart sound with no diastolic rumble. How should this be read?",
+       "choices": [
+        "Worrying: lung resistance has stayed high, putting the lung arteries at most risk; do not delay closure",
+        "Reassuring: he is thriving, so closure can safely wait until after 2 years of age",
+        "Reassuring: the defect is getting smaller on its own, so the shunt and the symptoms are falling with it",
+        "It indicates established Eisenmenger syndrome, so closure is now contraindicated",
+        "It shows that the medical treatment for heart failure is working well and should continue"
+       ],
+       "answer": 0,
+       "explanation": "Symptoms in a large defect come from the flow, and the flow comes from a low lung resistance. A baby with a large defect and systemic pressure in the pulmonary artery who has no breathlessness and no rumble has little extra flow, which can only mean the lung arteries are already resisting. That looks reassuring and is the opposite: these arteries are being exposed to full pressure and are at the highest risk of permanent vascular disease. A moderate or large defect with pulmonary artery pressure above about half of systemic is closed between 6 and 12 months even when the baby is growing, and by about six months in Down syndrome, where this pattern is commonest. A defect that was closing would let the right ventricular pressure fall. Eisenmenger syndrome, with a reversed shunt and cyanosis, is what early closure prevents."
+      }
+     ]
+    },
+    {
+     "title": "The operation and after",
+     "prompt": "At four months the defect is closed. On cardiopulmonary bypass the surgeon opens the right atrium, looks down through the tricuspid valve and sews a patch to the rim of the defect on its right ventricular side. The picture shows the circulation after: no blood crosses the septum.",
+     "state": {
+      "operation": "vsd-patch",
+      "step": 3
+     },
+     "questions": [
+      {
+       "stem": "Compared with the heart before the operation, which value has changed the most?",
+       "choices": [
+        "Aortic saturation, which rises from about 85% to 98% once the shunt has stopped",
+        "Left atrial saturation, which falls from 98% to about 70%",
+        "Left ventricular systolic pressure, which falls from 100 to about 25 mmHg",
+        "Systemic venous saturation, which rises from about 70% to 85%",
+        "Pulmonary artery saturation, from about 85% to 70%, with its pressure falling to normal"
+       ],
+       "answer": 4,
+       "explanation": "Before closure the pulmonary artery carried venous blood at 70% plus oxygen-rich blood at 98% that had crossed the hole, about 85% in all, at systemic pressure. With the patch in place nothing crosses, so the pulmonary artery carries venous blood only, at 70%, and lung flow equals body flow. The right ventricle and pulmonary artery return to their own low pressure, provided the lung arteries are healthy, which they are when a large defect is closed in the first months. The aortic saturation does not change: it was normal before, because a left-to-right shunt sends extra blood to the lungs and never sends venous blood to the body. The left atrium and ventricle, relieved of their volume load, return toward normal size over the following months."
+      },
+      {
+       "stem": "Why does the surgeon reach the defect through the right atrium and tricuspid valve instead of cutting into the right ventricle?",
+       "choices": [
+        "The right atrium lies closer to the breastbone, so the exposure is quicker",
+        "It avoids the need for cardiopulmonary bypass and cardioplegia",
+        "It leaves no scar in ventricular muscle to weaken the ventricle or disturb conduction",
+        "It makes the patch easier to see and measure on later echocardiograms",
+        "It keeps the surgeon well away from the tricuspid valve and its leaflets"
+       ],
+       "answer": 2,
+       "explanation": "The method of this operation is shaped by two constraints: getting to the hole without cutting the ventricle, and not injuring the bundle of His. A perimembranous defect lies just beyond the septal leaflet of the tricuspid valve, so it can be seen and patched by looking down through that valve from the opened right atrium. An incision in the right ventricle itself, used in the past, leaves a scar in working muscle that weakens the ventricle and disturbs conduction. The heart still has to be stopped and emptied, so bypass is needed either way, and the approach goes through the tricuspid valve, whose leaflet is held aside and sometimes detached and resewn. Along the lower back rim, where the bundle runs, the stitches are kept shallow and away from the edge."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gray-newborn",
+   "title": "The gray newborn on day 4",
+   "articles": [
+    253,
+    675
+   ],
+   "summary": "A baby discharged well at 48 hours comes back gray and breathless on day 4. The body depends on a closing duct. Use the duct models to see why the saturation can look good in shock, start prostaglandin at the right dose, and learn why oxygen can harm; then compare hypoplastic left heart with critical coarctation.",
+   "steps": [
+    {
+     "title": "At the door",
+     "prompt": "A term girl who went home feeding well at 48 hours is brought back on day 4. She fed poorly yesterday and is now gray, mottled and floppy, breathing 80 times a minute. Pulses are barely felt in all four limbs, the liver is 4 cm below the ribs, the second heart sound is single and loud and there is no murmur. Saturation is 85% in the right hand and 85% in the foot. Blood gas: pH 7.08, lactate 9 mmol/L. The model shows a hypoplastic left heart with the duct narrowed to 45% of its diameter: aortic saturation 84%, but flow to the body down from 3.0 to 1.7 L/min/m2 and venous saturation 41%. The numbers are those of a teaching model.",
+     "state": {
+      "model": "duct-systemic",
+      "lesion": "253-newborn",
+      "inputs": {
+       "duct": 0.45
+      },
+      "expect": {
+       "s_ao": 84,
+       "s_sv": 41,
+       "qs": 1.7,
+       "qpqs": 3.2
+      }
+     },
+     "questions": [
+      {
+       "stem": "What is the most important first treatment?",
+       "choices": [
+        "Antibiotics and a 20 mL/kg fluid bolus for presumed sepsis, with an echocardiogram tomorrow if she does not improve",
+        "Prostaglandin E1 infusion started now, together with antibiotics, without waiting for an echocardiogram",
+        "100% oxygen by mask to bring the saturation above 95%",
+        "An adrenaline infusion at high dose to restore the blood pressure",
+        "Echocardiography first, and prostaglandin only if a duct-dependent lesion is confirmed"
+       ],
+       "answer": 1,
+       "explanation": "A newborn who was well and becomes gray, breathless and shocked between day 2 and day 7 is following the timetable of a closing duct, and has a duct-dependent lesion of the left heart until shown otherwise. Sepsis looks the same at the door and cannot be excluded at the bedside, so antibiotics and prostaglandin are started together. Prostaglandin is given on suspicion because the harm of giving it unnecessarily for a few hours is small and the harm of a closed duct is death. Weak pulses in all four limbs, a single loud second sound and a large liver all point to the heart. Oxygen and high doses of vasoconstrictor both push blood toward the lungs and away from the body, as later steps show."
+      },
+      {
+       "stem": "She is in shock, yet her saturation is 85%. Why is it not lower?",
+       "choices": [
+        "As the duct narrows, output that cannot reach the body goes round the lungs and returns oxygenated",
+        "The oximeter overreads when the skin is poorly perfused, so her true saturation is much lower than it reads",
+        "Her lungs are compensating by extracting more oxygen from the air with each deep breath",
+        "Fetal hemoglobin keeps her saturation high even when the oxygen pressure is low",
+        "The small left ventricle is still supplying the upper body with fully oxygenated blood"
+       ],
+       "answer": 0,
+       "explanation": "One ventricle feeds two paths in parallel, the lungs and, through the duct, the body. When the duct narrows the path to the body becomes the harder one, and the output that can no longer go there is driven through the lungs. So much blood then returns from the lungs fully oxygenated that the mixture in the ventricle stays well saturated, even though very little of it reaches the tissues. In the model, flow to the lungs is more than three times flow to the body. The tissues, starved of flow, strip the blood that does arrive, which is why the venous saturation has fallen to about 41% and lactic acid is accumulating. The saturation is always read with the pulses, the urine output and the lactate."
+      }
+     ]
+    },
+    {
+     "title": "Which left heart lesion?",
+     "prompt": "While the infusion is drawn up, think about the anatomy. The heart drawn here is hypoplastic left heart syndrome with the duct open: blood from the lungs crosses the atrial septum, mixes with venous blood in the right atrium, and the right ventricle pumps the mixture to the lungs and, through the duct, to the whole body, including backward round the arch to the head, the arms and the coronary arteries. Typical saturations: 55% in the veins, 98% from the lungs, 80% in the aorta.",
+     "state": {
+      "lesion": "253-newborn"
+     },
+     "questions": [
+      {
+       "stem": "Which bedside finding fits hypoplastic left heart syndrome and argues against critical coarctation of the aorta?",
+       "choices": [
+        "Absent femoral pulses with a strong pulse in the right arm and a normal saturation there",
+        "A saturation 10 points lower in the foot than in the right hand",
+        "Weak pulses in all four limbs with the same saturation in the right hand and the foot",
+        "A large liver with a gallop rhythm and fast, labored breathing",
+        "A metabolic acidosis with a raised lactate and a low urine output"
+       ],
+       "answer": 2,
+       "explanation": "In hypoplastic left heart the whole body, arms included, is supplied through the duct from one mixing chamber. When the duct narrows the pulses weaken in all four limbs together, and because every artery carries the same mixture the right hand and the foot read the same. In coarctation a working left ventricle supplies the head and arms with blood from the lungs, so the right arm keeps its pulse and a normal saturation until late; only the lower body depends on the duct, so the femoral pulses go first and the foot may be less saturated than the hand. A large liver and lactic acidosis are common to both. One caution: once the left ventricle has failed in coarctation the arm pulses weaken too, and the difference becomes harder to find."
+      },
+      {
+       "stem": "Why is the heart muscle itself especially at risk in this circulation?",
+       "choices": [
+        "The coronary arteries arise from the pulmonary artery and receive venous blood",
+        "Blood at 80% saturation carries too little oxygen for heart muscle to survive",
+        "The right ventricle has no coronary supply of its own and depends on the left",
+        "The coronary arteries are compressed by the dilated right ventricle in systole",
+        "Coronary blood arrives backward down a tiny ascending aorta, at a low diastolic pressure"
+       ],
+       "answer": 4,
+       "explanation": "Heart muscle is supplied mainly in diastole, and the driving pressure is the diastolic pressure in the aortic root. In hypoplastic left heart the coronary arteries are reached by the longest and narrowest path in the circulation: through the duct, backward round the arch and down an ascending aorta that may be only 1 to 3 mm wide. Diastolic pressure is also low, because during diastole blood runs from the aorta back through the duct into the low-resistance lungs. The single ventricle, working at systemic pressure, therefore has the most precarious supply of any organ. Whenever aortic pressure falls the heart muscle is the first tissue to suffer, and a failing heart lowers the pressure further."
+      }
+     ]
+    },
+    {
+     "title": "Prostaglandin",
+     "prompt": "The prostaglandin E1 infusion is started through a secure line and a second line is placed. Within the hour pulses return, the capillary refill shortens and she passes urine. In the model the duct is fully open again: flow to the body is back to 3.0 L/min/m2 and the aortic saturation has fallen slightly, from 84% to 80%.",
+     "state": {
+      "model": "duct-systemic",
+      "lesion": "253-newborn",
+      "inputs": {
+       "duct": 1
+      },
+      "expect": {
+       "s_ao": 80,
+       "s_sv": 55,
+       "qs": 3.0
+      }
+     },
+     "questions": [
+      {
+       "stem": "What starting dose is right for this shocked baby with a closing duct?",
+       "choices": [
+        "0.001 to 0.005 micrograms/kg/min",
+        "0.01 to 0.03 micrograms/kg/min",
+        "0.05 to 0.1 micrograms/kg/min",
+        "0.5 to 1 micrograms/kg/min",
+        "A bolus of 5 micrograms/kg followed by 1 microgram/kg/min"
+       ],
+       "answer": 2,
+       "explanation": "The dose depends on what the duct is doing. A baby in shock or with a closing duct needs the duct reopened and starts at 0.05 to 0.1 micrograms/kg/min by continuous intravenous infusion. The lower range, 0.01 to 0.03 micrograms/kg/min, is for a baby diagnosed before birth whose duct is known to be wide open, and it is also the range the dose is reduced to once the duct has reopened and perfusion has returned: the lowest dose that keeps it open, because the side effects are dose-related. Apnea is the dangerous one, commonest soon after starting and at higher doses, so the means to ventilate must be at hand, especially for transfer."
+      },
+      {
+       "stem": "After the duct reopened her saturation fell from 85% to 80%. How should that be read?",
+       "choices": [
+        "The prostaglandin is failing to hold the duct fully open, and the dose should therefore be doubled",
+        "She is developing lung disease, and the inspired oxygen should be increased",
+        "The atrial septum has become restrictive, holding back blood from the lungs",
+        "The expected sign of success: flow has moved back to the body, and oxygen delivery has risen",
+        "It is an artifact of poor perfusion; the probe should be moved to the right hand"
+       ],
+       "answer": 3,
+       "explanation": "Oxygen delivery to the tissues is flow multiplied by oxygen content, and before the infusion she had plenty of saturation and almost no flow. Reopening the duct lowers the resistance of the path to the body, so the ventricle's output redistributes: less circles through the lungs, more reaches the body. A smaller share of the mixture is now freshly oxygenated blood, so the saturation drifts down, but body flow has nearly doubled, the venous saturation has risen from about 41% to 55% and lactate will fall. The response to prostaglandin in a duct-dependent systemic circulation is judged by pulses, urine output and acidosis, not by the oximeter. A target of 75 to 85% is exactly where she is."
+      }
+     ]
+    },
+    {
+     "title": "Oxygen",
+     "prompt": "A well-meaning colleague sees a saturation of 80% and turns the oxygen up. The saturation rises to 84% and everyone relaxes. Half an hour later the pulses are weaker again and the lactate, which had been falling, is rising. The model shows the duct wide open with the effect of the extra oxygen applied (one input moved from 13 to 6): aortic saturation 84%, flow to the body 1.8 L/min/m2, oxygen delivery about half of normal where it had been about 0.8.",
+     "state": {
+      "model": "duct-systemic",
+      "lesion": "253-newborn",
+      "inputs": {
+       "pvr": 6
+      },
+      "expect": {
+       "s_ao": 84,
+       "qs": 1.8,
+       "qpqs": 3.0,
+       "oxygen_delivery": 0.5
+      }
+     },
+     "questions": [
+      {
+       "stem": "Why did oxygen make her worse while the saturation improved?",
+       "choices": [
+        "Oxygen made the duct constrict again in spite of the prostaglandin infusion",
+        "Oxygen slowed her heart rate and so lowered the ventricle's total output",
+        "Oxygen depressed her breathing, so that carbon dioxide and the acidosis rose",
+        "Oxygen relaxed the lung arteries, so the lungs took more of the output and the body less",
+        "High oxygen is directly toxic to the newborn heart muscle and weakens it"
+       ],
+       "answer": 3,
+       "explanation": "With a wide duct the lungs and the body are fed from the same pressure, so the output divides in inverse proportion to their resistances. Oxygen relaxes lung arteries. Halving the lung resistance roughly doubles the ratio of lung flow to body flow, and because the ventricle has only one output to share, what the lungs gain the body loses. The blood reaching the body is a little better oxygenated, but there is far less of it, so less oxygen is delivered, and the low-resistance lungs also drain the aorta in diastole and underfill the coronary arteries. Overventilation does the same through a low carbon dioxide and an alkaline pH. That is why these babies are nursed in air, with oxygen kept for a collapse, a very low saturation or diseased lungs."
+      },
+      {
+       "stem": "In a newborn with hypoplastic left heart, taking the pulmonary veins as 100% and the tissues as extracting 25 points, what does an arterial saturation of 90% imply?",
+       "choices": [
+        "A well balanced circulation, with lung and body flows about equal",
+        "Lung flow about half of body flow, with most of the output reaching the body",
+        "Lung flow about 2.5 times body flow: under a third of the output reaches the body",
+        "That the atrial septum is restrictive and holding blood back in the lungs",
+        "That the duct has closed and the lungs receive the whole output"
+       ],
+       "answer": 2,
+       "explanation": "With complete mixing the arterial saturation is the average of pulmonary venous and systemic venous blood weighted by their flows, which rearranges to: lung flow over body flow equals (arterial minus venous) divided by (pulmonary venous minus arterial). At 90%, with venous blood 25 points lower at 65%, that is (90 − 65) ÷ (100 − 90) = 2.5. Of every 3.5 parts the ventricle pumps, 1 reaches the body: about 29%. At 75% the same sum gives 1.0 and at 80% it gives 1.25, which is why the target before surgery is about 75 to 85%, and why a reading in the 90s is a warning, not a comfort. A restrictive atrial septum does the opposite: it holds blood back in the lungs and the saturation is low."
+      }
+     ]
+    },
+    {
+     "title": "Reading the balance",
+     "prompt": "The oxygen is turned back to air. She is intubated for transfer. A blood sample from a central venous line shows a venous saturation of 40% while the arterial saturation is 80%. The heart is drawn again with its typical balanced values (veins 55%, aorta 80%) for comparison.",
+     "state": {
+      "lesion": "253-newborn"
+     },
+     "questions": [
+      {
+       "stem": "With an arterial saturation of 80%, a venous saturation of 40% and pulmonary veins at 100%, what is the ratio of lung flow to body flow?",
+       "choices": [
+        "0.5",
+        "1.0",
+        "1.25",
+        "2.0",
+        "4.0"
+       ],
+       "answer": 3,
+       "explanation": "Lung flow over body flow equals (arterial minus systemic venous) divided by (pulmonary venous minus arterial): (80 − 40) ÷ (100 − 80) = 2. Had the tissues been extracting the usual 25 points, the venous saturation would have been 55% and the same arterial reading would have given (80 − 55) ÷ 20 = 1.25. The arterial number is on target in both cases, and that is the trap. When output to the body is low the tissues extract more, the venous saturation falls, and the true ratio is higher than the oximeter suggests. An arterial saturation of 80% with a venous saturation of 40% means the body is still receiving too little blood."
+      },
+      {
+       "stem": "She is now on a ventilator. Which settings and measures protect flow to her body?",
+       "choices": [
+        "Air, with ventilation set to keep carbon dioxide normal or slightly high, and the baby kept warm and calm",
+        "100% oxygen and a fast rate, to keep the carbon dioxide low",
+        "High-dose noradrenaline to raise the blood pressure",
+        "Allowing her to cool, to reduce oxygen consumption",
+        "Deep sedation with 100% oxygen and a sodium bicarbonate infusion to keep the blood alkaline and the lungs open"
+       ],
+       "answer": 0,
+       "explanation": "Two resistances set the balance, and each can be nudged. Lung resistance is lowered by oxygen, by a low carbon dioxide and by an alkaline pH, all of which a ventilator makes easy to produce by accident; so she is ventilated in air and the carbon dioxide is kept normal or slightly high, which keeps the lung resistance up. Systemic resistance is raised by cold, pain, agitation and large doses of vasoconstrictor, each of which pushes blood toward the lungs; so she is kept warm and calm, inotropes are used in moderate doses, and a systemic vasodilator such as milrinone can move flow back toward the body. Feeds are given cautiously or not at all, because a low diastolic pressure leaves the gut short of blood and raises the risk of necrotizing enterocolitis."
+      }
+     ]
+    },
+    {
+     "title": "If it had been coarctation",
+     "prompt": "Now the other baby who arrives gray in the first week: critical coarctation. Here the left ventricle works, and supplies the head and arms; while the duct is open the right ventricle supplies the lower body through it. The model shows the duct open: the right hand reads 98% and the foot 84%, and the lower body is well perfused. How much of the lower body's flow crosses the narrowing is not given by any source, so these numbers are illustrative only.",
+     "state": {
+      "model": "duct-coarctation",
+      "lesion": "new-coarctation-of-the-aorta-duct-open",
+      "inputs": {
+       "duct": 1
+      },
+      "expect": {
+       "s_feet": 84,
+       "hand_foot_difference": 14
+      }
+     },
+     "questions": [
+      {
+       "stem": "Why is the foot less saturated than the right hand while the duct is open?",
+       "choices": [
+        "The legs extract more oxygen than the arms, lowering the saturation in the foot",
+        "The oximeter reads falsely low on a cold, poorly perfused foot",
+        "The narrowing removes oxygen from the blood that is forced through it",
+        "Blood slowed by the narrowing loses oxygen to the aortic wall below it",
+        "Through the duct the foot receives right ventricular blood that has not been to the lungs"
+       ],
+       "answer": 4,
+       "explanation": "The right hand is supplied by the left ventricle before the duct joins the aorta, with blood that has just come from the lungs, so its saturation is normal. Below the narrowing the descending aorta receives blood from two sources: the little that passes the narrowing from the left ventricle, and blood from the right ventricle that comes through the duct from the pulmonary artery without having been to the lungs. The foot reads their mixture. This is differential cyanosis, and the difference is often too small to see, which is why the newborn screen measures both sites and counts a difference of more than 3 points as abnormal. The screen still misses most coarctations, because in many the lower body is supplied mainly round the narrowing while the duct is open and both readings are normal."
+      },
+      {
+       "stem": "In critical coarctation, femoral pulses often return on prostaglandin even when the duct itself cannot be seen to reopen. Why?",
+       "choices": [
+        "Prostaglandin strengthens the contraction of the left ventricle",
+        "Prostaglandin relaxes the ductal tissue in the wall of the aorta, widening the passage beside the narrowing",
+        "Prostaglandin dilates the femoral arteries",
+        "Prostaglandin raises the blood pressure in the legs by constricting the arteries of the head and the arms above the narrowing",
+        "Prostaglandin opens collateral arteries round the narrowing within minutes"
+       ],
+       "answer": 1,
+       "explanation": "Two things go wrong when the duct closes in coarctation. The right ventricle's route to the lower body shuts, and the ductal muscle that extends into the wall of the aorta contracts, so the funnel-shaped space beside the shelf disappears and the passage from the arch narrows to a pinhole. Prostaglandin relaxes ductal muscle wherever that muscle is, and so it reverses both: the duct reopens, and the passage beside the shelf widens so that more blood from the left ventricle gets through. Either effect can be enough to bring back the femoral pulses, warm the legs and start urine flowing. Collateral arteries take weeks to months to develop, which is why they protect the older child and not the newborn."
+      }
+     ]
+    },
+    {
+     "title": "The duct closed, and the timing of repair",
+     "prompt": "This is the coarctation baby as first seen: the duct has closed. Only a trickle crosses the narrowing, the femoral pulses have gone, the kidneys and gut are underperfused and the left ventricle, pumping against a nearly closed outlet, is failing. In the model the difference between hand and foot has vanished, not because the feet are well supplied but because the little blood that reaches them all comes from the left ventricle. After 12 hours on prostaglandin, ventilation and a moderate dose of inotrope, her femoral pulses are palpable, urine is flowing and the lactate has fallen from 11 to 3 mmol/L.",
+     "state": {
+      "model": "duct-coarctation",
+      "lesion": "new-coarctation-of-the-aorta-duct-closed",
+      "inputs": {},
+      "expect": {
+       "hand_foot_difference": 0,
+       "s_feet": 98
+      }
+     },
+     "questions": [
+      {
+       "stem": "When should the coarctation be repaired?",
+       "choices": [
+        "Immediately on arrival, before any resuscitation, because only surgery can relieve the obstruction to the lower body",
+        "Once the acidosis has cleared, urine output has returned and the creatinine is falling, usually within a day or two",
+        "At 3 to 6 months, when the aorta is larger",
+        "Only if the femoral pulses disappear again when prostaglandin is stopped",
+        "After a full two-week course of antibiotics"
+       ],
+       "answer": 1,
+       "explanation": "The collapsed newborn is treated in two stages: the duct is reopened and the baby brought out of shock, and only then is the aorta repaired. Operating on a baby who is acidotic and in kidney failure carries a much higher risk than operating a day or two later on one whose organs have recovered, so prostaglandin buys the time for the acidosis to clear, urine to return and the creatinine to fall. It is a bridge of days, not a treatment, and there is no reason to wait for growth. The exception runs the other way: a baby who does not improve on prostaglandin has an obstruction that drugs cannot relieve, and is operated on without further delay."
+      },
+      {
+       "stem": "With the duct closed, the saturation in the foot equals that in the hand. What does this show about a normal hand and foot saturation in a newborn?",
+       "choices": [
+        "It excludes coarctation, because the duct must be closed or the narrowing mild",
+        "It shows that the lower body is well perfused, whatever the pulses feel like",
+        "It does not exclude coarctation; the pulses and the arm and leg pressures decide",
+        "It shows that the duct is open and supplying both sites equally",
+        "It means the oximeter is faulty, because a difference was expected"
+       ],
+       "answer": 2,
+       "explanation": "The oximeter measures how well the blood under the probe is oxygenated, not how much of it there is. A foot is less saturated than the hand only when right ventricular blood is reaching it through the duct. If the lower body is supplied round the narrowing by the left ventricle, whether generously while the duct is open or as a trickle once it has closed, that blood has all been through the lungs and the reading is normal. So a normal pair of saturations cannot exclude coarctation, at screening or at the door. What separates it is found with a hand and a cuff: femoral pulses absent or much weaker than the right brachial pulse, and a systolic pressure lower in the leg than in the right arm."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "alcapa",
+   "title": "The 10-week-old labelled with cardiomyopathy",
+   "articles": [
+    554
+   ],
+   "summary": "A 10-week-old treated for bronchiolitis gets worse after a fluid bolus and is found to have a large, poorly contracting left ventricle. The ECG shows an infarct. Find the cause before the label of dilated cardiomyopathy sticks, and follow what is done about it.",
+   "steps": [
+    {
+     "title": "Worse after fluid",
+     "prompt": "A 10-week-old boy, well at birth and at his first checks, has fed poorly for two weeks. His mother says he starts a feed hungrily, then breaks off, cries as if in pain, turns pale and sweaty, and settles after a few minutes; she was told it was colic. Today he has a runny nose and a positive viral test, is breathing 70 times a minute with wheeze, and was given a 20 mL/kg saline bolus for presumed dehydration. An hour later he is breathing faster, his heart rate is 185, the liver edge has moved down and his saturation has fallen. No heart defect is known: as far as anyone can tell his heart is the normal one drawn here.",
+     "state": {
+      "lesion": "normal"
+     },
+     "questions": [
+      {
+       "stem": "What does his deterioration after the fluid bolus most strongly suggest?",
+       "choices": [
+        "Persisting dehydration: the bolus was too small and should be repeated at once",
+        "Bronchiolitis following its usual course, which worsens over the first days",
+        "A failing left ventricle that was already full; the diagnosis must change before more fluid",
+        "An allergic reaction to the saline, with bronchospasm and capillary leak",
+        "Bacterial pneumonia complicating the virus, which needs antibiotics"
+       ],
+       "answer": 2,
+       "explanation": "A dehydrated infant improves with volume. A failing left ventricle is already full and working at a high filling pressure; added volume raises left atrial and pulmonary venous pressure further and produces pulmonary edema, so breathing, heart rate and saturation all get worse, and the liver enlarges as pressure backs up. Wheeze does not make the problem respiratory: swollen airways and a large left atrium pressing on the left main bronchus produce it in heart failure, which is why these infants are treated for bronchiolitis. Deterioration after a bolus should prompt an ECG, a chest film for heart size and an echocardiogram, not another bolus. An intercurrent virus is a common moment for a heart with no reserve to declare itself."
+      },
+      {
+       "stem": "What is the most likely explanation for the episodes of crying, pallor and sweating during feeds?",
+       "choices": [
+        "Gastroesophageal reflux: acid reaching the esophagus during feeds causes pain",
+        "Infantile colic, which commonly peaks in the evening at around six weeks of age and resolves by four months",
+        "Hypoglycemia between feeds, which is relieved once the feed has been taken",
+        "Breath-holding spells, triggered by frustration and crying during the feed",
+        "Myocardial ischemia: feeding raises the heart's demand and shortens diastole, when it is fed"
+       ],
+       "answer": 4,
+       "explanation": "Feeding is the hardest work a young infant does. Sucking, swallowing and breathing in turn raise the heart rate and the oxygen demand of the heart muscle. If the left ventricle's supply cannot increase, demand rises as supply falls, because a faster rate shortens diastole, the only time the ventricle is fed. The muscle becomes ischemic and the infant breaks off the feed, cries, turns pale and sweaty, and settles with rest: the pattern of exertional angina in a patient who cannot report it. True colic is crying, classically in the evening, in an infant who feeds well, grows normally and is well between episodes. Here the episodes cluster around feeds and the weight gain has fallen away."
+      }
+     ]
+    },
+    {
+     "title": "The ECG",
+     "prompt": "The chest film shows a large heart and congested lungs. The echocardiogram on call reports a dilated left ventricle that contracts poorly, with mitral regurgitation, and the note reads: dilated cardiomyopathy or myocarditis. Before accepting that, look at the 12-lead ECG drawn here, starting with leads I and aVL.",
+     "state": {
+      "ecg": "alcapa-3m"
+     },
+     "questions": [
+      {
+       "stem": "Which finding on this ECG points to an anomalous left coronary artery instead of cardiomyopathy?",
+       "choices": [
+        "Deep, wide Q waves in I, aVL and V4 to V6 with inverted T waves, and none in II, III or aVF",
+        "Small, narrow q waves in leads II, III and aVF and in V5 and V6",
+        "Sinus tachycardia at 160 a minute in an infant lying quietly at rest",
+        "Tall R waves in the right chest leads with right axis deviation for his age",
+        "Low QRS voltages in all the limb leads and all the chest leads"
+       ],
+       "answer": 0,
+       "explanation": "This is the pattern of an anterolateral infarct. A Q wave counts as abnormal here when it is 3 mm or more deep and 30 ms or more wide, typically as a QR complex with an inverted T wave, and lead aVL is the best single place to look. Leads I, aVL and V4 to V6 face the front and side of the left ventricle, the territory of the left coronary artery. Leads II, III and aVF look at the underside of the heart, which is supplied by the normal right coronary artery, so they show no Q waves. Small narrow q waves in the inferior leads and in V5 and V6 are normal in infants, as is right ventricular dominance. Tachycardia is common to every cause of heart failure, and low voltages suggest myocarditis."
+      },
+      {
+       "stem": "Why does dead muscle in the side wall produce a deep Q wave in the leads that face it?",
+       "choices": [
+        "Dead muscle generates a large current flowing away from the lead",
+        "Conduction through the left bundle branch is delayed, so the septum fires late",
+        "The septum is activated from right to left instead of left to right",
+        "Through the dead wall the lead sees only the far wall, whose activation moves away from it",
+        "The enlarged left atrium's activation overlaps and is added to the start of each QRS complex"
+       ],
+       "answer": 3,
+       "explanation": "A lead writes an upward deflection when the wave of activation moves toward it and a downward one when it moves away. Normally the thick side wall facing leads I, aVL, V5 and V6 activates toward them and writes a tall R wave. Infarcted muscle produces no current at all. With no forces coming from the wall in front of it, the lead sees only what is happening on the far side of the heart, where activation is moving away, so the QRS begins with a deep, wide downward deflection and the R wave that the wall should have written is small or missing. For the same reason the R waves fail to grow from V2 to V4 over the infarcted front wall, a clue even when Q waves are absent."
+      }
+     ]
+    },
+    {
+     "title": "Why now, at ten weeks",
+     "prompt": "Suppose the left coronary artery arises from the pulmonary artery instead of the aorta. The model shows a heart with normal lungs and no shunt at 70 days of age: mean pulmonary artery pressure has fallen to about 13 mmHg. Move the age slider back to day 1 to see where it started, at about 39 mmHg. The numbers are those of a teaching model.",
+     "state": {
+      "model": "pvr-fall",
+      "lesion": "normal",
+      "inputs": {
+       "age_days": 70
+      },
+      "expect": {
+       "p_pa": 13
+      }
+     },
+     "questions": [
+      {
+       "stem": "Why was this baby well in his first weeks and ischemic at two to three months?",
+       "choices": [
+        "The anomalous artery narrowed progressively at its origin as he grew",
+        "As pulmonary artery pressure fell, left coronary flow reversed and drained into the pulmonary artery",
+        "Fetal hemoglobin was replaced by adult hemoglobin, which carries less oxygen at the same oxygen pressure",
+        "The duct closed and cut off the supply of aortic blood to the left coronary artery",
+        "The left ventricle grew faster than a normally arising coronary supply could follow"
+       ],
+       "answer": 1,
+       "explanation": "At birth the pulmonary artery is at high pressure, so it perfuses the left coronary artery adequately, though with venous blood. Over the first weeks lung resistance falls and pulmonary artery pressure falls with it, to a level far below the aortic diastolic pressure that fills the right coronary artery. The two coronary systems are joined by collaterals. Once the pressure at the pulmonary end is the lower, blood runs from the right coronary artery through the collaterals into the left coronary artery and out into the pulmonary artery, away from the muscle it should feed: coronary steal. The front and side of the left ventricle become ischemic and then infarct. That is why the typical patient presents at about two to three months, on the timetable of the fall in lung resistance."
+      }
+     ]
+    },
+    {
+     "title": "The echocardiogram, repeated with a question",
+     "prompt": "The echocardiogram is repeated with one specific request: show where each coronary artery arises and which way blood flows in it. No left coronary artery can be shown leaving the aorta. A vessel is seen entering the pulmonary artery, with flow in it running toward the pulmonary artery, and the right coronary artery is large. The picture shows the anatomy and the direction of flow.",
+     "state": {
+      "operation": "alcapa-reimplantation",
+      "step": 0
+     },
+     "questions": [
+      {
+       "stem": "Color Doppler shows many small vessels with flow in the ventricular septum. How are these collaterals told apart from multiple small muscular ventricular septal defects?",
+       "choices": [
+        "Collaterals are found only near the apex, and septal defects only near the base",
+        "Flow in collaterals is continuous through the cycle; flow through a septal defect is systolic",
+        "Flow through septal defects runs from right to left at this age",
+        "Collaterals are too small to show with color Doppler, so these must be defects",
+        "Septal defects are always single, so many small jets must be collaterals"
+       ],
+       "answer": 1,
+       "explanation": "A ventricular septal defect connects two ventricles, and blood crosses it when the ventricles contract and the pressure difference between them exists, so its flow is systolic. Collaterals are arteries carrying blood from the right coronary system to the left, driven by the pressure difference between the aorta and the pulmonary artery, which is present throughout the cycle, so their flow is continuous. Seeing them, a large right coronary artery and reversed flow in the left coronary artery makes the steal visible, and the reversed flow is often easier to find than the origin itself. The safeguard against a misleading image is to require forward flow from the aorta into the left coronary artery on color Doppler before calling the origin normal."
+      },
+      {
+       "stem": "Which statement about making the diagnosis of dilated cardiomyopathy in an infant is correct?",
+       "choices": [
+        "A normal ECG excludes ALCAPA, so specific coronary imaging is not needed",
+        "A viral illness in the preceding weeks establishes myocarditis as the cause",
+        "Both coronary arteries must be shown arising from the aorta with forward flow",
+        "Coronary imaging is needed only when Q waves are present on the ECG",
+        "A very high troponin and NT-proBNP distinguish ALCAPA from cardiomyopathy"
+       ],
+       "answer": 2,
+       "explanation": "ALCAPA, dilated cardiomyopathy and myocarditis reach the same end point, a dilated, poorly contracting left ventricle in an infant, but ALCAPA is a surgical disease that goes on infarcting the heart until the coronary origin is corrected. No feature short of imaging the coronary arteries separates them reliably. In a series of 188 children, 66% had pathological Q waves at presentation, 26% had an abnormal ECG without them and 8% had a normal ECG, so the ECG is not classical in a third. A viral illness often precedes the presentation of all three, and troponin and NT-proBNP rise in all three. Showing two coronary arteries arising from the aorta is therefore a required step, and if echocardiography cannot show it, CT angiography or catheterization should."
+      }
+     ]
+    },
+    {
+     "title": "Before and during the operation",
+     "prompt": "He is transferred to a cardiac surgical center and the operation is planned for the next day. Overnight he is sedated and ventilated, with a diuretic and a low dose of inotrope. The picture shows the first move once he is on cardiopulmonary bypass: the surgeon tightens snares round the right and left pulmonary arteries.",
+     "state": {
+      "operation": "alcapa-reimplantation",
+      "step": 1
+     },
+     "questions": [
+      {
+       "stem": "Which ventilator strategy is appropriate while he waits for surgery?",
+       "choices": [
+        "100% oxygen and overventilation, to dilate the lung arteries and so offload the struggling heart",
+        "High airway pressures to raise the pressure in the chest and reduce afterload",
+        "Air only, accepting a saturation of 75 to 85% as in a mixing lesion",
+        "Inhaled nitric oxide to lower the pulmonary artery pressure",
+        "Oxygen only to keep the saturation normal, with carbon dioxide kept in the normal range"
+       ],
+       "answer": 4,
+       "explanation": "The steal is driven by the difference between the pressure in the coronary arteries and the pressure in the pulmonary artery. Anything that lowers pulmonary artery pressure widens that difference and takes more blood away from the muscle. High concentrations of oxygen, overventilation and nitric oxide all relax the lung arteries, so they are avoided: oxygen is given to keep the saturation normal and no more, and carbon dioxide is kept normal. This teaching rests on physiology and case experience, not on trials. A target of 75 to 85% belongs to mixing lesions; this baby's blood all passes through the lungs. For the same reason his blood pressure is supported, because both coronary territories now depend on aortic diastolic pressure."
+      },
+      {
+       "stem": "Why are the pulmonary arteries snared as soon as bypass begins?",
+       "choices": [
+        "To stop blood from entering the lungs and damaging them during the period when they are not ventilated",
+        "To prevent air from the open heart from embolizing to the lungs",
+        "To raise the pressure in the right ventricle and keep it from collapsing",
+        "Pulmonary artery pressure falls near zero, so coronary flow and cardioplegia would drain into it",
+        "To distend the pulmonary artery and make the left coronary origin easier to see"
+       ],
+       "answer": 3,
+       "explanation": "Once the machine has taken over, the right heart is empty and the pressure in the pulmonary artery falls close to zero. The difference that drives the steal is then at its greatest: blood entering either coronary artery runs through the collaterals and out into the pulmonary artery, and so would the cardioplegia solution, the cold potassium-rich solution that stops and protects the heart. A ventricle that is already ischemic would go unprotected through the period of arrest. Closing off the pulmonary arteries holds the pressure up at the exit, and a vent in the left ventricle stops the weak ventricle from being stretched by blood returning to it. It is the same physiology as the oxygen question, carried to its extreme."
+      }
+     ]
+    },
+    {
+     "title": "Reimplantation",
+     "prompt": "The pulmonary artery is opened and the mouth of the left coronary artery is found on its back wall. It is cut out together with a generous disc of the surrounding wall, the button, freed until it reaches the aorta without tension, and sewn into a matching hole in the side of the aorta above the aortic valve. The gap in the pulmonary artery is closed with a patch of his own pericardium. The picture shows the finished repair.",
+     "state": {
+      "operation": "alcapa-reimplantation",
+      "step": 3
+     },
+     "questions": [
+      {
+       "stem": "What does the repair achieve that tying off the anomalous artery where it leaves the pulmonary artery would not?",
+       "choices": [
+        "It gives a two-coronary system: the left coronary artery filled with oxygen-rich blood at aortic pressure",
+        "It stops the coronary steal, so that blood from the collaterals no longer drains away into the pulmonary artery",
+        "It can be done without cardiopulmonary bypass, through the side of the chest",
+        "It closes the collaterals between the two coronary systems at once",
+        "It corrects the mitral regurgitation by relieving papillary muscle ischemia at once"
+       ],
+       "answer": 0,
+       "explanation": "Ligation, one of the early operations, also stops the steal: with the exit tied, blood arriving through the collaterals has to pass through the left ventricular wall. But it leaves the whole heart dependent on one coronary artery, helped only those who had large collaterals and killed many infants who did not. Reimplantation restores the normal arrangement. The left coronary artery receives arterial blood at aortic diastolic pressure, flow in it is forward again, and with both systems at the same pressure nothing drives blood through the collaterals, which regress with time. The button of pulmonary artery wall is taken so that every stitch lies in arterial wall and none in the delicate mouth of the coronary artery."
+      },
+      {
+       "stem": "When the artery cannot reach the aorta, a tunnel can be built inside the pulmonary artery to carry aortic blood to it (the Takeuchi operation). Which late problem is characteristic of that repair?",
+       "choices": [
+        "Narrowing above the pulmonary valve, and leaks from the tunnel into the pulmonary artery",
+        "Complete heart block from stitches placed close to the conduction tissue",
+        "Narrowing of the aorta at the site where the tunnel leaves its wall",
+        "Obstruction of the pulmonary veins as they enter the left atrium",
+        "Protein-losing enteropathy from a raised systemic venous pressure"
+       ],
+       "answer": 0,
+       "explanation": "The drawbacks of the Takeuchi operation come from where the tunnel sits. It occupies part of the pulmonary artery just above the valve, so narrowing there (supravalvar pulmonary stenosis) is common and can be severe enough to load the right ventricle. A gap in the suture line of the tunnel, a baffle leak, lets aortic blood escape into the pulmonary artery, which recreates a left-to-right shunt and takes flow away from the coronary artery. The tunnel itself can narrow, which brings the ischemia back. In one series of 21 tunnel repairs, 16 patients developed supravalvar pulmonary stenosis and 11 a baffle leak. It is kept for when direct transfer is not possible."
+      }
+     ]
+    },
+    {
+     "title": "Recovery",
+     "prompt": "He comes off bypass on inotropes with a left ventricle that is still dilated and weak, and moderate mitral regurgitation that the surgeon has left alone. His parents ask whether the heart muscle is permanently damaged. The picture shows the circulation after: forward flow in both coronary arteries.",
+     "state": {
+      "operation": "alcapa-reimplantation",
+      "step": 4
+     },
+     "questions": [
+      {
+       "stem": "His ejection fraction before surgery was below 20%. What is the most likely course of his left ventricular function?",
+       "choices": [
+        "It will stay poor, because infarcted muscle cannot recover, and he will need a heart transplant in childhood",
+        "It improves only if the mitral valve is repaired or replaced as well",
+        "It returns to normal within hours, as soon as the coronary supply is restored",
+        "It improves within weeks and often normalizes over months, as much muscle was hibernating, not dead",
+        "It worsens over the first year as the scar remodels, then stabilizes"
+       ],
+       "answer": 3,
+       "explanation": "Much of the muscle that was not contracting before surgery was alive, underperfused and switched to a low-energy state in which it survives without working: hibernating. Given a normal blood supply it starts to contract again. A ventricle with an ejection fraction of 20% or less commonly returns to normal; function improves within weeks and normalizes over months, and in a multicenter cohort 98% of infants had normal left ventricular function three years after repair. It is not immediate: the ventricle that comes off bypass is also stunned by the period of arrest, which takes hours to days to resolve, and roughly 7% to 16% need mechanical support through that time. Recovery is slower and less complete the longer the ischemia has lasted."
+      },
+      {
+       "stem": "Why did the surgeon leave the moderate mitral regurgitation alone?",
+       "choices": [
+        "Mitral regurgitation is harmless in infants, whose valves remodel with growth",
+        "Ischemic regurgitation usually improves as the ventricle recovers; valve surgery prolongs arrest",
+        "The mitral valve is too small and delicate to be repaired at this age",
+        "The regurgitation helps by unloading the weak left ventricle into the atrium",
+        "A leaking valve protects the lungs from a high pulmonary artery pressure"
+       ],
+       "answer": 1,
+       "explanation": "The valve leaks for two reasons that usually act together: the papillary muscles, the last muscle reached by the coronary supply, are ischemic or scarred and cannot hold the leaflets in line, and the dilated ventricle stretches the ring and pulls the leaflets apart. The part due to a dilated, stunned ventricle improves once the blood supply is restored and the ventricle shrinks, and in several series it improved in most patients without valve surgery. Operating on the valve lengthens the time the heart is stopped, which a damaged ventricle tolerates poorly. Many surgeons therefore repair the valve only when the leak is severe or the valve is structurally abnormal. Regurgitation due to an infarcted papillary muscle may not resolve, which is why it is followed."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tricuspid-atresia",
+   "title": "The comfortable blue newborn",
+   "articles": [
+    680,
+    676
+   ],
+   "summary": "A comfortable blue newborn has an ECG that points the wrong way for a newborn. Make the diagnosis from the ECG and the saturation, then plan what comes next and watch what each step does to the mixing and to the ventricle's work.",
+   "steps": [
+    {
+     "title": "The ECG",
+     "prompt": "A term girl is noticed to be blue at 10 hours of age. Her tongue and lips are blue, saturation is 72% in the right hand and the foot, and 100% oxygen raises it to 75%. She is breathing quietly at 48 a minute and feeding. The apex beat is forceful but the area beside the breastbone is still, the first and second heart sounds are single, and there is a harsh systolic murmur along the left edge of the sternum. The chest film shows dark lung fields. The ECG drawn here is the lab's trace for her condition: QRS axis −45 degrees, a small r and deep S in V1, a qR in V6 and tall peaked P waves.",
+     "state": {
+      "ecg": "ta-2w"
+     },
+     "questions": [
+      {
+       "stem": "Which diagnosis does this ECG point to in a cyanosed newborn?",
+       "choices": [
+        "Tetralogy of Fallot",
+        "Transposition of the great arteries",
+        "Tricuspid atresia",
+        "Total anomalous pulmonary venous return",
+        "Persistent pulmonary hypertension of the newborn"
+       ],
+       "answer": 2,
+       "explanation": "A normal newborn has a dominant right ventricle: the axis points right and downward, between about +90 and +180 degrees, and V1 shows a tall R wave. Almost every cyanotic lesion leaves that pattern unchanged or exaggerates it, because in tetralogy, transposition, anomalous pulmonary venous return and pulmonary hypertension the right ventricle goes on working at high pressure. In tricuspid atresia there is no opening from the right atrium to the right ventricle, so the right ventricle is a sliver and the left ventricle, which pumps both circulations, dominates: the axis is leftward and superior, V1 shows an rS and V6 a qR. A cyanosed newborn with left axis deviation and left ventricular dominance has tricuspid atresia until the echocardiogram shows otherwise. The still area beside the breastbone says the same thing: no working right ventricle."
+      },
+      {
+       "stem": "Two other newborn lesions are confused with this one on the ECG or at the bedside. Which pairing is correct?",
+       "choices": [
+        "Atrioventricular septal defect: superior axis with right ventricular forces; pulmonary atresia with intact septum: left ventricular dominance with an axis between 0 and +90 degrees",
+        "Atrioventricular septal defect: superior axis with left ventricular dominance; pulmonary atresia with intact septum: superior axis",
+        "Atrioventricular septal defect: right axis with left ventricular dominance; pulmonary atresia with intact septum: right axis with right ventricular hypertrophy",
+        "Both show the same ECG as tricuspid atresia and cannot be separated from it",
+        "Atrioventricular septal defect: normal axis; pulmonary atresia with intact septum: superior axis with right ventricular forces"
+       ],
+       "answer": 0,
+       "explanation": "Two things are read from the trace: the direction of the axis, and which ventricle dominates. An atrioventricular septal defect shares the superior axis, because in both lesions the conducting tissue is displaced toward the back and lower part of the heart and the ventricle is activated from below upward; but its ventricular forces are right-sided, since its right ventricle works at high pressure. Pulmonary atresia with an intact septum shares the small right ventricle, the quiet precordium and the left ventricular dominance, but its axis lies between 0 and +90 degrees, not upward. Tricuspid atresia is the one with both: a superior axis and left-sided forces."
+      }
+     ]
+    },
+    {
+     "title": "The path of the blood",
+     "prompt": "The echocardiogram confirms tricuspid atresia with normally related great arteries, a small ventricular septal defect and a narrow outlet to the lungs (type Ib). The duct is still open. The heart is drawn with a worked example: 45% in the veins, 98% from the lungs, 70% in the aorta and in the pulmonary artery. Tap the parts and follow a red cell from the venae cavae to the lungs.",
+     "state": {
+      "lesion": "new-tricuspid-atresia-type-ib"
+     },
+     "questions": [
+      {
+       "stem": "How does systemic venous blood reach the lungs in this heart?",
+       "choices": [
+        "Right atrium, tricuspid valve, right ventricle, pulmonary artery, as in a normal heart",
+        "Right atrium, right ventricle, septal defect, left ventricle, aorta, then the duct",
+        "Right atrium, coronary sinus, left ventricle, aorta, and then back through the open arterial duct into the pulmonary artery",
+        "From the venae cavae directly to the pulmonary arteries, without passing through the heart",
+        "Right atrium, atrial septum, left atrium, left ventricle, septal defect, small right ventricle, pulmonary artery"
+       ],
+       "answer": 4,
+       "explanation": "There is no opening from the right atrium to the right ventricle, so the only exit from the right atrium is the atrial septum. All the blood returning from the body crosses to the left atrium and mixes there with blood from the lungs. The left ventricle pumps the mixture to the aorta and, through the small septal defect, the small right ventricle and the narrow outlet, to the pulmonary artery; the duct adds more from the aorta while it is open. That is why the aorta and the pulmonary artery carry the same 70% blood, and why the saturation is the same in every limb. It is also why the size of the atrial opening matters: if it is restrictive, the right atrial pressure rises and the liver enlarges."
+      },
+      {
+       "stem": "Mixing is complete, the pulmonary veins are 98% saturated and the tissues remove about 25 points. If her arterial saturation were 73%, what would the ratio of lung flow to body flow be?",
+       "choices": [
+        "0.5",
+        "1",
+        "2",
+        "3",
+        "It cannot be worked out from the saturation"
+       ],
+       "answer": 1,
+       "explanation": "With complete mixing the arterial saturation is the average of the two streams entering the left atrium, weighted by their flows, which works out as 98 minus 25 divided by the ratio of lung flow to body flow. With equal flows the left atrium receives one part at 98% and one part at 48%; the average is 73%, and blood leaving at 73% returns from the tissues 25 points lower, at 48%, which is where the sum began. A ratio of 2 gives about 85% and a ratio of 3 about 90%, while 0.5 gives about 50%. The saturation is therefore a bedside measure of lung flow. These are illustrations of the principle: a baby with a low output extracts more, which lowers the venous and so the arterial figure further."
+      }
+     ]
+    },
+    {
+     "title": "The duct closes",
+     "prompt": "At 30 hours she is bluer: the saturation is 60% and falling, the murmur is shorter, and the lactate is 3.5 mmol/L. The model shows the same heart with lung flow reduced to about two thirds of body flow as the duct closes: aortic saturation 60%, venous saturation 35%. The numbers are those of a teaching model.",
+     "state": {
+      "model": "mixing",
+      "lesion": "new-tricuspid-atresia-type-ib",
+      "inputs": {
+       "qpqs": 0.66
+      },
+      "expect": {
+       "s_ao": 60,
+       "s_sv": 35
+      }
+     },
+     "questions": [
+      {
+       "stem": "What should be done now?",
+       "choices": [
+        "100% oxygen, raised until the saturation is above 90%",
+        "Emergency balloon atrial septostomy",
+        "Furosemide 1 mg/kg intravenously",
+        "Prostaglandin E1 at 0.05 to 0.1 micrograms/kg/min, with the means to ventilate at hand",
+        "Observation; the saturation will recover when the lung resistance falls"
+       ],
+       "answer": 3,
+       "explanation": "A low saturation in a mixing lesion means too little lung flow. With a small septal defect and a narrow outlet, much of her lung flow was coming through the duct, and it is falling as the duct closes. Prostaglandin E1 relaxes the muscle in the wall of the duct and reopens it, so blood again runs from the aorta into the pulmonary arteries and the saturation rises within minutes to an hour. It is started at 0.05 to 0.1 micrograms/kg/min and reduced to the lowest dose that keeps the duct open; its main danger is apnea. Oxygen cannot reach blood that bypasses the lungs, as her first hours showed. A septostomy is for a restrictive atrial opening, which shows itself as a large liver with a high right atrial pressure, and most newborns with tricuspid atresia do not need one."
+      },
+      {
+       "stem": "What saturation should the team aim for once the duct is open?",
+       "choices": [
+        "Above 95%",
+        "90 to 95%",
+        "75 to 85%",
+        "60 to 70%",
+        "Any value, provided the lactate is normal"
+       ],
+       "answer": 2,
+       "explanation": "The left ventricle pumps both circulations, so the saturation reports how its output is divided. About 75 to 85% corresponds to a lung flow between one and two times body flow: enough to deliver oxygen and not so much that the ventricle is overworked. Below that the tissues run short of oxygen. Above it the gain is bought at the body's expense: at 90% the lungs are receiving three times the body's flow and the ventricle would have to pump four times a normal output, and if it cannot, the body's share is what falls. Efforts to push the number higher with oxygen or ventilation harm a circulation that depends on balance. A baby with tricuspid atresia who is 80% saturated, warm and feeding is well."
+      }
+     ]
+    },
+    {
+     "title": "The shunt",
+     "prompt": "A duct held open by a drug has to be replaced by something that will last. At one week a modified Blalock-Taussig-Thomas shunt is placed: a synthetic tube 3.5 to 4 mm wide from the innominate artery to the right pulmonary artery. She goes home on aspirin with a saturation of 80%. The model shows the heart after the shunt, lung flow now somewhat more than body flow: aorta 80%, veins 55%.",
+     "state": {
+      "model": "mixing",
+      "lesion": "new-tricuspid-atresia-shunt",
+      "inputs": {},
+      "expect": {
+       "s_ao": 80,
+       "s_sv": 55
+      }
+     },
+     "questions": [
+      {
+       "stem": "At 6 weeks she is brought in after her saturation fell suddenly from 80% to 55%. The continuous murmur she has had since the operation cannot be heard. What has happened?",
+       "choices": [
+        "She has outgrown the shunt",
+        "The shunt has blocked",
+        "She has too much lung flow",
+        "The septal defect has enlarged",
+        "The atrial opening has become restrictive"
+       ],
+       "answer": 1,
+       "explanation": "The shunt connects the aorta to the lung arteries all the time, in diastole as well as systole, and that continuous flow is what makes its continuous murmur. Her oxygen supply runs through that one narrow tube, which can clot or kink. A sudden fall in saturation with loss of the murmur means no blood is passing through it: a blocked shunt, an emergency that needs fluid, an immediate call to the cardiac center and urgent transfer, with heparin and measures to raise the blood pressure, which drives blood through the shunt, on the center's advice. Outgrowing the shunt is gradual, over months, as the same tube carries a smaller share of a larger output, and the murmur persists. Too much lung flow raises the saturation into the 90s."
+      },
+      {
+       "stem": "Why are the months between the shunt and the next operation the most dangerous period for her?",
+       "choices": [
+        "The shunt exposes the lungs to arterial pressure, which causes irreversible pulmonary vascular disease within a few weeks",
+        "Aspirin causes bleeding into the wall of the shunt",
+        "A saturation of 80% slowly damages the developing brain",
+        "The shunt grows faster than the child and floods the lungs",
+        "The ventricle pumps about twice a normal output, and run-off into the lungs in diastole lowers coronary filling pressure"
+       ],
+       "answer": 4,
+       "explanation": "After a shunt the circulation is the same in kind as before: complete mixing, with one ventricle pumping the body's flow and the lungs' flow, about twice a normal output, so the ventricle is volume-loaded. The aorta is connected to the low-pressure lung arteries throughout the cycle, so blood runs off into the lungs in diastole and the aortic diastolic pressure is lower than normal; the coronary arteries, which fill mainly in diastole, have less pressure to fill them. And everything depends on one synthetic tube. About 95% of babies with tricuspid atresia survive the operation itself, but in a recent series 15% of infants had died within a year of their first operation, most of them in this interval."
+      }
+     ]
+    },
+    {
+     "title": "The Glenn",
+     "prompt": "At 5 months her saturation has drifted down to 74% as she has grown. A bidirectional Glenn operation is done: the superior vena cava is cut from the right atrium and sewn to the right pulmonary artery, the shunt is tied and the pulmonary trunk is closed. The model shows the heart after the Glenn. Upper-body blood now reaches the lungs without a pump; lower-body blood still crosses the atrial septum and mixes. In this example 39% of the venous return bypasses the lungs: aorta 82%, veins 57%.",
+     "state": {
+      "model": "mixing",
+      "lesion": "new-tricuspid-atresia-glenn",
+      "inputs": {},
+      "expect": {
+       "s_ao_bypass": 82,
+       "s_sv_bypass": 57
+      }
+     },
+     "questions": [
+      {
+       "stem": "Her saturation after the Glenn is about the same as after the shunt. What has the operation gained?",
+       "choices": [
+        "Nothing yet; the benefit to the ventricle comes only with the Fontan",
+        "The lungs now receive oxygenated blood from the aorta at a steadier pressure",
+        "The ventricle pumps only the body's flow, and the aorta no longer runs off into the lungs",
+        "The pressure in the superior vena cava has fallen to normal",
+        "The two circulations are now fully in series, so mixing has ended"
+       ],
+       "answer": 2,
+       "explanation": "The gain is in the work of the ventricle, not in the oximeter reading. Before the operation the left ventricle pumped the body's flow and the lungs' flow, about twice a normal output. Now the lungs are supplied directly by a vein, so the ventricle pumps one output and its volume falls. The lungs receive only venous blood at venous pressure, and with the shunt gone the aorta no longer runs off into them in diastole, so the pressure that fills the coronary arteries improves. The saturation changes little, usually 75 to 85%, because in an infant about half of the venous return comes from the upper body: half of the blood reaching the left atrium has been through the lungs and half has not, the same proportion as in a balanced shunted circulation. The price is a pressure in the superior vena cava in the low to mid teens of mmHg, about three times its former level."
+      },
+      {
+       "stem": "Why was the Glenn not done in the first week of life instead of a shunt?",
+       "choices": [
+        "The superior vena cava is too small to be sewn safely to the pulmonary artery in a newborn of 3 kg",
+        "Newborn lung resistance is too high for venous pressure alone to drive blood through the lungs",
+        "The duct must close completely first, which can take several weeks",
+        "A newborn's ventricle cannot tolerate the sudden fall in its volume load",
+        "The operation cannot be done on cardiopulmonary bypass in the first weeks"
+       ],
+       "answer": 1,
+       "explanation": "After a Glenn nothing pumps blood through the lungs: the only driving force is the pressure in the vein. Flow equals pressure difference divided by resistance, so a low driving pressure moves an adequate flow only when the resistance is low. At birth the resistance of the lung arteries is high; it falls steeply over the first weeks and goes on falling for months, and by about three to six months it is reliably low enough for passive flow. Before then, blood from the superior vena cava would not cross the lungs fast enough, the venous pressure in the head and arms would be very high and the saturation very low. A pumped source of lung flow, a shunt or a stented duct, is therefore used for the first months, and the Glenn takes its place once the lungs allow."
+      }
+     ]
+    },
+    {
+     "title": "The Fontan",
+     "prompt": "At 3 years the lower body's venous blood is led to the lungs as well. The inferior vena cava is cut from the right atrium and joined to the underside of the right pulmonary artery by a synthetic tube 18 to 20 mm wide that runs outside the heart, with a small hole, a fenestration, between the tube and the atrium. The heart is drawn after the Fontan with typical values: veins about 63%, aorta about 88%.",
+     "state": {
+      "lesion": "new-tricuspid-atresia-fontan"
+     },
+     "questions": [
+      {
+       "stem": "What is the fenestration for?",
+       "choices": [
+        "To let some venous blood into the atrium, keeping the ventricle filled when the lungs resist",
+        "To let oxygenated blood from the atrium reach the lungs a second time and so raise the saturation",
+        "To drain lymph from the thoracic duct into the atrium at a lower pressure",
+        "To leave a route by which a pacing lead can later reach the ventricle",
+        "To lower the pressure in the left atrium and so the resistance the lungs offer"
+       ],
+       "answer": 0,
+       "explanation": "After the Fontan the ventricle can be filled only as fast as blood drains through the lungs under venous pressure. In the weeks after the operation the lungs resist most, so filling and output are at their lowest and venous pressure at its highest. A hole of 4 to 6 mm between the pathway and the atrium lets a little venous blood through without crossing the lungs: it acts as a relief valve for the venous pressure and feeds the ventricle at the same time. The cost is that this blood has not been oxygenated, so the saturation sits in the high 80s to low 90s instead of near normal. The hole often closes by itself or is closed later through a catheter."
+      },
+      {
+       "stem": "Which statement describes her circulation from now on?",
+       "choices": [
+        "The small right ventricle has taken over the pumping of blood to the lungs",
+        "The saturation will stay at 75 to 85% for life, as it was after the Glenn",
+        "Venous pressure is normal for life, because the left ventricle now sucks blood through the lungs in diastole",
+        "Venous pressure stays at about 10 to 15 mmHg for life, as the only force driving blood through the lungs",
+        "The two circulations remain in parallel, with mixing in the atrium"
+       ],
+       "answer": 3,
+       "explanation": "For the first time in her life the two circulations are in series: all venous blood passes through the lungs before reaching the heart, and the mixing has ended. But one pump now does the work of two. With no ventricle between the veins and the lungs, the pressure needed to cross the lungs has to be present in the veins already, so the pressure in all the systemic veins is permanently 10 to 15 mmHg, and the ventricle can never be filled faster than blood drains through the lungs. Tricuspid atresia is the heart best suited to this arrangement, because the working ventricle is a left ventricle with a mitral valve, both built for the body's pressure. The late problems of the liver, the lymphatic system, the rhythm and clotting all follow from that raised venous pressure and limited output."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fontan-ple",
+   "title": "The swollen child after a Fontan",
+   "articles": [
+    676
+   ],
+   "summary": "A 9-year-old with a Fontan circulation has swollen legs, a swollen face and loose stools. Start from the one fact that explains every late complication, no pump between the veins and the lungs, then find the cause of the swelling, search for something correctable, layer the treatment and list what else to check.",
+   "steps": [
+    {
+     "title": "The circulation he lives with",
+     "prompt": "A 9-year-old boy was born with tricuspid atresia and had an extracardiac Fontan operation at 3 years; the fenestration closed by itself. Until recently he was well, with a saturation of 93%. Before looking at what has gone wrong, look at what is normal for him. The heart is drawn with typical values: both venae cavae and the pulmonary arteries at a mean of 12 mmHg, the left atrium at 7 mmHg, the aorta 93% saturated. No ventricle stands between the veins and the lungs.",
+     "state": {
+      "lesion": "new-single-ventricle-and-fontan-circulation-fontan"
+     },
+     "questions": [
+      {
+       "stem": "In a Fontan circulation the left atrial pressure is 9 mmHg and the pressure lost across the lungs (the transpulmonary gradient) is 6 mmHg. What is the pressure in the venae cavae, the liver veins and the vein that receives the thoracic duct?",
+       "choices": [
+        "3 mmHg",
+        "6 mmHg",
+        "9 mmHg",
+        "15 mmHg",
+        "25 mmHg"
+       ],
+       "answer": 3,
+       "explanation": "In a normal heart the right ventricle takes blood at about 3 mmHg and raises it to the pressure needed to cross the lungs, so the veins can sit low. Remove that pump and the pressure needed to cross the lungs must already be present in the veins: venous pressure equals left atrial pressure plus the transpulmonary gradient, here 9 + 6 = 15 mmHg. Every vein that drains into the venae cavae is at that pressure for life, which is why the liver, the gut, the kidneys and the lymphatic ducts are the organs that suffer. The same sum shows what makes things worse: anything that raises left atrial pressure (a stiff ventricle, a leaking valve, a fast rhythm) or the gradient (higher lung resistance, a narrowed pathway) raises venous pressure or lowers flow."
+      },
+      {
+       "stem": "What sets the upper limit on this boy's cardiac output?",
+       "choices": [
+        "The strength with which his single ventricle contracts and empties",
+        "His heart rate, which sets how often the ventricle empties",
+        "How much blood a few mmHg of pressure can push through the pathway and the lungs",
+        "His systemic vascular resistance, against which the ventricle ejects",
+        "His hemoglobin concentration and the viscosity of his blood"
+       ],
+       "answer": 2,
+       "explanation": "A ventricle can only pump out what comes in. In a normal heart, when the left ventricle needs more blood the right ventricle delivers it. Here the left side is supplied by whatever a venous pressure a few mmHg above left atrial pressure can push through the lungs, and nothing the ventricle does can increase that; it cannot suck blood through the lungs to any useful degree. The limit is therefore set upstream of the heart, by the resistance of the lung vessels and the pathway. At rest the output of a Fontan circulation is about 70% of normal, and the ventricle is chronically underfilled. A faster rate or a stronger contraction does not raise the output, because filling, not emptying, is what is short."
+      }
+     ]
+    },
+    {
+     "title": "Six weeks of swelling",
+     "prompt": "Over six weeks his eyelids have become puffy in the mornings, his ankles and shins are swollen, his abdomen is distended and he has loose stools three or four times a day. He has not grown since his last visit. Saturation is 93%, heart rate 88 and varying with breathing, the liver is 3 cm below the ribs, and there is shifting dullness. Serum albumin is 2.0 g/dL. Urine shows no protein, and liver enzymes and clotting time are close to his usual values. The heart is the same as in the last step; his echocardiogram shows good ventricular function.",
+     "state": {
+      "lesion": "new-single-ventricle-and-fontan-circulation-fontan"
+     },
+     "questions": [
+      {
+       "stem": "Which test confirms the cause of his low albumin?",
+       "choices": [
+        "Alpha-1 antitrypsin in the stool",
+        "A 24-hour urine collection for protein",
+        "Serum transaminases and a liver biopsy",
+        "A sweat chloride test",
+        "Antibodies to tissue transglutaminase"
+       ],
+       "answer": 0,
+       "explanation": "Albumin can be low because too little is made (liver), because it is lost in the urine (kidney) or because it is lost into the gut. His urine has no protein and his liver tests are at their usual level, which leaves the gut, and edema with diarrhea after a Fontan operation is protein-losing enteropathy until shown otherwise. Showing protein in the stool is the difficulty, because most proteins are digested. Alpha-1 antitrypsin is a blood protein that resists digestion, so its presence in stool measures the leak. The reference test is its clearance in a 24-hour stool collection; a raised level in a single sample, with a low serum albumin and edema without another cause, is accepted."
+      },
+      {
+       "stem": "He has new edema and ascites although his venous pressure may be no higher than it was a year ago. Why?",
+       "choices": [
+        "His ventricle has failed, so its filling pressure and his venous pressure have risen",
+        "His saturation has fallen, which makes the capillaries leak",
+        "He is retaining salt and water because of kidney failure",
+        "A clot has blocked the inferior vena cava and the pathway",
+        "The fall in albumin has lowered the pull that holds water in the circulation"
+       ],
+       "answer": 4,
+       "explanation": "Fluid leaves capillaries under the pressure inside them and is held back by the pull of the proteins in the plasma, chiefly albumin. His capillaries have been at a raised pressure since the Fontan operation, and for years the two forces balanced. Protein-losing enteropathy removes albumin, so at the same venous pressure the balance now tips outward: water moves into the tissues and collects in the legs, the face, the abdomen and the pleural spaces. That is why edema can appear with no change in the heart's function, in his rhythm or in the pressures. A blocked pathway or a clot would also cause swelling and is looked for, but the low albumin with protein in the stool already explains it."
+      }
+     ]
+    },
+    {
+     "title": "Where the protein goes",
+     "prompt": "Stool alpha-1 antitrypsin is raised. The diagnosis is protein-losing enteropathy, which affects 5 to 12% of people after the Fontan operation and can begin within months or after decades. In the drawing, find the superior vena cava: the thoracic duct, the main lymphatic trunk from the gut, the liver and the lower body, empties into the veins at the base of the neck, which drain into it at 12 mmHg.",
+     "state": {
+      "lesion": "new-single-ventricle-and-fontan-circulation-fontan"
+     },
+     "questions": [
+      {
+       "stem": "What is the mechanism of protein loss into the gut in the Fontan circulation?",
+       "choices": [
+        "Ischemic ulceration of the bowel wall caused by a low cardiac output",
+        "More lymph forms and the duct drains against high pressure, so lymph leaks into the gut",
+        "Bacterial overgrowth in a congested gut that consumes dietary protein",
+        "Failure of the congested pancreas to secrete enough digestive enzymes",
+        "An immune reaction to cow's milk protein that inflames the gut wall"
+       ],
+       "answer": 1,
+       "explanation": "The lymphatic system returns to the blood the fluid and protein that leak from capillaries. Two things go wrong with it together in this circulation. More lymph is made, because capillaries at a higher pressure leak more and a congested liver produces a great deal of lymph. And the duct has to empty into a vein whose pressure is three or four times normal. Lymph under pressure finds other ways out: lymphatic channels dilate and open connections that are normally closed, and where they open onto the lining of the gut, lymph leaks into the lumen and is lost. When the same thing happens in the airways the proteins set into casts, which is plastic bronchitis. Imaging of the lymphatics often shows lymph from the liver leaking into the duodenum."
+      },
+      {
+       "stem": "Lymph is rich in more than albumin. Which set of blood results is expected with this leak?",
+       "choices": [
+        "High immunoglobulins, high lymphocyte count, high calcium",
+        "Low platelets, high bilirubin, high ammonia",
+        "Normal immunoglobulins, high neutrophil count, high potassium",
+        "Low immunoglobulins, low lymphocyte count, low calcium",
+        "High cholesterol, heavy proteinuria, low sodium"
+       ],
+       "answer": 3,
+       "explanation": "What is lost is lymph, so the blood is depleted of what lymph carries. Lymph is rich in albumin, immunoglobulins and lymphocytes: immunoglobulin levels and the lymphocyte count fall, and immunity is impaired. Calcium falls with the albumin that carries it. Clotting proteins are lost, and fat, which is absorbed through the gut's lymphatics, is poorly absorbed, so there may be diarrhea and abdominal pain, and children stop growing. Low platelets with a large spleen would point to advancing liver disease, a different late complication of the same venous pressure, and heavy proteinuria with high cholesterol is the pattern of protein loss through the kidney, which his urine has excluded."
+      }
+     ]
+    },
+    {
+     "title": "Something to correct?",
+     "prompt": "Before any drug is chosen, the team looks for a cause that can be fixed. A different patient shows why the ECG is part of that search: a 15-year-old with a Fontan who has a week of fatigue and new swelling and a pulse of exactly 125 a minute that does not change when she breathes deeply, stands or sleeps. The trace drawn here is the lab's example of 2:1 conduction (atrial flutter in a newborn, shown for the pattern): sawtooth atrial waves at twice the ventricular rate, every second one hidden in the QRS and T wave.",
+     "state": {
+      "ecg": "flutter-newborn"
+     },
+     "questions": [
+      {
+       "stem": "In any patient whose Fontan circulation is failing, what comes first?",
+       "choices": [
+        "Referral and listing for heart transplantation, the only treatment that cures the condition",
+        "Starting oral budesonide, which raises the albumin in many patients",
+        "A search for something correctable, such as a narrowed pathway or an arrhythmia",
+        "Reopening or creating a fenestration to lower the venous pressure",
+        "A high-dose loop diuretic on its own, titrated to the edema and weight"
+       ],
+       "answer": 2,
+       "explanation": "Venous pressure equals left atrial pressure plus the gradient across the lungs and the pathway. A corrected obstruction changes that sum at its source, which no drug does. So the pathway and pulmonary arteries are imaged for narrowing or clot and narrowings are stented; the aortic arch is examined for recoarctation, which raises the ventricle's filling pressure; a leaking inlet valve is repaired; an arrhythmia is treated, since a fast or unsynchronized rhythm raises atrial pressure; and aortopulmonary collaterals that add flow and pressure to the lungs are closed. Only when nothing of this kind is found, or after it has been dealt with, does treatment fall back on drugs, a fenestration, procedures on the lymphatic system and transplantation."
+      },
+      {
+       "stem": "What is the most likely rhythm in the 15-year-old with a fixed pulse of 125, and how is it treated?",
+       "choices": [
+        "Sinus tachycardia from heart failure; treat with a diuretic and review her in a month's time",
+        "Atrial tachycardia with 2:1 conduction; prompt cardioversion, after excluding atrial clot",
+        "Junctional ectopic tachycardia; cool to 34 to 35 °C and pace the atria",
+        "Ventricular tachycardia; give intravenous lidocaine",
+        "Sinus tachycardia from anxiety; reassure and repeat the ECG"
+       ],
+       "answer": 1,
+       "explanation": "Sinus rhythm varies with breathing, posture, activity and sleep. A rate that is fixed does not come from the sinus node. After a Fontan operation the usual culprit is an impulse circling continuously round a scar, a suture line or a patch in the atrium; if only every second impulse reaches the ventricle, the pulse is steady and only moderately fast, and passes for a mild sinus tachycardia. That is the trap, because the loss of atrial contraction in sequence and the shortened filling time raise atrial pressure and lower output within minutes, and exhaust the ventricle over days. The rhythm is restored promptly, usually by cardioversion, after a clot in the atrium has been looked for or with anticoagulation, since a fluttering atrium in this circulation forms clots quickly. Drugs that only slow the rate are a poor substitute."
+      }
+     ]
+    },
+    {
+     "title": "Treatment in layers",
+     "prompt": "In the boy with protein-losing enteropathy, imaging shows an unobstructed pathway, good-sized pulmonary arteries, a normal arch, a competent mitral valve and sinus rhythm; catheterization gives a Fontan pressure of 14 mmHg. Nothing is there to stent or repair, so treatment proceeds in layers. One later option is drawn here: a fenestration, a small hole between the pathway and the atrium.",
+     "state": {
+      "lesion": "new-single-ventricle-and-fontan-circulation-fontan-fenestrated"
+     },
+     "questions": [
+      {
+       "stem": "Which combination is the appropriate first layer of medical treatment?",
+       "choices": [
+        "A non-steroidal anti-inflammatory drug and a low-fat, low-protein diet",
+        "A low-protein diet to spare the gut, with fluid restriction to reduce the edema",
+        "Long-term oral prednisolone at 2 mg/kg per day, to settle the inflammation in the wall of the gut",
+        "Diuretics with spironolactone, and a high-protein diet with fat as medium-chain triglycerides",
+        "Intravenous albumin every week as the only treatment, to keep the level up"
+       ],
+       "answer": 3,
+       "explanation": "Each part of the first layer answers one part of the problem. Diuretics and spironolactone relieve the edema. He is losing protein, so the diet is high in protein. Ordinary dietary fat is absorbed into the gut's lymphatics and increases the flow of lymph from the gut; medium-chain triglycerides are absorbed directly into the blood, so giving fat in that form reduces the lymph flow and with it the leak. If that is not enough, oral budesonide is added: a steroid that acts on the gut wall and is largely removed by the liver before reaching the rest of the body, at 9 mg a day (6 mg under four years of age). Non-steroidal anti-inflammatory drugs are avoided in a circulation whose kidneys already have little reserve."
+      },
+      {
+       "stem": "Budesonide raises his albumin. What should the family be told about it?",
+       "choices": [
+        "It cures the condition, so it can be stopped after a six-month course",
+        "It must be given intravenously, because the gut absorbs it poorly",
+        "It works by lowering the pressure in the Fontan pathway and the thoracic duct",
+        "It has no effects outside the gut in any patient, because none of the drug reaches the general circulation",
+        "Albumin tends to fall again when it is stopped, and side effects are commoner with liver disease"
+       ],
+       "answer": 4,
+       "explanation": "Budesonide treats the gut wall, not the cause. In a series of nine patients it raised the serum albumin from 1.9 to 2.9 g/dL within six months, but the albumin fell again when it was stopped, and a third developed steroid side effects. It is tolerated better than other steroids only because the liver removes most of it on the first pass; a liver that is itself congested and scarred, as the liver in a Fontan circulation often is, removes less, so more reaches the rest of the body. The venous pressure and the lymphatic leak are unchanged. Heart transplantation remains the only treatment that reliably cures the condition, and newer procedures that close the leaking lymphatic channels or lower the pressure the thoracic duct empties against help some patients."
+      },
+      {
+       "stem": "What does creating a fenestration, the hole drawn here, trade?",
+       "choices": [
+        "A lower venous pressure and better filling of the ventricle for a lower saturation",
+        "A higher venous pressure and less filling of the ventricle in return for a higher saturation",
+        "A lower risk of clots in the pathway for a lower cardiac output",
+        "A higher cardiac output for a higher venous pressure in the liver",
+        "Nothing lasting; a fenestration closes again within days"
+       ],
+       "answer": 0,
+       "explanation": "The pressure in the pathway is higher than in the atrium, so a hole between them lets some venous blood pass directly into the heart without crossing the lungs. That does two things: it relieves the venous pressure, which is what drives the excess lymph and opposes the emptying of the thoracic duct, and it adds to the filling of a ventricle that is chronically underfilled. The cost is that the blood passing through has not been oxygenated, so the saturation falls from the low 90s into the high 80s. A fenestration has put some patients with protein-losing enteropathy into remission at that price."
+      }
+     ]
+    },
+    {
+     "title": "What else to check",
+     "prompt": "He improves on diuretics, diet and budesonide, and the transplant team is told about him early. His case is a reminder that the same two facts, a high venous pressure and a limited output, act on every organ. The heart is drawn once more; think about each organ that drains into those veins, and about the days when he is unwell for ordinary reasons.",
+     "state": {
+      "lesion": "new-single-ventricle-and-fontan-circulation-fontan"
+     },
+     "questions": [
+      {
+       "stem": "A child with a Fontan circulation has a chronic cough and wheeze and coughs up a rubbery, branching piece of material. What is this?",
+       "choices": [
+        "An inhaled foreign body, coughed up after weeks in a bronchus",
+        "Bronchiectasis from recurrent aspiration",
+        "Asthma with mucus plugging of the small airways",
+        "Pulmonary tuberculosis with coughed-up caseous material",
+        "Plastic bronchitis: lymph leaking into the airways and setting into casts"
+       ],
+       "answer": 4,
+       "explanation": "Plastic bronchitis is protein-losing enteropathy in the lungs. Lymph under pressure leaks through abnormal channels into the airways, where its proteins set into rubbery casts in the branching shape of the bronchi. The patient coughs and wheezes and brings up casts, or cannot bring them up and obstructs an airway, which can be fatal, so it is referred urgently. Acute episodes are treated with physiotherapy, inhaled bronchodilators and inhaled tissue plasminogen activator, which dissolves the fibrin in the casts, and sometimes by removing casts at bronchoscopy. Blocking the abnormal lymphatic channels through a catheter has changed the outlook: in the first series, 15 of 17 patients treated this way were significantly better."
+      },
+      {
+       "stem": "His saturation, previously 93%, is 85% at a later visit. Which test is the best first step?",
+       "choices": [
+        "A sweat test, because cystic fibrosis also causes cyanosis and poor growth",
+        "A high-resolution CT scan of the chest for interstitial lung disease",
+        "A bubble echocardiogram, to look for venous blood reaching the left side of the heart",
+        "Hemoglobin electrophoresis for a low-affinity hemoglobin",
+        "A repeat stool alpha-1 antitrypsin to see whether the leak has returned"
+       ],
+       "answer": 2,
+       "explanation": "A saturation that drifts from the low 90s into the 80s means venous blood has found a route to the left side of the heart. The systemic veins are at 12 mmHg or more and the pulmonary veins and left atrium at about 7, and small venous channels that connect the two enlarge under that difference: venovenous collaterals, the commonest cause. A fenestration that never closed, a leak along a suture line, and abnormal vessels inside a lung that receives too little of the liver's blood do the same. Bubbles injected into a vein are normally filtered by the lungs; seeing them arrive in the left heart shows the route, and catheterization follows if needed. Closing collaterals is weighed carefully, because they also act as a relief valve."
+      },
+      {
+       "stem": "He is admitted with gastroenteritis and later needs a general anesthetic for an unrelated procedure. Which pair of precautions follows from his circulation?",
+       "choices": [
+        "Restrict fluid to avoid worsening the edema and ascites; ventilate with high pressures and long inspiratory times to recruit the lungs",
+        "Withhold fluid until the diarrhea stops; avoid all sedation and anesthesia",
+        "Give a rapid 40 mL/kg bolus at the first sign of dehydration; keep him ventilated for 48 hours afterward",
+        "Give fluid early and cover fasting with intravenous fluid; ventilate at low pressures and short inspiratory times and extubate early",
+        "Give diuretics during the illness; ventilate with 100% oxygen and a fast rate"
+       ],
+       "answer": 3,
+       "explanation": "The venous pressure that drives his whole circulation depends on the veins being well filled. A day of vomiting and diarrhea lowers the venous pressure, the flow through the lungs and the output together, so dehydration is treated early and fasting is covered with intravenous fluid. Breathing is the other helper: each breath in lowers the pressure in the chest and draws blood from the veins into the pulmonary arteries, and about 30% of the flow in a Fontan pathway is driven this way. A ventilator pushing air in under positive pressure reverses the effect and impedes the flow, so when ventilation is unavoidable it uses the lowest pressures and shortest inspiratory times that will do, and he is returned to breathing for himself as early as possible."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "postoperative-rhythms",
+   "title": "Fast and slow after the patch",
+   "articles": [
+    126,
+    268
+   ],
+   "summary": "Two infants in the intensive care unit after operations that put stitches beside the conduction system. One has a heart rate of 200 on the first night after tetralogy repair; the other has a rate of 60 after closure of a ventricular septal defect. Read each ECG, explain why the output falls, and manage both.",
+   "steps": [
+    {
+     "title": "Where the stitches go",
+     "prompt": "A 4-month-old boy had complete repair of tetralogy of Fallot this afternoon. The picture shows the first part of the operation: a patch sewn over the ventricular septal defect, angled so that the whole aortic valve lies on the left ventricular side. Six hours later, on an adrenaline infusion and with a temperature of 38.2 °C, his heart rate has climbed over 20 minutes from 150 to 200 and his blood pressure is falling.",
+     "state": {
+      "operation": "tof-repair-transannular",
+      "step": 1
+     },
+     "questions": [
+      {
+       "stem": "Why are rhythm disturbances a particular risk of this step of the operation?",
+       "choices": [
+        "The bundle of His runs along the lower back edge of the defect, where the patch is stitched",
+        "The patch material releases substances that irritate heart muscle",
+        "The sinus node lies on the crest of the ventricular septum beside the defect",
+        "The coronary arteries cross the edge of the defect where the patch is sewn",
+        "Cardiopulmonary bypass always damages the atrioventricular node"
+       ],
+       "answer": 0,
+       "explanation": "The bundle of His, the cable that carries each heartbeat's signal from the atria to the ventricles, runs along the lower back edge of the defect, just under the surface, exactly where the patch has to be attached. Surgeons place the stitches there shallowly, away from the edge and on the right ventricular side or in the base of the tricuspid leaflet. Even so, the tissue beside the atrioventricular junction can be irritated by stitches, stretch or bleeding, which makes it fire by itself, or the bundle can be bruised or caught, which blocks conduction. The two rhythm problems of this case are those two outcomes: a junction that fires too fast, and a bundle that does not conduct."
+      }
+     ]
+    },
+    {
+     "title": "The fast rhythm",
+     "prompt": "This is his 12-lead ECG. The QRS complexes are narrow and regular at 200 a minute, with no P wave in front of them. P waves can be found at 143 a minute, wandering through the QRS complexes and T waves with no fixed relation to them. The atrial pressure trace shows large waves. A dose of adenosine given by the resident changed nothing.",
+     "state": {
+      "ecg": "jet-4m"
+     },
+     "questions": [
+      {
+       "stem": "What is the rhythm?",
+       "choices": [
+        "Sinus tachycardia from fever and pain",
+        "Re-entrant supraventricular tachycardia through an accessory pathway",
+        "Junctional ectopic tachycardia",
+        "Ventricular tachycardia",
+        "Atrial flutter with 2:1 conduction"
+       ],
+       "answer": 2,
+       "explanation": "The QRS is narrow, so the ventricles are being activated through the normal bundles, from the junction or above. There is no P wave before each QRS, so the driver is not the sinus node. The atria and ventricles are dissociated, with the ventricles faster than the atria (200 against 143): the reverse of complete heart block. That combination, in the first day or two after surgery beside the node, is junctional ectopic tachycardia, which follows roughly 1 in 6 tetralogy repairs. A re-entrant tachycardia starts and stops abruptly and is ended by adenosine, because its circuit runs through the node; this rhythm warmed up over 20 minutes and ignored adenosine. In flutter the atria are the faster chamber, and ventricular tachycardia has a wide QRS."
+      },
+      {
+       "stem": "The P waves are hard to see on the surface ECG. What is the best way to show the relation between atria and ventricles in this patient?",
+       "choices": [
+        "Repeat the surface ECG at double paper speed",
+        "Apply carotid sinus massage while recording a rhythm strip",
+        "Give a second, larger dose of adenosine and record the rhythm",
+        "Record an ECG from the temporary atrial pacing wires",
+        "Obtain a chest radiograph to check the wire positions"
+       ],
+       "answer": 3,
+       "explanation": "After these operations the surgeon leaves temporary pacing wires stitched to the surface of the heart, two on the right atrium and two on the right ventricle. A wire sitting on the atrium records atrial activity as a large, sharp signal, far bigger than the small P wave that reaches the skin, so an ECG recorded through the atrial wires shows exactly when the atria fire and whether that bears any relation to the QRS. Here it would show atrial signals at 143 marching independently through a ventricular rhythm at 200. The large waves on the atrial pressure trace say the same thing mechanically: the atria are contracting against valves that are already closed."
+      }
+     ]
+    },
+    {
+     "title": "Treating the fast rhythm",
+     "prompt": "The diagnosis is junctional ectopic tachycardia. His blood pressure is 55/30, his hands and feet are cool and the lactate is rising. The same trace is shown. Think about why the output has fallen before choosing what to do.",
+     "state": {
+      "ecg": "jet-4m"
+     },
+     "questions": [
+      {
+       "stem": "Why does this rhythm lower his cardiac output so sharply?",
+       "choices": [
+        "The junctional focus releases impulses that weaken ventricular contraction",
+        "Atrial contraction no longer comes before each beat, and a stiff new ventricle needs it",
+        "The QRS is wide, so the two ventricles contract out of step",
+        "The patch has come loose, so a large left-to-right shunt has reopened",
+        "The outflow tract has become obstructed again as the rate rose"
+       ],
+       "answer": 1,
+       "explanation": "Atrial contraction just before the ventricle contracts adds the last part of the filling. A normal ventricle can do without it; a thick ventricle that has just been cut, patched and stopped on bypass is stiff and fills poorly, and relies on it. In this rhythm the ventricles are driven from the junction while the atria beat at their own slower rate, so the atrial contribution arrives at random, often against closed valves. At 200 a minute the time for passive filling is short as well. Stroke volume falls and with it the blood pressure. The catecholamines given to support the pressure then make the junctional focus fire faster, which is the trap in treating it."
+      },
+      {
+       "stem": "Which is the best initial management?",
+       "choices": [
+        "Synchronized cardioversion at 1 J/kg, repeated at 2 J/kg if the rhythm persists",
+        "Adenosine at double the dose, given by rapid push through a central venous line",
+        "Increase the adrenaline infusion to restore the blood pressure and the cardiac output as quickly as possible",
+        "Intravenous verapamil to slow conduction through the atrioventricular node",
+        "Less adrenaline, treat fever and pain, sedate, cool to 34 to 35 °C, and pace the atria above that rate"
+       ],
+       "answer": 4,
+       "explanation": "The rhythm comes from an automatic focus, a group of irritated cells firing by themselves, not from a circuit. A shock or adenosine interrupts a circuit; an automatic focus simply fires again, so neither works. Treatment removes what drives the focus and restores what the ventricle has lost. Catecholamines, fever and pain all speed it, so the adrenaline is reduced where possible, fever and pain are treated and he is sedated. Cooling to about 34 to 35 °C slows the focus directly. Pacing the atria a little faster than the junctional rate puts atrial contraction back in front of each ventricular beat, which restores filling at once. If it persists, intravenous amiodarone is added. The rhythm is transient, typically over in a day or two."
+      }
+     ]
+    },
+    {
+     "title": "The slow rhythm",
+     "prompt": "In the next bed is a 6-month-old girl who had a large perimembranous ventricular septal defect closed with a patch yesterday. Her monitor has shown a rate of 60 a minute since the operation, and it does not rise when she wakes, cries or has a fever. This is her ECG: P waves regular at 133 a minute, QRS complexes regular at 60 a minute and 110 ms wide with a right bundle branch block shape, and no constant PR interval.",
+     "state": {
+      "ecg": "chb-postop-6m"
+     },
+     "questions": [
+      {
+       "stem": "What is the rhythm?",
+       "choices": [
+        "Sinus bradycardia from postoperative vagal tone",
+        "Second-degree atrioventricular block, Mobitz type I",
+        "Blocked premature atrial beats in a bigeminal pattern",
+        "Junctional ectopic tachycardia with atrioventricular dissociation",
+        "Complete (third-degree) atrioventricular block"
+       ],
+       "answer": 4,
+       "explanation": "The atria and the ventricles are each regular, at different rates, and no PR interval repeats: no atrial impulse is reaching the ventricles. The atria, at 133, are faster than the ventricles, at 60, which is the signature of complete block and the mirror image of junctional ectopic tachycardia, where the ventricles are the faster. The ventricles are being driven by a slow pacemaker below the block, which does not respond to waking, fever or pain, hence the fixed rate. In sinus bradycardia every QRS has a P wave in front of it at a constant interval. In Mobitz type I the PR interval lengthens beat by beat until one P wave fails to conduct, so some impulses do get through and the pattern repeats in groups."
+      },
+      {
+       "stem": "What is the most likely cause in this child?",
+       "choices": [
+        "A stitch through the bundle of His, or swelling beside it, at the lower back rim of the defect",
+        "Maternal anti-Ro antibodies that have damaged the conduction system",
+        "Hyperkalemia from the cardioplegia solution, which is still washing out",
+        "Injury to the sinus node at the site where the venous cannula was placed",
+        "Digoxin toxicity from treatment given for heart failure before the operation"
+       ],
+       "answer": 0,
+       "explanation": "The bundle of His runs just under the surface along the back and lower rim of a perimembranous defect, exactly where the patch is stitched. A stitch through the bundle, or traction, swelling and bruising beside it, stops conduction between atria and ventricles. This is the complication specific to closing a ventricular septal defect, which is why the stitches there are placed several millimeters back from the edge, shallow and on the right ventricular side, and the patch is anchored to the base of the tricuspid leaflet, which contains no conduction tissue. Maternal antibodies cause congenital block, present before birth. A sinus node injury would slow the P waves; hers are brisk at 133."
+      }
+     ]
+    },
+    {
+     "title": "Pacing",
+     "prompt": "She is being paced through the temporary wires the surgeon left on her heart. The trace shows atrial-tracked ventricular pacing (DDD): the pacemaker senses each of her own P waves and, 120 ms later, delivers a spike that is followed at once by a wide QRS. The rate, 133 a minute, is set by her own sinus node.",
+     "state": {
+      "ecg": "paced-ddd-6m"
+     },
+     "questions": [
+      {
+       "stem": "Her output was borderline while the ventricles were paced at a fixed rate with the atria beating independently. Why is atrial-tracked pacing better for her?",
+       "choices": [
+        "It uses less battery, so the temporary box can run for longer",
+        "It suppresses the escape rhythm and prevents junctional ectopic tachycardia",
+        "It activates the ventricles through the bundles, which narrows the QRS",
+        "Each paced beat follows an atrial contraction, restoring its filling, at her own sinus rate",
+        "It paces through the atrial wires alone, so the ventricular wires can safely be taken out early"
+       ],
+       "answer": 3,
+       "explanation": "With ventricular pacing at a fixed rate the block is still there: her own P waves continue at 133 and bear no relation to the paced beats, so the atria often contract against closed valves and the ventricle fills passively. When the pacemaker senses each P wave and paces the ventricle a set interval later, atrial contraction once more comes just before ventricular contraction and tops up the filling, which matters most in a freshly operated ventricle, and the heart rate rises and falls with the sinus node as her needs change. The paced QRS stays wide whichever mode is used, because activation starts under the wire on the right ventricle and spreads from cell to cell instead of through the bundles."
+      },
+      {
+       "stem": "During the night a pacing spike appears on the monitor with no QRS after it, and her pulse drops. What is this, and what is done first?",
+       "choices": [
+        "Failure to pace; change the battery in the pacing box straight away",
+        "Oversensing of the T wave; make the pacing box less sensitive to it",
+        "Failure to capture; raise the output, check connections and box, call for help",
+        "Her own conduction has returned; switch the pacemaker off",
+        "A normal finding while she sleeps; observe the monitor closely"
+       ],
+       "answer": 2,
+       "explanation": "Every ventricular spike must be followed by a QRS. A spike shows that the box delivered its pulse; a QRS shows that the muscle under the wire responded. A spike with nothing after it, at a moment when the ventricle has recovered from the last beat, means the pulse was too weak to fire the muscle: failure to capture. In a child with no reliable rhythm of her own this is an emergency, and the first moves are to raise the output, check the connections and the box, and call for help. A pause with no spike at all is the different fault, failure to pace. The energy needed to capture rises as the tissue round temporary wires swells, which is why the capture threshold is checked every day."
+      }
+     ]
+    },
+    {
+     "title": "How long to wait",
+     "prompt": "It is now the fifth day after her operation. She is well, feeding, and still in complete block whenever the pacing is paused. The picture shows the patch and the rim where the bundle runs. Her parents ask whether she will need a pacemaker for life.",
+     "state": {
+      "operation": "vsd-patch",
+      "step": 2
+     },
+     "questions": [
+      {
+       "stem": "What is the best plan?",
+       "choices": [
+        "Implant a permanent pacemaker today, because block that lasts more than 48 hours after the operation never recovers",
+        "Pace through the wires, checking thresholds daily; implant a permanent pacemaker if block lasts 7 to 10 days",
+        "Remove the temporary wires and discharge her, as a rate of 60 is adequate at rest",
+        "Start oral isoprenaline to raise the escape rate and review her in three months",
+        "Reoperate now to find and remove the stitch through the bundle of His before it scars"
+       ],
+       "answer": 1,
+       "explanation": "Block after surgery has two causes with different futures. Swelling and bruising beside the bundle settle, and conduction returns, usually within days; a bundle that has been divided does not recover. The two cannot be told apart on the first day, so the child is paced through the temporary wires and given time. Current pediatric pacing guidance advises waiting at least 7 to 10 days; if conduction has not returned by then a permanent pacemaker is implanted, earlier when recovery is clearly not expected. With present techniques permanent block follows about 1% of repairs and is more frequent in children with Down syndrome. A slow escape rhythm is not safe to go home with: it does not rise with demand and can fail."
+      },
+      {
+       "stem": "Her conduction returns on day 8, and her ECG at discharge shows right bundle branch block. What should the family be told about that finding?",
+       "choices": [
+        "It is common after this repair and harmless by itself; the right bundle runs beside the defect",
+        "It means the patch is leaking at its edge and a left-to-right shunt has returned",
+        "It will progress to complete heart block within the first year, as most cases do",
+        "It requires a permanent pacemaker before discharge, in case her conduction fails again in the future",
+        "It indicates pulmonary hypertension, with strain of the right ventricle"
+       ],
+       "answer": 0,
+       "explanation": "The right bundle branch runs close to the edge of the defect, so it is often interrupted where the patch is attached even when the approach is through the right atrium and no cut is made in the ventricle. The right ventricle is then activated late, by slow spread through muscle from the left side, which widens the QRS and writes the late R wave in V1. The left bundle still conducts normally, so every atrial impulse reaches the ventricles and the heart rate and output are unaffected. By itself it needs no treatment. It is a different matter from the complete block she has just recovered from; because block can occasionally appear late after surgery, a slow pulse or fainting in the years ahead still calls for an ECG."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

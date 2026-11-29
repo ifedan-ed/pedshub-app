@@ -1,0 +1,43 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="336" viewBox="0 0 400 336" role="img" aria-label="Three behaviours near a point: (x² − 1)/(x − 1) has limit 2 at x = 1 although f(1) is undefined; a jump from 1 to 2 at x = 1 has different left and right limits, so no limit; 1/x has no finite limit at 0." font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+<rect width="400" height="336" fill="#ffffff" />
+<defs><clipPath id="c1-limits-c1"><rect x="43" y="15" width="126" height="68" /></clipPath><clipPath id="c1-limits-c2"><rect x="43" y="123" width="126" height="68" /></clipPath><clipPath id="c1-limits-c3"><rect x="43" y="231" width="126" height="68" /></clipPath></defs>
+<line x1="44" y1="82" x2="168" y2="82" stroke="#334155" stroke-width="1.3" stroke-linecap="square" />
+<line x1="44" y1="16" x2="44" y2="82" stroke="#334155" stroke-width="1.3" stroke-linecap="square" />
+<line x1="106" y1="82" x2="106" y2="86" stroke="#334155" stroke-width="1.3" stroke-linecap="butt" />
+<text x="106" y="101" font-size="14" fill="#475569" text-anchor="middle" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">1</text>
+<line x1="40" y1="45.3" x2="44" y2="45.3" stroke="#334155" stroke-width="1.3" stroke-linecap="butt" />
+<text x="36" y="50.3" font-size="14" fill="#475569" text-anchor="end" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">2</text>
+<line x1="106" y1="82" x2="106" y2="45.3" stroke="#475569" stroke-width="1.2" stroke-dasharray="2 3" stroke-linecap="butt" />
+<line x1="44" y1="45.3" x2="106" y2="45.3" stroke="#475569" stroke-width="1.2" stroke-dasharray="2 3" stroke-linecap="butt" />
+<path d="M44,71 L168,19.7" fill="none" stroke="#2563eb" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" clip-path="url(#c1-limits-c1)" />
+<circle cx="106" cy="45.3" r="4.5" fill="#ffffff" stroke="#2563eb" stroke-width="2" />
+<text x="190" y="36" font-size="15" fill="#0f172a" font-weight="700" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">(a)  y = (x² − 1)/(x − 1)</text>
+<text x="190" y="58" font-size="14" fill="#475569" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">limit = 2, though</text>
+<text x="190" y="80" font-size="14" fill="#475569" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">f(1) is undefined</text>
+<line x1="12" y1="112" x2="388" y2="112" stroke="#e2e8f0" stroke-width="1" stroke-linecap="butt" />
+<line x1="44" y1="190" x2="168" y2="190" stroke="#334155" stroke-width="1.3" stroke-linecap="square" />
+<line x1="44" y1="124" x2="44" y2="190" stroke="#334155" stroke-width="1.3" stroke-linecap="square" />
+<line x1="106" y1="190" x2="106" y2="194" stroke="#334155" stroke-width="1.3" stroke-linecap="butt" />
+<text x="106" y="209" font-size="14" fill="#475569" text-anchor="middle" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">1</text>
+<line x1="40" y1="166.4" x2="44" y2="166.4" stroke="#334155" stroke-width="1.3" stroke-linecap="butt" />
+<text x="36" y="171.4" font-size="14" fill="#475569" text-anchor="end" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">1</text>
+<line x1="40" y1="142.9" x2="44" y2="142.9" stroke="#334155" stroke-width="1.3" stroke-linecap="butt" />
+<text x="36" y="147.9" font-size="14" fill="#475569" text-anchor="end" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">2</text>
+<line x1="106" y1="190" x2="106" y2="142.9" stroke="#475569" stroke-width="1.2" stroke-dasharray="2 3" stroke-linecap="butt" />
+<path d="M44,166.4 L106,166.4" fill="none" stroke="#2563eb" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" clip-path="url(#c1-limits-c2)" />
+<path d="M106,142.9 L168,142.9" fill="none" stroke="#2563eb" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" clip-path="url(#c1-limits-c2)" />
+<circle cx="106" cy="166.4" r="4.5" fill="#ffffff" stroke="#2563eb" stroke-width="2" />
+<circle cx="106" cy="142.9" r="4.5" fill="#2563eb" stroke="#2563eb" stroke-width="0" />
+<text x="190" y="144" font-size="15" fill="#0f172a" font-weight="700" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">(b)  a jump at x = 1</text>
+<text x="190" y="166" font-size="14" fill="#475569" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">left limit 1, right limit 2:</text>
+<text x="190" y="188" font-size="14" fill="#475569" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">no limit</text>
+<line x1="12" y1="220" x2="388" y2="220" stroke="#e2e8f0" stroke-width="1" stroke-linecap="butt" />
+<line x1="44" y1="265" x2="168" y2="265" stroke="#334155" stroke-width="1.3" stroke-linecap="square" />
+<line x1="106" y1="232" x2="106" y2="298" stroke="#334155" stroke-width="1.3" stroke-linecap="square" />
+<path d="M44,267.8 L46.6,267.9 L49.1,268 L51.5,268.1 L53.8,268.3 L55.9,268.4 L58,268.6 L60.1,268.7 L62,268.9 L63.8,269 L65.6,269.2 L67.3,269.4 L68.9,269.6 L70.5,269.8 L72,270 L73.4,270.2 L74.7,270.5 L76.1,270.7 L77.3,270.9 L78.5,271.2 L79.7,271.5 L80.8,271.8 L81.8,272.1 L82.8,272.4 L83.8,272.7 L84.7,273 L85.6,273.4 L86.5,273.7 L87.3,274.1 L88.1,274.5 L88.8,274.9 L89.6,275.4 L90.2,275.8 L90.9,276.3 L91.5,276.8 L92.1,277.3 L92.7,277.8 L93.3,278.4 L93.8,279 L94.3,279.6 L94.8,280.2 L95.3,280.9 L95.7,281.6 L96.2,282.3 L96.6,283.1 L97,283.9 L97.3,284.7 L97.7,285.6 L98.1,286.5 L98.4,287.4 L98.7,288.4 L99,289.4 L99.3,290.5 L99.6,291.6 L99.9,292.8 L100.1,294 L100.4,295.2 L100.6,296.6 L100.8,297.9 L101,299.4" fill="none" stroke="#2563eb" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" clip-path="url(#c1-limits-c3)" />
+<path d="M111,230.6 L111.2,232.1 L111.4,233.4 L111.6,234.8 L111.9,236 L112.1,237.2 L112.4,238.4 L112.7,239.5 L113,240.6 L113.3,241.6 L113.6,242.6 L113.9,243.5 L114.3,244.4 L114.7,245.3 L115,246.1 L115.4,246.9 L115.8,247.7 L116.3,248.4 L116.7,249.1 L117.2,249.8 L117.7,250.4 L118.2,251 L118.7,251.6 L119.3,252.2 L119.9,252.7 L120.5,253.2 L121.1,253.7 L121.8,254.2 L122.4,254.6 L123.2,255.1 L123.9,255.5 L124.7,255.9 L125.5,256.3 L126.4,256.6 L127.3,257 L128.2,257.3 L129.2,257.6 L130.2,257.9 L131.2,258.2 L132.3,258.5 L133.5,258.8 L134.7,259.1 L135.9,259.3 L137.3,259.5 L138.6,259.8 L140,260 L141.5,260.2 L143.1,260.4 L144.7,260.6 L146.4,260.8 L148.2,261 L150,261.1 L151.9,261.3 L154,261.4 L156.1,261.6 L158.2,261.7 L160.5,261.9 L162.9,262 L165.4,262.1 L168,262.2" fill="none" stroke="#2563eb" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" clip-path="url(#c1-limits-c3)" />
+<text x="112" y="282" font-size="14" fill="#475569" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">0</text>
+<text x="190" y="252" font-size="15" fill="#0f172a" font-weight="700" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">(c)  y = 1/x</text>
+<text x="190" y="274" font-size="14" fill="#475569" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">no finite limit at 0</text>
+</svg>

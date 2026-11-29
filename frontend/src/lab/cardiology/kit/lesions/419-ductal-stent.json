@@ -1,0 +1,45 @@
+{
+ "format": 1,
+ "name": "419-ductal-stent",
+ "article": 419,
+ "title": "Ductal stent",
+ "alt": "Schematic of pulmonary atresia after a stent has been placed in the ductus arteriosus through a catheter. The metal mesh holds the duct open, so blood keeps flowing from the aorta to the pulmonary arteries without prostaglandin and without an operation. Aortic saturation is typically 75 to 85%.",
+ "extends": "419-mixing",
+ "drop": [
+  "duct"
+ ],
+ "values": {
+  "SVC": {
+   "sat": ""
+  },
+  "IVC": {
+   "sat": ""
+  },
+  "RA": {
+   "sat": ""
+  },
+  "LV": {
+   "sat": ""
+  },
+  "PA": {
+   "sat": ""
+  },
+  "PVs": {
+   "sat": ""
+  },
+  "Ao": {
+   "sat": "75–85%",
+   "note": "The circulation and the saturations are those of a shunt: complete mixing, in which about 75 to 85% means lung flow and body flow are roughly balanced."
+  }
+ },
+ "features": [
+  {
+   "kind": "pda",
+   "id": "stent",
+   "flow": "LR",
+   "size": "moderate",
+   "stent": true,
+   "note": "A metal mesh tube is passed up an artery on a catheter, positioned inside the duct and expanded with a balloon. It holds the duct open mechanically, so prostaglandin can be stopped and no operation is needed."
+  }
+ ]
+}

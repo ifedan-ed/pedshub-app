@@ -1,0 +1,72 @@
+{
+ "format": 1,
+ "name": "new-pulmonary-atresia-with-intact-ventricular-septum-valvotomy",
+ "title": "After perforation, balloon and ductal stent",
+ "alt": "Circulation diagram after the atretic pulmonary valve has been perforated with a radiofrequency wire and stretched with a balloon, and a stent placed in the ductus arteriosus. The pulmonary valve is now open, and the small, stiff right ventricle pumps some oxygen-poor blood forward into the pulmonary trunk. The stented duct adds blood from the aorta, so the lungs have two sources of flow. Because the right ventricle still fills poorly, part of the venous return still crosses the foramen ovale from right to left, and the aortic saturation is typically about 85%. Values are typical.",
+ "caption": "The valve is open and the right ventricle now ejects, but it is still small and stiff: some venous blood still crosses the foramen ovale, and the stented duct makes up the lung flow while the ventricle grows. Typical saturation.",
+ "blood": {
+  "LA": "mixed",
+  "LV": "mixed",
+  "Ao": "mixed",
+  "PA": "mixed",
+  "MPA": "venous"
+ },
+ "values": {
+  "PVs": {
+   "sat": 98,
+   "note": "Blood leaving the lungs is fully saturated; the lungs are normal. The aorta reads lower only because some venous blood still crosses the foramen ovale and joins this blood in the left atrium."
+  },
+  "Ao": {
+   "sat": 85,
+   "note": "Higher than before because more blood now reaches the lungs, but still below normal while venous blood crosses the foramen ovale."
+  }
+ },
+ "features": [
+  {
+   "kind": "asd",
+   "id": "pfo",
+   "type": "pfo",
+   "size": "moderate",
+   "flow": "RL",
+   "blood": "venous",
+   "note": "While the right ventricle is still small and stiff, part of the venous return still crosses here to the left atrium, so the baby stays a little blue."
+  },
+  {
+   "kind": "hypoplasia",
+   "id": "small-rv",
+   "of": "RV",
+   "factor": 0.7,
+   "note": "Once it can empty, the ventricle's thick wall thins over weeks and its cavity fills better."
+  },
+  {
+   "kind": "pda",
+   "id": "stent",
+   "size": "moderate",
+   "flow": "LR",
+   "blood": "mixed",
+   "stent": true,
+   "note": "A metal mesh tube holds the duct open for months, replacing the prostaglandin infusion, until the right ventricle can supply the lungs alone."
+  }
+ ],
+ "notes": [
+  {
+   "text": "valve now|open",
+   "at": [
+    148,
+    411
+   ],
+   "anchor": "middle",
+   "on_blood": true
+  }
+ ],
+ "sources": [
+  "Chubb H et al. J Am Coll Cardiol 2012;59:1468-76 and Morgan GJ et al. Cardiol Young 2020;30:649-55: catheter valvotomy with ductal stenting.",
+  "Saturation is a typical value for a duct-supplemented circulation with a residual right-to-left atrial shunt."
+ ],
+ "labels": {
+  "PA": {
+   "hide": true
+  }
+ },
+ "article": 682
+}

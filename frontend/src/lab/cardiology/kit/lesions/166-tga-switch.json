@@ -1,0 +1,42 @@
+{
+ "format": 1,
+ "name": "166-tga-switch",
+ "article": 166,
+ "title": "After the arterial switch",
+ "alt": "Schematic after the arterial switch. Both great arteries were cut across above their valves and sewn to the other root (dashed amber suture lines), so the aorta now rises from the left ventricle and the pulmonary artery from the right ventricle. The two coronary arteries, moved on buttons of arterial wall, are attached to the new aortic root. The atrial opening is closed and the ductus is tied. Circulation and saturations are normal: about 98% in the aorta and 70% in the pulmonary artery (typical values). The drawing cannot show that the pulmonary artery branches now lie in front of the aorta (the Lecompte maneuver).",
+ "values": {
+  "Ao": {
+   "sat": 98,
+   "note": "The aorta now rises from the left ventricle, which receives fully oxygenated blood from the lungs. The circulation is in series again, so the saturation is normal from the moment bypass stops."
+  },
+  "PA": {
+   "sat": 70,
+   "note": "The pulmonary artery now rises from the right ventricle and carries ordinary oxygen-poor blood from the body, about 70% saturated, to the lungs. Before the switch it carried the most oxygen-rich blood in the heart."
+  }
+ },
+ "features": [
+  {
+   "kind": "arterial_switch",
+   "id": "switch",
+   "note": "Arterial switch: both arteries are cut across above their valves and sewn to the other root, and each coronary artery is moved on a button of wall to the new aortic root. The coronary transfer is the critical step, since a kinked artery leaves the left ventricle ischemic."
+  },
+  {
+   "kind": "asd",
+   "id": "asd-closed",
+   "closure": "patch",
+   "label": false,
+   "note": "The atrial opening that kept the baby alive by letting the circuits exchange blood is closed with a patch. Once the blood flows in series, nothing needs to cross between the two sides."
+  },
+  {
+   "kind": "pda",
+   "id": "duct-tied",
+   "closure": "ligation",
+   "label": "Duct tied",
+   "note": "The ductus arteriosus is tied and divided at the start of the operation. It was kept open with prostaglandin E1 to help mixing; with the arteries on their proper ventricles it has no further use."
+  }
+ ],
+ "sources": [
+  "Normal saturations: Fuhrman & Zimmerman Fig. 30.1"
+ ],
+ "caption": "Both arteries were divided above their valves and sewn to the other root (dashed lines); the coronary arteries were moved on buttons to the new aorta. Not shown: the pulmonary branches now pass in front of the aorta (Lecompte maneuver)."
+}

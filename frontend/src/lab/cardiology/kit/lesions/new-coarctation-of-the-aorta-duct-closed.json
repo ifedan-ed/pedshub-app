@@ -1,0 +1,64 @@
+{
+ "format": 1,
+ "name": "new-coarctation-of-the-aorta-duct-closed",
+ "article": 675,
+ "title": "Critical coarctation, duct closed",
+ "alt": "Schematic of the circulation in a newborn with critical coarctation of the aorta after the ductus arteriosus has closed. The duct is drawn as a dashed outline: it carries no blood. All the blood for the lower body must now pass through the severe narrowing of the aorta, and only a trickle does. The right arm still has a pulse and a normal saturation, but the femoral pulses are weak or absent, the kidneys and gut are underperfused and lactic acid accumulates. The left ventricle, pumping against the obstruction, fails, and blood dams back into the left atrium and the lungs.",
+ "caption": "Duct closed, usually between day 2 and day 7: only a trickle crosses the narrowing, the lower body is starved and the left ventricle fails.",
+ "features": [
+  {
+   "kind": "stenosis",
+   "id": "coarctation",
+   "at": [
+    279,
+    79,
+    "h",
+    26
+   ],
+   "note": "With the duct closed, the ductal muscle in the aortic wall has contracted and the passage has narrowed to a pinhole. The left ventricle, asked to pump against a nearly closed outlet with no time to thicken, dilates and fails."
+  },
+  {
+   "kind": "pda",
+   "id": "duct",
+   "closure": "ligation",
+   "size": "large",
+   "label": "Closed",
+   "note": "The duct has closed, typically between day 2 and day 7, and the right ventricle's route to the lower body is shut. Prostaglandin E1 relaxes ductal muscle: it can reopen the duct and also widen the space beside the shelf, and is started before the diagnosis is certain."
+  },
+  {
+   "kind": "flow",
+   "of": "DAo",
+   "arrows": []
+  },
+  {
+   "kind": "note",
+   "text": "Right arm: pulse and|saturation preserved",
+   "at": [
+    108,
+    50
+   ]
+  },
+  {
+   "kind": "note",
+   "text": "Legs: a trickle|only. Femoral|pulses weak or|absent; acidosis",
+   "at": [
+    108,
+    90
+   ]
+  },
+  {
+   "kind": "note",
+   "text": "failing",
+   "at": [
+    263,
+    440
+   ],
+   "anchor": "middle",
+   "on_blood": true
+  }
+ ],
+ "sources": [
+  "Nelson Textbook of Pediatrics, 22nd ed., ch. 476.6 (right ventricle supplies the descending aorta through the duct; differential cyanosis)",
+  "Jonas RA. Comprehensive Surgical Management of Congenital Heart Disease, 2nd ed., ch. 16"
+ ]
+}

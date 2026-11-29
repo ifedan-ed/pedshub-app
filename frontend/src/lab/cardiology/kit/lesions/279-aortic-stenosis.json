@@ -1,0 +1,55 @@
+{
+ "format": 1,
+ "name": "279-aortic-stenosis",
+ "article": 279,
+ "extends": "normal",
+ "title": "Severe aortic valve stenosis",
+ "alt": "Schematic of the heart of a child with severe aortic valve stenosis. The aortic valve is narrowed. To push a normal output through it the left ventricle generates about 160 mmHg in systole while the aorta beyond the valve receives about 100 mmHg, a peak-to-peak gradient of about 60 mmHg. The left ventricular wall is thick and its filling pressure is raised to about 12 mmHg; the left atrial pressure is slightly raised. All blood reaching the body is fully saturated (98%), and the right heart is normal. Values are typical.",
+ "values": {
+  "LV": {
+   "sat": 98,
+   "p": "160/12",
+   "note": "The body still needs about 100 mmHg beyond the valve and the valve costs about 60, so the ventricle must generate about 160 mmHg on every beat. Its thick wall is stiff and needs a higher pressure to fill, which is why the second figure is raised to 12."
+  },
+  "Ao": {
+   "sat": 98,
+   "p": "100/60",
+   "note": "Beyond the valve pressure and saturation are normal, because the ventricle makes up what the valve costs. The difference between the two systolic pressures, 160 and 100, is the peak-to-peak gradient."
+  },
+  "LA": {
+   "sat": 98,
+   "p": "m 10",
+   "note": "A thick left ventricle is stiff and needs a higher pressure to fill, and that pressure is passed back to the left atrium, so its mean pressure is slightly raised. In severe disease this is felt as breathlessness on exertion."
+  }
+ },
+ "features": [
+  {
+   "kind": "stenosis",
+   "id": "as",
+   "at": "aortic",
+   "note": "The aortic valve opening is too small. The same volume of blood must cross it faster, and that speed is paid for in pressure: the drop across the valve is the gradient, here about 60 mmHg."
+  },
+  {
+   "kind": "hypertrophy",
+   "id": "lvh",
+   "of": "LV",
+   "by": 10,
+   "note": "Concentric hypertrophy: the wall thickens without the cavity enlarging, so the high pressure is shared by more muscle. It works for years, but a thick wall is stiff and its inner layer can run short of oxygen on exertion. It thins over months once the pressure load is relieved."
+  },
+  {
+   "kind": "note",
+   "id": "thick",
+   "text": "Thick wall",
+   "at": [
+    263,
+    452
+   ],
+   "anchor": "middle",
+   "on_blood": true
+  }
+ ],
+ "notes": [],
+ "sources": [
+  "Typical values chosen to illustrate; gradients consistent with Reich 2004 and Balmer 2004 as cited in Stark & de Leval 3e (gradient 78 to 28 mmHg, LV systolic 162 to 124 mmHg) and with the catheter severity bands (severe: peak-to-peak above 50 mmHg)."
+ ]
+}

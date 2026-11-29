@@ -1,0 +1,84 @@
+{
+ "format": 1,
+ "name": "253-newborn",
+ "article": 253,
+ "extends": "253-fetal",
+ "drop": [
+  "placenta",
+  "foramen-ovale",
+  "ductus-arteriosus",
+  "small-rpa",
+  "small-lpa",
+  "retrograde-arch"
+ ],
+ "title": "Hypoplastic left heart syndrome after birth",
+ "alt": "Schematic of the newborn circulation in hypoplastic left heart syndrome with mitral and aortic atresia while the ductus arteriosus is open; saturations are typical values. Oxygen-poor blood from the venae cavae (about 55%) and oxygen-rich blood from the pulmonary veins (about 98%), which crosses the atrial septum from the left atrium, mix in the right atrium. The right ventricle pumps the mixture (about 80%) into the pulmonary trunk. Part goes to the lungs; the rest crosses the ductus arteriosus into the aorta, where it flows down to the body and backwards round the arch to the head, the arms and, through the thread-like ascending aorta, the coronary arteries. The left ventricle is tiny and takes no part.",
+ "blood": {
+  "IVC": "venous",
+  "PVs": "arterial",
+  "LA": "arterial",
+  "LV": "arterial"
+ },
+ "values": {
+  "SVC": {
+   "sat": 55,
+   "note": "Oxygen-poor blood returning from the head and arms. The tissues normally extract about 25 points of saturation, so venous blood sits about 25 below the arterial 80%."
+  },
+  "IVC": {
+   "sat": 55,
+   "note": "Oxygen-poor blood returning from the lower body. The tissues normally extract about 25 points of saturation, so venous blood sits about 25 below the arterial 80%."
+  },
+  "RV": {
+   "sat": 80,
+   "note": "The right ventricle receives the complete mixture of blood from the body and blood from the lungs, about 80% when the two flows are in balance. It is the only pump and must generate the full pressure of the body's arteries."
+  },
+  "PA": {
+   "sat": 80,
+   "note": "The pulmonary trunk carries the same mixed blood. From its top the blood has two ways to go, into the lungs or through the ductus to the body, and the resistance of each path decides how the output divides."
+  },
+  "PVs": {
+   "sat": 98,
+   "note": "Blood leaving healthy lungs is almost fully saturated. In this heart it cannot go on through the mitral valve, so it reaches the right atrium through the opening in the atrial septum."
+  },
+  "LA": {
+   "sat": 98,
+   "note": "The left atrium holds only blood from the lungs, so it is fully saturated. Its one exit is the opening in the atrial septum; if that is too small, blood dams back into the lungs."
+  },
+  "Ao": {
+   "sat": 80,
+   "note": "The aorta is filled through the ductus with the same mixture, so the saturation is equal in the right hand and the foot. About 75 to 85% means lung and body flows are in balance; a reading in the 90s means the lungs are taking flow from the body."
+  }
+ },
+ "features": [
+  {
+   "kind": "asd",
+   "id": "atrial-opening",
+   "type": "pfo",
+   "size": "moderate",
+   "flow": "LR",
+   "blood": "arterial",
+   "label": "ASD",
+   "note": "The opening in the atrial septum, a stretched foramen ovale or a true defect, is the only way out of the left atrium. Oxygen-rich blood crosses it from left to right; if it is very small, blood dams back and fluid is forced into the lungs."
+  },
+  {
+   "kind": "pda",
+   "id": "ductus",
+   "flow": "RL",
+   "size": "large",
+   "blood": "mixed",
+   "note": "The ductus arteriosus is the only route to the body, the brain and the coronary arteries: a duct-dependent systemic circulation. It normally constricts in the first days of life, so prostaglandin E1 is infused to keep it open."
+  },
+  {
+   "kind": "arrow",
+   "id": "retrograde-arch",
+   "at": [
+    262,
+    79
+   ],
+   "angle": 180
+  }
+ ],
+ "sources": [
+  "Saturations: typical values. Arterial 75-85% before and after stage 1 (SPA case guide 2023; Texas Children's single-ventricle chapter); arteriovenous difference 20-25% (Feinstein et al., JACC 2012); pulmonary veins 98% (kit normal set)."
+ ]
+}

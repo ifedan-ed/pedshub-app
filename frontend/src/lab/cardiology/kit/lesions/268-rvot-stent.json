@@ -1,0 +1,66 @@
+{
+ "format": 1,
+ "name": "268-rvot-stent",
+ "article": 268,
+ "extends": "268-severe",
+ "drop": [
+  "infundibular",
+  "valvar",
+  "small-pa"
+ ],
+ "title": "Right ventricular outflow tract stent",
+ "alt": "Schematic of tetralogy of Fallot after a stent has been placed by catheter in the outflow from the right ventricle, across the muscular narrowing and the pulmonary valve. The stent holds the passage open, so the right ventricle again pumps oxygen-poor blood forward into the pulmonary arteries with each beat, less blood crosses the ventricular septal defect to the aorta, and aortic saturation rises, on average by about 18 percentage points, to a typical 80 to 90%. The ventricular septal defect is still open.",
+ "values": {
+  "SVC": {
+   "sat": "",
+   "p": ""
+  },
+  "RA": {
+   "sat": "",
+   "p": ""
+  },
+  "RV": {
+   "sat": "",
+   "p": "100/6",
+   "note": "The hole is still open, so the right ventricle stays at the same systolic pressure as the left. The stent changes where its blood goes, not its pressure."
+  },
+  "PA": {
+   "sat": "",
+   "p": ""
+  },
+  "Ao": {
+   "sat": "80–90%",
+   "p": "",
+   "note": "With the outflow held open, more venous blood goes forward to the lungs and less leaves by the aorta. Aortic saturation rises, by 18 percentage points on average."
+  }
+ },
+ "features": [
+  {
+   "kind": "hypoplasia",
+   "id": "small-pa",
+   "of": "PA",
+   "factor": 0.7,
+   "note": "The pulmonary arteries are still small, because little blood has passed through them so far. With forward flow restored through the stent they can grow before the repair."
+  },
+  {
+   "kind": "rvot_stent",
+   "id": "stent",
+   "note": "A metal stent placed by catheter in the infundibulum (the muscular funnel below the pulmonary valve) and across the valve, holding the outflow open. Flow is forward and only in systole, so there is no diastolic run-off; the price is that the valve cannot be kept at the later repair."
+  }
+ ],
+ "notes": [
+  {
+   "text": "Stent",
+   "at": [
+    126,
+    383
+   ],
+   "anchor": "middle",
+   "on_blood": true,
+   "bold": true
+  }
+ ],
+ "sources": [
+  "Pooled mean rise in saturation after RVOT stenting 18 percentage points (95% CI 13 to 24), six studies (Laurentius A et al. J Tehran Heart Cent 2021;16:135-146, PMC9308887)."
+ ]
+}

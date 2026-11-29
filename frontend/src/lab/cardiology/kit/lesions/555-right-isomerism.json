@@ -1,0 +1,198 @@
+{
+ "format": 1,
+ "name": "555-right-isomerism",
+ "article": 555,
+ "title": "Right isomerism: a typical newborn",
+ "alt": "Schematic of a typical heart in right isomerism before any operation. A superior vena cava enters each side of the atrium, and the atrial septum is largely missing, so the two atria act as one chamber. The pulmonary veins do not reach the heart: they join behind it and drain down a long vein through the diaphragm to the liver and inferior vena cava, and the vein is narrowed on the way (wedges). A single common valve leads to both ventricles, which are joined by a large defect and act as one pump. The pulmonary valve is closed (bar), so the lungs receive blood only from the aorta through the ductus arteriosus. All chambers, the aorta and the pulmonary arteries carry the same mixture of oxygen-rich and oxygen-poor blood.",
+ "caption": "Everything mixes in the atrium; the lungs fill only through the duct and empty only through a narrowed vein.",
+ "blood": {
+  "RA": "mixed",
+  "RV": "mixed",
+  "LA": "mixed",
+  "LV": "mixed",
+  "Ao": "mixed",
+  "PA": "mixed",
+  "IVC": "mixed"
+ },
+ "labels": {
+  "Ao": {
+   "at": [
+    253,
+    205
+   ],
+   "anchor": "start"
+  },
+  "PA": {
+   "hide": true
+  },
+  "RA": {
+   "name": "Atrium"
+  },
+  "LA": {
+   "name": "Atrium"
+  }
+ },
+ "features": [
+  {
+   "kind": "tapvr",
+   "id": "veins",
+   "type": "infracardiac",
+   "note": "Total anomalous pulmonary venous return: with no left atrium to join, the veins from both lungs meet behind the heart and drain down a long vein through the diaphragm to the liver and inferior vena cava. Oxygen-rich blood reaches the atrium only by way of a systemic vein."
+  },
+  {
+   "kind": "stenosis",
+   "id": "vein-obstruction",
+   "at": [
+    357,
+    455,
+    "v",
+    9
+   ],
+   "note": "The long connecting vein is narrow, so blood cannot leave the lungs freely: pressure rises behind it and fluid leaks into the lungs. It can stay hidden while lung flow is low and declare itself when prostaglandin or a shunt raises the inflow."
+  },
+  {
+   "kind": "asd",
+   "id": "common-atrium",
+   "type": "secundum",
+   "size": "large",
+   "flow": "both",
+   "label": false,
+   "note": "The atrial septum is reduced to a strand, so the two atria form one chamber. Blood from the venae cavae and blood from the lungs mix completely here before reaching the ventricles."
+  },
+  {
+   "kind": "avsd",
+   "id": "common-valve",
+   "flow": "both",
+   "label": "Common valve",
+   "note": "One large valve over both ventricles in place of separate tricuspid and mitral valves, with a hole in the septum above and below it. It tends to leak, and a leak sends part of every beat back into the atrium, so the ventricle must pump that volume twice."
+  },
+  {
+   "kind": "atresia",
+   "id": "pulmonary-atresia",
+   "at": "pulmonary",
+   "note": "Pulmonary atresia: the outflow to the lungs is completely closed, so none of the ventricle's blood can go directly to the lungs. They must be supplied from the aorta, by the ductus arteriosus at first and then by a surgical shunt."
+  },
+  {
+   "kind": "hypoplasia",
+   "id": "small-trunk",
+   "of": "MPA",
+   "factor": 0.4,
+   "note": "The pulmonary trunk is small because no blood enters it from the ventricle through the closed valve, and a vessel grows in proportion to the flow through it."
+  },
+  {
+   "kind": "flow",
+   "id": "trunk-no-flow",
+   "of": "MPA",
+   "arrows": []
+  },
+  {
+   "kind": "flow",
+   "id": "lpa-from-duct",
+   "of": "LPA",
+   "arrows": [
+    [
+     188,
+     160,
+     180
+    ],
+    [
+     262,
+     160,
+     180
+    ]
+   ]
+  },
+  {
+   "kind": "pda",
+   "id": "duct",
+   "flow": "LR",
+   "size": "moderate",
+   "blood": "mixed",
+   "note": "Ductus arteriosus: the fetal vessel between the aorta and the pulmonary artery. With pulmonary atresia it is the only supply to the lungs and it closes in the first days of life, so the baby needs prostaglandin E1 to keep it open until an operation provides a permanent supply."
+  },
+  {
+   "kind": "vessel",
+   "id": "left-svc",
+   "name": "left SVC",
+   "path": [
+    [
+     212,
+     24
+    ],
+    [
+     212,
+     252
+    ]
+   ],
+   "width": 14,
+   "blood": "venous",
+   "arrows": [
+    [
+     212,
+     60,
+     90
+    ],
+    [
+     212,
+     205,
+     90
+    ]
+   ],
+   "layer": "front",
+   "note": "A second superior vena cava on the left: in right isomerism one often enters each side of the atrium. At the Glenn stage each is sewn to the pulmonary artery on its own side, because blood in a single connected one would escape through linking veins to the other."
+  },
+  {
+   "kind": "note",
+   "id": "obstruction-note",
+   "text": "Obstruction",
+   "at": [
+    326,
+    459
+   ],
+   "anchor": "end",
+   "bold": true,
+   "on_blood": true,
+   "to": [
+    350,
+    455
+   ]
+  },
+  {
+   "kind": "note",
+   "id": "lsvc-note",
+   "text": "Left SVC",
+   "at": [
+    202,
+    128
+   ],
+   "anchor": "end",
+   "bold": true
+  },
+  {
+   "kind": "vessel",
+   "id": "ivc-below-junction",
+   "name": "IVC below the vein's junction",
+   "path": [
+    [
+     80,
+     489
+    ],
+    [
+     80,
+     513
+    ],
+    [
+     130,
+     513
+    ]
+   ],
+   "width": 20,
+   "radius": 14,
+   "blood": "venous",
+   "arrows": [],
+   "halo": false,
+   "layer": "over",
+   "note": "The inferior vena cava as it leaves the lower body, carrying oxygen-poor blood only. Blood from the lungs joins the systemic venous return further on, and everything is mixed by the time it leaves the atrium."
+  }
+ ]
+}

@@ -1,0 +1,77 @@
+{
+ "format": 1,
+ "name": "new-total-anomalous-pulmonary-venous-return-supracardiac",
+ "title": "Supracardiac TAPVR",
+ "alt": "Schematic of unobstructed supracardiac total anomalous pulmonary venous return with example oxygen saturations. The pulmonary veins do not reach the left atrium: they join behind the heart and drain up a vertical vein to the superior vena cava, so oxygen-rich blood from the lungs enters the right atrium and mixes with the blood from the body. Part of the mixture crosses the atrial septum from right to left to fill the left heart and aorta; the larger part goes through the right ventricle back to the lungs. Both atria, both ventricles, the pulmonary artery and the aorta all hold the same mixture, about 90% saturated in this example, in which lung flow is three times body flow; blood returning from the lower body is about 65%.",
+ "caption": "The veins drain up a vertical vein to the superior vena cava; every chamber holds the same mixture. Example saturations for lung flow three times body flow.",
+ "blood": {
+  "RA": "mixed",
+  "RV": "mixed",
+  "PA": "mixed",
+  "LA": "mixed",
+  "LV": "mixed",
+  "Ao": "mixed",
+  "SVC_low": "mixed",
+  "SVC_up": "mixed"
+ },
+ "values": {
+  "RA": {
+   "sat": 90,
+   "note": "All the blood from the lungs and all the blood from the body meet here. With three parts of lung blood at about 98% to one part of body blood at about 65%, the mixture is about 90%."
+  },
+  "RV": {
+   "sat": 90,
+   "note": "The same mixture as the right atrium. The right ventricle pumps the whole of the pulmonary flow, several times the normal volume, so it is large."
+  },
+  "PA": {
+   "sat": 90,
+   "note": "The pulmonary artery carries the same mixture as the aorta. Much of it is blood that has only just come from the lungs."
+  },
+  "LA": {
+   "sat": 90,
+   "note": "The left atrium receives no pulmonary veins. Its only blood is the mixture that crosses the atrial septum, so it is small and its saturation is that of the right atrium."
+  },
+  "LV": {
+   "sat": 90,
+   "note": "The left ventricle receives only what crossed the atrial septum, so it is at the small end of normal."
+  },
+  "Ao": {
+   "sat": 90,
+   "note": "The aortic saturation equals the pulmonary artery saturation: the mark of complete mixing. About 90% when lung flow is three times body flow, so cyanosis is easy to miss."
+  },
+  "IVC": {
+   "sat": 65,
+   "note": "Blood returning from the lower body, about 25 points below the arterial saturation. The upper vena cava below the vertical vein's entry is far higher, because the pulmonary venous blood has joined it: at catheterization this step up locates the anomalous connection."
+  }
+ },
+ "features": [
+  {
+   "kind": "tapvr",
+   "id": "veins",
+   "type": "supracardiac",
+   "note": "None of the pulmonary veins reaches the left atrium. They join in a confluence behind it and drain up a vertical vein on the left of the chest to the innominate vein and so to the superior vena cava. Oxygen-rich blood from the lungs therefore enters the right atrium."
+  },
+  {
+   "kind": "asd",
+   "id": "asd",
+   "size": "moderate",
+   "flow": "RL",
+   "blood": "mixed",
+   "note": "The mixture that crosses the atrial septum from right to left is the only blood the left atrium, left ventricle and aorta receive, so life depends on this opening. If it is small, the left heart is starved."
+  }
+ ],
+ "labels": {
+  "Ao": {
+   "at": [
+    216,
+    196
+   ],
+   "anchor": "end"
+  }
+ },
+ "sources": [
+  "Similar saturation in both atria, both ventricles and the aorta: Nelson Textbook of Pediatrics 22e, ch. 480.7",
+  "90% is the complete-mixing arithmetic for pulmonary flow three times systemic flow with a 25-point arteriovenous difference (98 - 25/3); 65% is 90 - 25. Example values, not measurements"
+ ],
+ "article": 681
+}

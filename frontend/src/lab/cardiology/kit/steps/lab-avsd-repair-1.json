@@ -1,0 +1,37 @@
+{
+ "format": 1,
+ "name": "lab-avsd-repair-1",
+ "title": "AVSD repair: ventricular patch in place",
+ "alt": "Schematic of a complete atrioventricular septal defect part-way through a two-patch repair, on cardiopulmonary bypass. The first patch has been sewn along the crest of the ventricular septum beneath the bridging leaflets, closing the ventricular part of the hole. The atrial part of the hole, above the valve, is still open. No values are printed.",
+ "features": [
+  {
+   "kind": "vsd",
+   "id": "vsd-patch",
+   "type": "inlet",
+   "size": "moderate",
+   "closure": "patch",
+   "label": false,
+   "note": "The first patch, sewn along the right side of the crest of the ventricular septum beneath the bridging leaflets. It closes the ventricular part of the hole and gives the valve a partition to hinge on."
+  },
+  {
+   "kind": "asd",
+   "id": "primum-open",
+   "type": "primum",
+   "size": "large",
+   "flow": "LR",
+   "label": false,
+   "note": "The atrial part of the defect, just above the valve, still open at this step. With the ventricular part closed, the heart now resembles a partial defect, which the second patch will close."
+  }
+ ],
+ "notes": [
+  {
+   "text": "Ventricular patch",
+   "at": [
+    214,
+    380
+   ],
+   "anchor": "start",
+   "on_blood": true
+  }
+ ]
+}

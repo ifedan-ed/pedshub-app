@@ -1,0 +1,26 @@
+{
+"answers": [
+{"value":"18.00"},
+{"value":"0.00"},
+{"value":"—"},
+{"value":"0.123"},
+{"value":"1000"},
+{"value":true},
+{"value":["const [weightKg, setWeightKg] = useState(12)","12"]},
+{"value":["const [rate, setRate] = useState(18)","18"]}
+],
+"asked": {
+"function const fmt = (value, digits = 2) => {": [0,1,2,2,2,3,4],
+"test /const \\[mode, setMode\\] = useState\\('dose'\\)/": [5],
+"test /const \\[presetIndex, setPresetIndex\\] = useState\\(0\\)/": [5],
+"match /const \\[weightKg, setWeightKg\\] = useState\\(([^)]*)\\)/": [6],
+"match /const \\[rate, setRate\\] = useState\\(([^)]*)\\)/": [7],
+"test /const \\[dose, setDose\\] = useState\\(PRESETS\\[0\\]\\.dose\\.start\\)/": [5],
+"test /Weight slider[\\s\\S]{0,40}?value=\\{clamp\\(weightKg, WEIGHT\\.min, WEIGHT\\.sliderMax\\)\\}/": [5],
+"test /min=\\{WEIGHT\\.min\\} max=\\{WEIGHT\\.sliderMax\\} step=\\{WEIGHT\\.step\\}/": [5],
+"test /Dose slider[\\s\\S]{0,40}?value=\\{clamp\\(dose, range\\.min, range\\.max\\)\\}/": [5],
+"test /min=\\{range\\.min\\} max=\\{range\\.max\\} step=\\{range\\.step\\}/": [5],
+"test /Rate slider[\\s\\S]{0,40}?value=\\{clamp\\(rate, RATE\\.min, RATE\\.sliderMax\\)\\}/": [5],
+"test /min=\\{RATE\\.min\\} max=\\{RATE\\.sliderMax\\} step=\\{RATE\\.step\\}/": [5]
+}
+}

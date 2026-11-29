@@ -1,0 +1,80 @@
+{
+ "format": 1,
+ "name": "253-hybrid",
+ "article": 253,
+ "extends": "253-newborn",
+ "drop": [
+  "atrial-opening",
+  "ductus",
+  "retrograde-arch"
+ ],
+ "title": "Hybrid stage 1",
+ "alt": "Schematic of the circulation after a hybrid stage 1 procedure; saturations are typical values. Nothing has been reconstructed: the right ventricle still pumps mixed blood (about 80%) into the pulmonary trunk and the body is still supplied through the ductus arteriosus, now held open by a stent. A band round each branch pulmonary artery limits flow to the lungs, and the opening in the atrial septum has been enlarged by balloon septostomy so pulmonary venous blood can leave the left atrium. Blood still flows backwards round the arch to the head, arms and coronary arteries.",
+ "features": [
+  {
+   "kind": "asd",
+   "id": "septostomy",
+   "size": "large",
+   "flow": "LR",
+   "blood": "arterial",
+   "created": "septostomy",
+   "label": false,
+   "note": "Balloon atrial septostomy: a balloon catheter is pulled or inflated across the atrial septum to enlarge the opening, so that blood returning from the lungs can always leave the left atrium."
+  },
+  {
+   "kind": "pda",
+   "id": "ductal-stent",
+   "flow": "RL",
+   "size": "large",
+   "blood": "mixed",
+   "stent": true,
+   "note": "A metal stent holds the ductus arteriosus open without prostaglandin and secures the supply to the body. Blood for the head and coronary arteries still runs backwards from this point, so a narrowing here (retrograde arch obstruction) is the weak point."
+  },
+  {
+   "kind": "pa_band",
+   "id": "rpa-band",
+   "at": "RPA",
+   "label": false,
+   "note": "A band tied round the right pulmonary artery limits blood flow to that lung. Each branch is banded separately, because the pulmonary trunk is also the route to the body and cannot be narrowed."
+  },
+  {
+   "kind": "pa_band",
+   "id": "lpa-band",
+   "at": "LPA",
+   "label": false,
+   "note": "A band tied round the left pulmonary artery limits blood flow to that lung. Each branch is banded separately, because the pulmonary trunk is also the route to the body and cannot be narrowed."
+  },
+  {
+   "kind": "arrow",
+   "id": "retrograde-arch",
+   "at": [
+    262,
+    79
+   ],
+   "angle": 180
+  },
+  {
+   "kind": "note",
+   "text": "Band",
+   "at": [
+    123,
+    144
+   ],
+   "anchor": "middle",
+   "bold": true
+  },
+  {
+   "kind": "note",
+   "text": "Band",
+   "at": [
+    278,
+    144
+   ],
+   "anchor": "end",
+   "bold": true
+  }
+ ],
+ "sources": [
+  "Saturations: typical values. Arterial 75-85% before and after stage 1 (SPA case guide 2023; Texas Children's single-ventricle chapter); arteriovenous difference 20-25% (Feinstein et al., JACC 2012); pulmonary veins 98% (kit normal set)."
+ ]
+}

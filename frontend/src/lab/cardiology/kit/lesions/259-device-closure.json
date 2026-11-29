@@ -1,0 +1,59 @@
+{
+ "format": 1,
+ "name": "259-device-closure",
+ "article": 259,
+ "title": "PDA closed with a device",
+ "alt": "Schematic of the heart after transcatheter closure of a patent ductus arteriosus. An occluder device sits inside the duct and blocks it, so no blood passes from the aorta to the pulmonary artery. The circulation is normal: oxygen-poor blood (about 70%) goes from the right heart to the lungs, and oxygen-rich blood (about 98%) from the left heart to the aorta and body. Values are typical normal values.",
+ "caption": "After device closure: the occluder fills the duct, the shunt stops and the circulation is normal. Typical normal saturations.",
+ "values": {
+  "SVC": {
+   "sat": 70,
+   "note": "Blood returning from the upper body, about 70% saturated after the tissues have taken their oxygen."
+  },
+  "IVC": {
+   "sat": 70,
+   "note": "Blood returning from the lower body, about 70% saturated."
+  },
+  "RA": {
+   "sat": 70,
+   "note": "The right atrium receives the body's venous return at about 70%. It was never part of the loop through the duct."
+  },
+  "RV": {
+   "sat": 70,
+   "note": "The right ventricle pumps venous blood, about 70%, into the pulmonary artery as before. It carried no extra volume while the duct was open."
+  },
+  "PA": {
+   "sat": 70,
+   "note": "With the duct blocked no aortic blood enters the pulmonary artery, so it carries venous blood only, about 70%."
+  },
+  "PVs": {
+   "sat": 98,
+   "note": "Blood returning from the lungs is fully saturated, and now in normal amount, because no aortic blood is being sent round the lungs a second time."
+  },
+  "LA": {
+   "sat": 98,
+   "note": "The loop through the lungs is gone, so the left atrium receives a normal volume and returns to normal size over the following weeks to months."
+  },
+  "LV": {
+   "sat": 98,
+   "note": "The left ventricle no longer pumps blood round the loop through the duct, so all of its output goes to the body and its volume load is gone."
+  },
+  "Ao": {
+   "sat": 98,
+   "note": "Aortic blood is fully saturated, as it was before. What changes is the pressure: nothing runs off through the duct between beats any more, so the diastolic pressure rises and the pulses stop bounding."
+  }
+ },
+ "features": [
+  {
+   "kind": "pda",
+   "id": "device",
+   "closure": "device",
+   "size": "large",
+   "label": "Occluder",
+   "note": "An occluder: a self-expanding plug of nickel-titanium mesh placed in the duct through a catheter. Nothing is cut. Blood clots within the plug, and over the following months the body covers it with its own lining."
+  }
+ ],
+ "sources": [
+  "Normal values: Fuhrman & Zimmerman's Pediatric Critical Care, 6th ed., Fig. 30.1"
+ ]
+}

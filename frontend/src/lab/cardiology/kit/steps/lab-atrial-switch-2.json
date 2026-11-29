@@ -1,0 +1,32 @@
+{
+ "format": 1,
+ "name": "lab-atrial-switch-2",
+ "based_on": "new-transposition-of-the-great-arteries-septostomy",
+ "title": "Atrial switch: atrial septum removed",
+ "alt": "Schematic of transposition of the great arteries during an atrial switch operation, on cardiopulmonary bypass. The remains of the atrial septum have been cut out, leaving the two atria as one space in which the baffle will be built. The great arteries are untouched. No values are printed.",
+ "blood": {
+  "Ao": "mixed",
+  "PA": "mixed",
+  "RA": "mixed",
+  "RV": "mixed",
+  "LA": "mixed",
+  "LV": "mixed"
+ },
+ "features": [
+  {
+   "kind": "tga",
+   "id": "transposition",
+   "note": "Transposition: the two great arteries have exchanged places, so the aorta rises from the right ventricle and the pulmonary artery from the left. Body and lungs become two separate loops in parallel, and the body receives only the oxygen that crosses between them."
+  },
+  {
+   "kind": "asd",
+   "id": "septum-removed",
+   "type": "secundum",
+   "size": "large",
+   "flow": "both",
+   "created": "septectomy",
+   "label": false,
+   "note": "The atrial septum is cut out so that the two atria become one space. The baffle is then built inside it to lead each venous stream to the opposite valve."
+  }
+ ]
+}

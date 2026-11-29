@@ -1,0 +1,195 @@
+{
+ "format": 1,
+ "name": "268-pa-mapcas",
+ "article": 268,
+ "title": "Pulmonary atresia: lungs fed by collaterals",
+ "alt": "Schematic of tetralogy of Fallot with pulmonary atresia and major aortopulmonary collateral arteries. There is no path from the right ventricle to the pulmonary artery and no duct. Instead several arteries arise from the descending aorta and run directly to the lungs, some joining the small native pulmonary arteries. All right ventricular blood crosses the ventricular septal defect to the aorta, so the aorta and the collaterals carry the same mixed blood. How blue the child is depends on how much blood the collaterals carry.",
+ "blood": {
+  "Ao": "mixed",
+  "PA": "mixed"
+ },
+ "values": {
+  "PVs": {
+   "sat": 98,
+   "note": "Blood returning from the lungs is fully saturated, about 98%. The lungs oxygenate normally; how much blood reaches them depends on the collaterals."
+  },
+  "LV": {
+   "sat": 98,
+   "p": "100/8",
+   "note": "The left ventricle fills with fully saturated blood from the lungs and pumps it at 100 mmHg. Any venous blood that reaches the body joins at the hole and in the aorta above it, not here."
+  },
+  "RV": {
+   "p": "100/6",
+   "note": "The right ventricle has no outlet of its own, so all its blood leaves through the hole into the aorta, at the same systolic pressure as the left ventricle."
+  },
+  "Ao": {
+   "sat": "",
+   "p": ""
+  }
+ },
+ "labels": {
+  "PA": {
+   "hide": true
+  },
+  "PVs": {
+   "at": [
+    355,
+    264
+   ]
+  }
+ },
+ "features": [
+  {
+   "kind": "override",
+   "id": "override",
+   "note": "Overriding aorta: the aortic valve sits astride the crest of the septum, directly above the ventricular septal defect, so it opens over both ventricles and not over the left one alone. It comes from the same displacement of the outlet septum that leaves the hole."
+  },
+  {
+   "kind": "vsd",
+   "id": "vsd",
+   "type": "outlet",
+   "size": "large",
+   "flow": "RL",
+   "note": "Ventricular septal defect (VSD): the gap left where the displaced outlet septum failed to meet the muscular septum. It is large, so both ventricles reach the same pressure. The right ventricle has no outlet to the lungs, so its whole output crosses this hole into the aorta."
+  },
+  {
+   "kind": "atresia",
+   "id": "atresia",
+   "at": "pulmonary",
+   "note": "Pulmonary atresia: the pulmonary valve never formed an opening, so nothing passes from the right ventricle into the pulmonary trunk. It is the obstruction of tetralogy carried to its limit."
+  },
+  {
+   "kind": "hypoplasia",
+   "id": "small-trunk",
+   "of": "MPA",
+   "factor": 0.3,
+   "note": "The pulmonary trunk is thread-like. No blood has ever flowed through it from the right ventricle, so it did not grow."
+  },
+  {
+   "kind": "hypoplasia",
+   "id": "small-rpa",
+   "of": "RPA",
+   "factor": 0.4,
+   "note": "The native right pulmonary artery. When collaterals supply the lungs the native arteries are often thread-like or absent; where a collateral joins one, that part of the lung has a double supply."
+  },
+  {
+   "kind": "hypoplasia",
+   "id": "small-lpa",
+   "of": "LPA",
+   "factor": 0.4,
+   "note": "The native left pulmonary artery, small for the same reason as the right. Before a repair the surgeon joins the collaterals to these native arteries, so that one tree of vessels supplies as many lung segments as possible."
+  },
+  {
+   "kind": "hypertrophy",
+   "id": "rvh",
+   "of": "RV",
+   "note": "Right ventricular hypertrophy: a thick right ventricular wall. It is a response, not a separate malformation: the large hole makes the right ventricle pump at the same pressure as the left, and a ventricle that works at systemic pressure builds a thick wall."
+  },
+  {
+   "kind": "vessel",
+   "id": "mapca-1",
+   "name": "collateral",
+   "path": [
+    [
+     373,
+     136
+    ],
+    [
+     352,
+     136
+    ]
+   ],
+   "width": 8,
+   "blood": "mixed",
+   "arrows": [
+    [
+     362,
+     136,
+     180
+    ]
+   ],
+   "layer": "front",
+   "halo": false,
+   "radius": 0,
+   "note": "A major aortopulmonary collateral artery (MAPCA): an artery that arises from the descending aorta and runs to the lung. It carries the aorta's mixed blood and does not need prostaglandin to stay open, so these babies are often not dependent on the duct."
+  },
+  {
+   "kind": "vessel",
+   "id": "mapca-2",
+   "name": "collateral 2",
+   "path": [
+    [
+     373,
+     186
+    ],
+    [
+     352,
+     186
+    ]
+   ],
+   "width": 8,
+   "blood": "mixed",
+   "arrows": [
+    [
+     362,
+     186,
+     180
+    ]
+   ],
+   "layer": "front",
+   "halo": false,
+   "radius": 0,
+   "note": "A second collateral; there are typically several. Some join the native pulmonary arteries and others are the only supply to their lung segments. How blue the child is depends on how much blood the collaterals carry."
+  },
+  {
+   "kind": "vessel",
+   "id": "mapca-3",
+   "name": "collateral 3",
+   "path": [
+    [
+     373,
+     242
+    ],
+    [
+     23,
+     242
+    ],
+    [
+     23,
+     203
+    ]
+   ],
+   "width": 8,
+   "blood": "mixed",
+   "arrows": [
+    [
+     290,
+     242,
+     180
+    ],
+    [
+     122,
+     242,
+     180
+    ]
+   ],
+   "layer": "back",
+   "halo": false,
+   "radius": 8,
+   "note": "Another collateral. Neither a wide nor a narrow one is stable: a wide collateral exposes its lung segments to aortic pressure and in time damages their small vessels, while one that narrows, as many do, leaves its segments short of blood."
+  }
+ ],
+ "notes": [
+  {
+   "text": "Collaterals|(MAPCAs)",
+   "at": [
+    3,
+    262
+   ],
+   "anchor": "start"
+  }
+ ],
+ "sources": [
+  "Collateral arteries arise mostly from the descending thoracic aorta and supply lung segments directly or join the native pulmonary arteries (Bailliard & Anderson, Orphanet J Rare Dis 2009;4:2)."
+ ]
+}

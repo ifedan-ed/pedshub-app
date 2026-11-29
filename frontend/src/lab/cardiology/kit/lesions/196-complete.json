@@ -1,0 +1,67 @@
+{
+ "format": 1,
+ "name": "196-complete",
+ "article": 196,
+ "title": "Complete AVSD, unrepaired",
+ "alt": "Schematic of an unrepaired complete atrioventricular septal defect at about two to three months of age, with typical illustrative values. One central hole joins the lower atrial septum to the upper ventricular septum and is bridged by a single common valve. Oxygen-rich blood (98%) crosses from the left atrium and left ventricle to the right atrium and right ventricle, where it joins oxygen-poor blood from the body (70%); right atrial blood is about 80% saturated and pulmonary artery blood about 88%. Both ventricles and the pulmonary artery are at the same systolic pressure, about 100 mmHg. The aorta stays fully saturated (98%). From these saturations the lungs receive almost three times the flow of the body.",
+ "blood": {
+  "RA": "mixed",
+  "RV": "mixed",
+  "PA": "mixed"
+ },
+ "values": {
+  "SVC": {
+   "sat": 70,
+   "note": "Blood returning from the upper body has given up oxygen to the tissues, so it comes back about 70% saturated. It is the baseline against which the oxygen-rich blood added on the right side is judged."
+  },
+  "IVC": {
+   "sat": 70,
+   "note": "Blood returning from the lower body, about 70% saturated after the tissues have taken their oxygen."
+  },
+  "RA": {
+   "sat": 80,
+   "note": "Oxygen-rich blood crosses the atrial part of the defect from the left atrium and joins the venous blood here, lifting the saturation from 70% to about 80%."
+  },
+  "RV": {
+   "sat": 88,
+   "p": "100/8",
+   "note": "More oxygen-rich blood arrives through the ventricular part of the defect, so the saturation rises again to about 88%. That part of the hole is large and offers no resistance, so the two ventricles contract as one chamber at about 100 mmHg."
+  },
+  "PA": {
+   "sat": 88,
+   "p": "100 sys",
+   "note": "The pulmonary artery receives the 88% mixture at full systemic systolic pressure. From these saturations the lungs take nearly three times the body's flow, and high pressure with high flow is what damages the lung arteries early."
+  },
+  "PVs": {
+   "sat": 98,
+   "note": "Blood leaving the lungs is fully oxygenated. Far more of it returns than normal, because the lungs are receiving nearly three times the body's flow."
+  },
+  "LA": {
+   "sat": 98,
+   "note": "The left atrium receives the large return from the lungs. Part goes down to the left ventricle and part crosses the atrial part of the defect to the right side; a leak of the common valve adds a to-and-fro volume and raises the pressure here."
+  },
+  "LV": {
+   "sat": 98,
+   "p": "100/8",
+   "note": "The left ventricle generates the pressure the body needs, about 100 mmHg. Its blood has two exits, the aorta and, across the defect, the pulmonary artery, and most takes the path of lower resistance to the lungs."
+  },
+  "Ao": {
+   "sat": 98,
+   "p": "100/60",
+   "note": "The shunt runs left to right, so the aorta still receives oxygen-rich blood and the infant is not blue. The trouble is heart failure from flooded lungs, appearing between one and two months as lung resistance falls."
+  }
+ },
+ "features": [
+  {
+   "kind": "avsd",
+   "id": "avsd",
+   "flow": "LR",
+   "note": "One hole, two levels: the primum atrial defect above the common valve and the inlet ventricular defect below it."
+  }
+ ],
+ "sources": [
+  "Normal venous and arterial saturations and left-sided pressures: Fuhrman & Zimmerman's Pediatric Critical Care, 6th ed., Fig. 30.1 (kit normal set)",
+  "Equal systolic pressure in both ventricles and the pulmonary artery with a large (nonrestrictive) ventricular component: Nelson Textbook of Pediatrics 22e ch. 475.5; Rudolph's Pediatrics (AV septal defects)",
+  "Right-sided saturations are illustrative, chosen so that Qp:Qs = (98-70)/(98-88) = 2.8; symptomatic AVSD has Qp:Qs above 3 in Stark & de Leval 3e ch. 27"
+ ]
+}

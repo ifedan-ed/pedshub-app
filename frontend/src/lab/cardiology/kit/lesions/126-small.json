@@ -1,0 +1,64 @@
+{
+ "format": 1,
+ "name": "126-small",
+ "article": 126,
+ "title": "Small (restrictive) VSD",
+ "alt": "Schematic of a small, restrictive ventricular septal defect, with typical values. The left ventricle contracts at 100 mmHg and the right ventricle at 25 mmHg, as in a normal heart, because the small hole lets only a thin jet of oxygen-rich blood cross from left to right. Pulmonary artery pressure is normal (25/10) and pulmonary artery saturation is only a little above the venous 70% (75% in this worked example, a pulmonary flow about 1.2 times systemic flow). Aortic blood is fully saturated (98%).",
+ "values": {
+  "SVC": {
+   "sat": 70,
+   "note": "Blood returning from the upper body, about 70% saturated after the tissues have taken their oxygen. A left-to-right shunt does not change it, because the body still receives fully saturated blood."
+  },
+  "IVC": {
+   "sat": 70,
+   "note": "Blood returning from the lower body, about 70% saturated, as in a normal circulation."
+  },
+  "RA": {
+   "sat": 70,
+   "p": "m 3",
+   "note": "The right atrium receives only the venous return from the body and is not on the path of the shunt, so its saturation and its mean pressure (m) are normal."
+  },
+  "PVs": {
+   "sat": 98,
+   "note": "Blood returning from the lungs is fully saturated. Only a little more than normal returns, because the shunt is small."
+  },
+  "LA": {
+   "sat": 98,
+   "p": "m 8",
+   "note": "The left atrium receives the fully saturated return from the lungs. The extra volume from a small shunt is trivial, so its mean pressure (m) is normal and it does not enlarge."
+  },
+  "RV": {
+   "p": "25/3",
+   "note": "Right ventricular pressure is normal, about 25 mmHg in systole. The small hole is itself a high resistance: only a thin jet crosses, far too little to raise the pressure. That protection is what restrictive means."
+  },
+  "PA": {
+   "sat": 75,
+   "p": "25/10",
+   "note": "A thin jet of 98% blood joins the 70% venous blood, so pulmonary artery saturation is only a little above venous, 75% in this worked example. Pressure is normal, because the hole does not transmit left ventricular pressure to the lungs."
+  },
+  "LV": {
+   "sat": 98,
+   "p": "100/8",
+   "note": "The left ventricle contracts at about 100 mmHg, as in a normal heart. The difference of 75 mmHg between the two ventricles drives the jet from left to right for the whole of systole."
+  },
+  "Ao": {
+   "sat": 98,
+   "p": "100/60",
+   "note": "Aortic blood is fully saturated and at normal pressure. The shunt is left to right, so no venous blood reaches the body."
+  }
+ },
+ "features": [
+  {
+   "kind": "vsd",
+   "id": "vsd",
+   "size": "small",
+   "flow": "LR",
+   "note": "Small hole: it resists flow, so the ventricles keep their own pressures and the jet is fast and loud."
+  }
+ ],
+ "sources": [
+  "Normal values: Fuhrman & Zimmerman's Pediatric Critical Care, 6th ed., Fig. 30.1",
+  "Nelson Textbook of Pediatrics, 22nd ed. (2024), ch. 475.6: a restrictive defect leaves right ventricular pressure normal; a nonrestrictive defect equalizes right and left ventricular pressure",
+  "Pulmonary artery saturation 75% is a worked example for Qp:Qs 1.2 (small shunt is under 1.5: Nelson 22e)"
+ ]
+}

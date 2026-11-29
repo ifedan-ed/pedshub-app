@@ -1,0 +1,72 @@
+{
+ "format": 1,
+ "name": "259-preterm-pda",
+ "article": 259,
+ "title": "Preterm PDA: left-to-right shunt",
+ "alt": "Schematic of the heart of a preterm baby with a large patent ductus arteriosus, with illustrative oxygen saturations. Oxygen-rich blood (93%) leaves the aorta through the duct and enters the pulmonary artery, where it joins oxygen-poor blood (65%) pumped by the right ventricle, so blood going to the lungs is 79% saturated. The extra blood passes through the lungs and returns by the pulmonary veins to the left atrium and left ventricle, which carry twice the normal volume. The aorta beyond the duct and the body receive fully oxygenated blood (93%) but less of it. From these numbers pulmonary flow is twice systemic flow.",
+ "caption": "A large duct in a preterm baby: aortic blood crosses to the pulmonary artery and returns to the left heart. Illustrative saturations giving the lungs twice the body's flow.",
+ "blood": {
+  "MPA": "venous",
+  "RPA": "mixed",
+  "LPA": "mixed"
+ },
+ "values": {
+  "SVC": {
+   "sat": 65,
+   "note": "Blood returning from the upper body, 65% saturated in this example after the tissues have taken their oxygen."
+  },
+  "IVC": {
+   "sat": 65,
+   "note": "Blood returning from the lower body, 65% saturated in this example."
+  },
+  "RA": {
+   "sat": 65,
+   "note": "The right atrium is not part of the loop through the duct. It receives only the body's venous return, at 65%."
+  },
+  "RV": {
+   "sat": 65,
+   "note": "The right ventricle pumps venous blood at 65% and carries no extra volume. If the duct is large it carries extra pressure, because the pulmonary artery it pumps into is at aortic pressure."
+  },
+  "PA": {
+   "sat": 79,
+   "note": "Venous blood at 65% from the right ventricle is joined by aortic blood at 93% coming through the duct, so blood entering the lungs is 79% saturated. That is halfway between the two, which means lung flow is twice body flow."
+  },
+  "PVs": {
+   "sat": 93,
+   "note": "Blood leaving the lungs is 93% saturated in this example. Twice the normal volume returns, because half of it has only just come from the aorta through the duct."
+  },
+  "LA": {
+   "sat": 93,
+   "note": "The left atrium must hold all the blood returning from the lungs, so it enlarges and its pressure rises. That pressure is passed back to the pulmonary veins and capillaries and pushes fluid into the lungs."
+  },
+  "LV": {
+   "sat": 93,
+   "note": "The left ventricle pumps twice the blood the body receives: half of every beat goes round the loop through the duct and the lungs without supplying any tissue. This volume load falls on the left heart only."
+  },
+  "Ao": {
+   "sat": 93,
+   "note": "Aortic blood is fully oxygenated, so the baby is not cyanosed. Part of it leaves through the duct, between beats as well as during them (diastolic run-off), so the diastolic pressure is low and the pulses are bounding."
+  },
+  "DAo": {
+   "sat": 93,
+   "note": "Beyond the duct the blood is as well oxygenated as before it, but there is less of it. In diastole flow here may stop or run backward towards the duct, taking blood from the gut and kidneys (ductal steal)."
+  }
+ },
+ "features": [
+  {
+   "kind": "pda",
+   "id": "pda",
+   "flow": "LR",
+   "size": "large",
+   "note": "Aortic pressure is higher than pulmonary artery pressure throughout the heartbeat, so blood crosses in systole and in diastole."
+  }
+ ],
+ "sources": [
+  "Illustrative worked example: arterial saturation inside the 90 to 95% target range for preterm infants; Qp:Qs = (93 - 65) / (93 - 79) = 2"
+ ],
+ "labels": {
+  "PA": {
+   "name": "To lungs"
+  }
+ }
+}

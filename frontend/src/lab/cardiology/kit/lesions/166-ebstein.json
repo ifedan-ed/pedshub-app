@@ -1,0 +1,59 @@
+{
+ "format": 1,
+ "name": "166-ebstein",
+ "article": 166,
+ "title": "Severe Ebstein anomaly, newborn",
+ "alt": "Schematic of severe Ebstein anomaly in a newborn. The tricuspid valve leaflets are stuck to the wall of the right ventricle, so the valve opens low in the ventricle and leaks freely; the part of the ventricle above it works as part of a huge right atrium, and the pumping right ventricle below it is small. Little or no blood is pushed forward to the pulmonary artery. Blood from the body crosses the foramen ovale to the left heart, and the lungs are supplied from the aorta through the ductus arteriosus.",
+ "blood": {
+  "LA": "mixed",
+  "LV": "mixed",
+  "Ao": "mixed",
+  "PA": "mixed"
+ },
+ "features": [
+  {
+   "kind": "ebstein",
+   "id": "ebstein",
+   "label": "Atrialized RV",
+   "note": "In Ebstein anomaly the tricuspid leaflets stay plastered to the ventricular wall, so the valve opens low in the ventricle and leaks. The part above it (the atrialized right ventricle) is thin and does not pump, and the working ventricle below it is small."
+  },
+  {
+   "kind": "asd",
+   "id": "pfo",
+   "type": "pfo",
+   "size": "moderate",
+   "flow": "RL",
+   "blood": "venous",
+   "note": "The foramen ovale is the flap-covered opening in the atrial septum. The weak, leaking right ventricle cannot send blood forward, so right atrial pressure exceeds left and oxygen-poor blood crosses here to the left heart and the aorta: this is why the baby is blue."
+  },
+  {
+   "kind": "pda",
+   "id": "ductus",
+   "size": "moderate",
+   "flow": "LR",
+   "note": "The ductus arteriosus is the fetal vessel joining the aorta and the pulmonary artery. While lung resistance is high the small right ventricle cannot open the pulmonary valve (functional pulmonary atresia), so the lungs are fed from the aorta through the duct."
+  },
+  {
+   "kind": "flow",
+   "of": "MPA",
+   "arrows": []
+  },
+  {
+   "kind": "flow",
+   "of": "LPA",
+   "arrows": [
+    [
+     200,
+     160,
+     180
+    ],
+    [
+     268,
+     160,
+     180
+    ]
+   ]
+  }
+ ],
+ "caption": "The tricuspid valve opens low in the ventricle and leaks; little blood is pumped forward, so blue blood crosses the foramen ovale and the lungs are fed through the duct."
+}

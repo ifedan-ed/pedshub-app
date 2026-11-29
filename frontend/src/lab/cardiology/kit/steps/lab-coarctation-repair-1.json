@@ -1,0 +1,27 @@
+{
+ "format": 1,
+ "name": "lab-coarctation-repair-1",
+ "title": "Coarctation repair: duct tied and divided",
+ "alt": "Schematic of coarctation of the aorta during surgical repair. The ductus arteriosus has been tied and divided, and the narrowing of the aorta just before the point where the duct joined it is still present. At this step a clamp is placed across the arch and another across the descending aorta, and the lower body lives on collateral flow until the narrow segment has been removed and the ends joined. No values are printed.",
+ "features": [
+  {
+   "kind": "stenosis",
+   "id": "coarctation",
+   "at": [
+    279,
+    79,
+    "h",
+    26
+   ],
+   "note": "The coarctation: a narrowing of the aorta where the duct joined it. This segment, with all the ductal tissue in its wall, is what the surgeon is about to cut out."
+  },
+  {
+   "kind": "pda",
+   "id": "duct-tied",
+   "closure": "ligation",
+   "size": "large",
+   "label": "Duct tied",
+   "note": "The duct is tied and divided first. Ductal tissue goes on contracting and scarring, so it is removed with the narrow segment and none is left in the repair."
+  }
+ ]
+}

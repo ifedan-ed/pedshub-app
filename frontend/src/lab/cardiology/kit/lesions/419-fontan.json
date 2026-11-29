@@ -1,0 +1,30 @@
+{
+ "format": 1,
+ "name": "419-fontan",
+ "article": 419,
+ "title": "Stage 3: Fontan completion",
+ "alt": "Schematic of hypoplastic left heart syndrome after the Fontan operation. In addition to the Glenn connection, a tube outside the heart carries blood from the inferior vena cava to the pulmonary arteries, so all oxygen-poor blood from the body flows to the lungs without a pumping chamber. A small hole (fenestration) between the tube and the right atrium lets a little oxygen-poor blood into the heart. The right ventricle receives oxygen-rich blood from the lungs, with that small admixture, and pumps it to the body; aortic saturation is typically 90 to 95%.",
+ "extends": "419-glenn",
+ "blood": {
+  "RA": "arterial",
+  "RV": "arterial",
+  "Ao": "arterial"
+ },
+ "values": {
+  "Ao": {
+   "sat": "90–95%",
+   "note": "All the venous blood of the body is now directed to the lungs before it reaches the heart, so the circulation is in series and the saturation is in the 90s. The fenestration lets a little oxygen-poor blood into the heart, which keeps it slightly below normal."
+  }
+ },
+ "features": [
+  {
+   "kind": "fontan",
+   "id": "fontan",
+   "fenestration": true,
+   "note": "Fontan operation: a synthetic tube outside the heart carries inferior vena caval blood up to the pulmonary arteries. The fenestration, a small hole between the tube and the atrium, lets some venous blood bypass the lungs when pressure in the tube is high, which keeps the ventricle filled."
+  }
+ ],
+ "sources": [
+  "Saturation after the Fontan operation: in the 90s (Cincinnati Children's); often below 92%, rarely above 95% (OpenAnesthesia)"
+ ]
+}

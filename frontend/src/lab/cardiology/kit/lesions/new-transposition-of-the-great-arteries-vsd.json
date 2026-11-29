@@ -1,0 +1,37 @@
+{
+ "format": 1,
+ "title": "Transposition with a large VSD",
+ "alt": "Schematic of transposition with a large ventricular septal defect. The aorta rises from the right ventricle and the pulmonary artery from the left ventricle. Blood crosses the large defect in both directions, so both ventricles and both great arteries carry mixed blood; the two ventricles are at the same pressure, and the left ventricle pumps a large flow at high pressure into the lungs. A small foramen ovale also allows some exchange. No saturations are printed.",
+ "blood": {
+  "Ao": "mixed",
+  "PA": "mixed",
+  "RV": "mixed",
+  "LV": "mixed"
+ },
+ "features": [
+  {
+   "kind": "tga",
+   "id": "transposition",
+   "note": "Transposition: the aorta rises from the right ventricle and the pulmonary artery from the left, so body and lungs form two loops in parallel. Here the loops exchange blood mainly through the ventricular septal defect."
+  },
+  {
+   "kind": "vsd",
+   "id": "vsd",
+   "type": "perimembranous",
+   "size": "large",
+   "flow": "both",
+   "note": "A large ventricular septal defect, a hole in the wall between the ventricles, allows a good exchange, so the baby is only mildly blue. It also keeps both ventricles at systemic pressure: as lung resistance falls the lungs are flooded, with heart failure at two to six weeks."
+  },
+  {
+   "kind": "asd",
+   "id": "pfo",
+   "type": "pfo",
+   "size": "small",
+   "flow": "both",
+   "note": "The foramen ovale, the flap-covered opening in the atrial septum, lets a little blood pass both ways between the atria. It adds to the exchange, but in this heart most of the mixing takes place at the ventricular septal defect."
+  }
+ ],
+ "caption": "A large ventricular septal defect lets the two circuits exchange blood freely, so cyanosis is mild; it also exposes the lungs to a large flow at systemic pressure.",
+ "name": "new-transposition-of-the-great-arteries-vsd",
+ "article": 674
+}

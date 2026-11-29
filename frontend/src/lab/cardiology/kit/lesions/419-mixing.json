@@ -1,0 +1,77 @@
+{
+ "format": 1,
+ "name": "419-mixing",
+ "article": 419,
+ "title": "Pulmonary atresia with intact septum: all blood mixes in the left heart",
+ "alt": "Schematic of pulmonary atresia with an intact ventricular septum while the ductus arteriosus is open, with the saturations of the worked example in the text (illustrative values). The pulmonary valve is closed off, so oxygen-poor blood from the body (60%) cannot leave the small right ventricle; it crosses the foramen ovale from the right atrium to the left atrium and mixes there with oxygen-rich blood from the lungs (98%). The left ventricle pumps the mixture (85%) to the aorta, and the lungs are supplied only through the ductus arteriosus, from the aorta to the pulmonary artery.",
+ "blood": {
+  "LA": "mixed",
+  "LV": "mixed",
+  "Ao": "mixed",
+  "PA": "mixed"
+ },
+ "values": {
+  "SVC": {
+   "sat": 60,
+   "note": "Oxygen-poor blood returning from the upper body. The body removes about 25 saturation points on each pass, so venous blood sits about 25 below the arterial 85%."
+  },
+  "IVC": {
+   "sat": 60,
+   "note": "Oxygen-poor blood returning from the lower body. The body removes about 25 saturation points on each pass, so venous blood sits about 25 below the arterial 85%."
+  },
+  "RA": {
+   "sat": 60,
+   "note": "The right atrium holds only venous blood. With the pulmonary valve sealed it cannot leave through the right ventricle, so all of it crosses the foramen ovale to the left atrium."
+  },
+  "PVs": {
+   "sat": 98,
+   "note": "Blood returning from the lungs is 98% saturated. It meets the venous blood from the body in the left atrium, and the two streams mix completely."
+  },
+  "LV": {
+   "sat": 85,
+   "note": "The mixture is the average of the two streams, weighted by their flows. With the lungs receiving twice the flow of the body: (2 × 98 + 1 × 60) ÷ 3 = 85%."
+  },
+  "Ao": {
+   "sat": 85,
+   "note": "The left ventricle pumps the mixture to the aorta. With complete mixing the arterial saturation is a readout of the ratio of lung flow to body flow; 85% here means the lungs are receiving twice the flow of the body."
+  },
+  "PA": {
+   "sat": 85,
+   "note": "The lungs are fed from the aorta through the duct, so pulmonary artery blood has the same saturation as aortic blood."
+  }
+ },
+ "features": [
+  {
+   "kind": "atresia",
+   "id": "pulmonary-atresia",
+   "at": "pulmonary",
+   "note": "Pulmonary atresia: the pulmonary valve is sealed, so there is no opening from the right ventricle to the pulmonary artery. Venous blood cannot reach the lungs through the right heart, and the lungs have to be supplied from the aorta."
+  },
+  {
+   "kind": "hypoplasia",
+   "id": "small-rv",
+   "of": "RV",
+   "note": "The right ventricle has no outlet, so blood cannot pass through it, and it is small (hypoplasia: too small). The left ventricle supplies both the body and the lungs."
+  },
+  {
+   "kind": "asd",
+   "id": "fo",
+   "type": "pfo",
+   "size": "moderate",
+   "flow": "RL",
+   "label": "FO",
+   "note": "The foramen ovale is the opening in the wall between the two atria. All the venous blood from the body crosses it from right atrium to left atrium, the only way out of the right heart, and mixes there with the blood returning from the lungs."
+  },
+  {
+   "kind": "pda",
+   "id": "duct",
+   "flow": "LR",
+   "size": "moderate",
+   "label": "Duct",
+   "note": "The duct carries blood from the aorta to the pulmonary artery and is the lungs' only supply: a duct-dependent pulmonary circulation. As it narrows, lung flow and saturation fall, so prostaglandin E1 is given to keep it open."
+  }
+ ],
+ "sources": [
+  "Worked example: complete mixing with pulmonary flow twice systemic flow"
+ ]
+}

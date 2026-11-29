@@ -1,0 +1,84 @@
+{
+ "format": 1,
+ "name": "new-truncus-arteriosus-unrepaired",
+ "title": "Truncus arteriosus: complete mixing",
+ "alt": "Schematic of the circulation in unrepaired truncus arteriosus, with a worked example. Oxygen-poor blood from the body, 60% saturated, passes through the right atrium to the right ventricle. Oxygen-rich blood from the lungs, taken as 100% saturated, passes through the left atrium to the left ventricle. Both ventricles empty across a large ventricular septal defect into one arterial trunk with one valve, where the two streams mix. The pulmonary arteries and the aorta both leave the trunk, so both carry the same mixture, 90% saturated in this example, in which three parts of the mixture go to the lungs for every one part that goes to the body. The numbers are an illustrative calculation, not measurements.",
+ "caption": "Both ventricles empty into one trunk, and the lungs and the body are supplied from it with the same blood at the same pressure. In this worked example three parts go to the lungs for each part to the body: (3 x 100 + 1 x 60) / 4 = 90%. Illustrative values.",
+ "blood": {
+  "Ao": "mixed",
+  "PA": "mixed"
+ },
+ "values": {
+  "SVC": {
+   "sat": 60,
+   "note": "Blood returning from the body. It left the heart at 90% and the tissues took their oxygen from it; because the body is receiving less flow than normal, it extracts more from each millilitre, and the venous saturation is about 60% in this example."
+  },
+  "RA": {
+   "sat": 60,
+   "note": "The right atrium collects the body's venous return, about 60% saturated in this example."
+  },
+  "RV": {
+   "sat": 60,
+   "note": "The right ventricle receives one part of venous blood and pumps it into the trunk at the same pressure as the left ventricle, because the hole between them is large and both open into the same vessel."
+  },
+  "PVs": {
+   "sat": 100,
+   "note": "Blood returning from the lungs, taken as fully saturated. Three parts return here for each part that returns from the body."
+  },
+  "LA": {
+   "sat": 100,
+   "note": "The left atrium receives all the blood that went through the lungs: three times the normal amount in this example, which is why it and the left ventricle enlarge."
+  },
+  "LV": {
+   "sat": 100,
+   "note": "The left ventricle receives three parts of oxygen-rich blood and must pump all of it, although only a quarter of what leaves the trunk reaches the body."
+  },
+  "Ao": {
+   "sat": 90,
+   "note": "The mixture: three parts at 100% and one part at 60% give (3 x 100 + 1 x 60) / 4 = 90%. The aorta and the pulmonary arteries both carry it."
+  },
+  "PA": {
+   "sat": 90,
+   "note": "The pulmonary arteries carry the same 90% mixture as the aorta, at aortic pressure. Sending blood that is already 90% saturated through the lungs adds little oxygen and a great deal of work."
+  }
+ },
+ "features": [
+  {
+   "kind": "truncus",
+   "id": "trunk",
+   "note": "Truncus arteriosus: the single outflow vessel of the embryo was never divided, so one trunk with one valve leaves the heart and gives off the coronary arteries, the pulmonary arteries and the aorta. Nothing stands between the trunk and the lungs."
+  },
+  {
+   "kind": "vsd",
+   "id": "vsd",
+   "type": "outlet",
+   "flow": "both",
+   "note": "The trunk sits over a large ventricular septal defect, the gap left where the outflow septum should have met the ventricular septum. Both ventricles empty through and over it into the trunk."
+  },
+  {
+   "kind": "note",
+   "id": "lungs-part",
+   "text": "3 parts|to the lungs",
+   "at": [
+    145,
+    122
+   ],
+   "anchor": "middle"
+  },
+  {
+   "kind": "note",
+   "id": "body-part",
+   "text": "1 part|to the body",
+   "at": [
+    340,
+    45
+   ],
+   "anchor": "middle"
+  }
+ ],
+ "sources": [
+  "Complete-mixing calculation (pulmonary venous 100%, mixed venous 60%, Qp:Qs 3:1 gives 90%): NeoCardioLab (McGill), Truncus arteriosus; same example as figure 166-truncus",
+  "Aorta and pulmonary arteries carry the same saturation (total mixing lesion): Nelson Textbook of Pediatrics 22e, Fig. 480.8"
+ ],
+ "article": 679
+}

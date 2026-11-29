@@ -1,0 +1,43 @@
+{
+ "format": 1,
+ "name": "268-pvr",
+ "article": 268,
+ "extends": "268-repair-tap",
+ "drop": [
+  "pr",
+  "pr-note"
+ ],
+ "title": "Pulmonary valve replacement",
+ "alt": "Schematic of repaired tetralogy of Fallot after pulmonary valve replacement. A prosthetic valve, sewn in at operation or delivered through a catheter, sits in the widened outflow of the right ventricle. It closes in diastole, so blood no longer falls back from the pulmonary artery and the right ventricle is relieved of the extra volume.",
+ "features": [
+  {
+   "kind": "prosthetic_valve",
+   "id": "valve",
+   "at": "pulmonary",
+   "note": "A replacement pulmonary valve, sewn in at operation or delivered through a catheter. It closes in diastole, so blood no longer falls back into the right ventricle and the ventricle becomes smaller. A replacement valve wears out, which is why the timing of this step is weighed carefully."
+  }
+ ],
+ "notes": [
+  {
+   "text": "New valve",
+   "at": [
+    108,
+    322
+   ],
+   "anchor": "middle",
+   "on_blood": true,
+   "to": [
+    150,
+    340
+   ]
+  }
+ ],
+ "labels": {
+  "RA": {
+   "at": [
+    110,
+    274
+   ]
+  }
+ }
+}

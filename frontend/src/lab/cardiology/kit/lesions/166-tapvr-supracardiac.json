@@ -1,0 +1,42 @@
+{
+ "format": 1,
+ "name": "166-tapvr-supracardiac",
+ "article": 166,
+ "title": "TAPVR: supracardiac",
+ "alt": "Schematic of supracardiac total anomalous pulmonary venous return. The pulmonary veins do not reach the left atrium: they join behind the heart and drain up a vertical vein to the superior vena cava, so oxygen-rich blood from the lungs enters the right atrium and mixes with all the blood from the body. Part of the mixture crosses the atrial septum to fill the left heart and the aorta; the rest goes back to the lungs. All four chambers and both great arteries carry the same mixed blood.",
+ "blood": {
+  "RA": "mixed",
+  "RV": "mixed",
+  "PA": "mixed",
+  "LA": "mixed",
+  "LV": "mixed",
+  "Ao": "mixed",
+  "SVC": "mixed"
+ },
+ "features": [
+  {
+   "kind": "tapvr",
+   "id": "veins",
+   "type": "supracardiac",
+   "note": "Total anomalous pulmonary venous return: none of the pulmonary veins reaches the left atrium. They join behind the heart and drain up a vertical vein to the superior vena cava, so oxygen-rich blood from the lungs enters the right atrium and mixes with all the blood from the body."
+  },
+  {
+   "kind": "asd",
+   "id": "asd",
+   "size": "moderate",
+   "flow": "RL",
+   "blood": "mixed",
+   "note": "The mixture that crosses the atrial septum from right to left is the only blood the left atrium, left ventricle and aorta receive, so life depends on this opening. If it is small, the left heart is starved."
+  }
+ ],
+ "caption": "The pulmonary veins drain up a vertical vein to the superior vena cava. Everything mixes in the right atrium, and the left heart fills only across the atrial septum.",
+ "labels": {
+  "Ao": {
+   "at": [
+    216,
+    196
+   ],
+   "anchor": "end"
+  }
+ }
+}

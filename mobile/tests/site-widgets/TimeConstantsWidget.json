@@ -1,0 +1,25 @@
+{
+"answers": [
+{"value":[{"key":"C","label":"Compliance C","unit":"mL/cm H₂O","min":2,"max":60,"step":1},{"key":"Ri","label":"Resistance in, R_I","unit":"cm H₂O/L/s","min":10,"max":200,"step":5},{"key":"Re","label":"Resistance out, R_E","unit":"cm H₂O/L/s","min":10,"max":300,"step":5},{"key":"rate","label":"Rate","unit":"/min","min":10,"max":80,"step":1},{"key":"Ti","label":"Inspiratory time T_I","unit":"s","min":0.2,"max":1.5,"step":0.05},{"key":"dP","label":"Pressure above PEEP, ΔP","unit":"cm H₂O","min":5,"max":30,"step":1,"mode":"pc"},{"key":"Vt","label":"Set tidal volume","unit":"mL","min":20,"max":600,"step":10,"mode":"vc"}]},
+{"value":{"dP":15,"Vt":150,"mode":"pc"}},
+{"value":[{"name":"Starting point","values":{"C":10,"Ri":40,"Re":60,"rate":20,"Ti":1.2}},{"name":"Stiff lung, fast rate","values":{"C":4,"Ri":40,"Re":60,"rate":40,"Ti":0.5}},{"name":"Narrow airways","values":{"C":10,"Ri":40,"Re":180,"rate":20,"Ti":1.2}},{"name":"Narrow airways, slower rate","values":{"C":10,"Ri":40,"Re":180,"rate":8,"Ti":1.2}}]},
+{"value":"1.00"},
+{"value":"0.40"},
+{"value":"0.0"},
+{"value":"12.3"},
+{"value":"-0.05"},
+{"value":true}
+],
+"asked": {
+"value SLIDERS": [0],
+"value START": [1],
+"value PRESETS": [2],
+"arrow fmt": [3,4,5,6,7],
+"test /const \\[values, setValues\\] = useState\\(\\{ \\.\\.\\.START, \\.\\.\\.PRESETS\\[0\\]\\.values \\}\\)/": [8],
+"test /const yTicks = 4/": [8],
+"test /const tStep = t1 > 12 \\? 4 : t1 > 6 \\? 2 : t1 > 3 \\? 1 : 0\\.5/": [8],
+"test /const H = narrow \\? 210 : 270/": [8],
+"test /const pad = \\{ l: narrow \\? 38 : 46, r: 10, t: 12, b: 32 \\}/": [8],
+"test /\\* 1\\.12/": [8]
+}
+}

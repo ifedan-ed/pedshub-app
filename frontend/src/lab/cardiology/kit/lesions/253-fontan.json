@@ -1,0 +1,45 @@
+{
+ "format": 1,
+ "name": "253-fontan",
+ "article": 253,
+ "extends": "253-glenn",
+ "title": "After the Fontan (stage 3)",
+ "alt": "Schematic of the completed Fontan circulation in a child with hypoplastic left heart syndrome; values are typical. The superior vena cava is joined to the right pulmonary artery (Glenn) and the inferior vena cava is carried to it by a tube outside the heart, so all oxygen-poor blood from the body flows to the lungs with no ventricle to pump it, driven by a venous pressure of about 12 mmHg against a left atrial pressure of about 7. A small fenestration lets a little blood pass from the tube into the atrium. Oxygen-rich blood from the lungs crosses the open atrial septum to the right atrium and right ventricle, which pumps it through the neo-aorta to the body at a saturation of about 92%.",
+ "blood": {
+  "RA": "arterial",
+  "RV": "arterial",
+  "Ao": "arterial"
+ },
+ "values": {
+  "SVC": {
+   "p": "m 12",
+   "note": "With no pump for the lungs, the pressure needed to cross them must be present in the veins. Venous pressure equals left atrial pressure plus the pressure drop across the lungs: 7 plus 5 gives 12 mmHg, about four times normal."
+  },
+  "IVC": {
+   "p": "m 12",
+   "note": "The inferior vena cava now drains to the lungs through the tube, so it is at the same raised pressure as the superior vena cava. The liver's veins share that pressure for life, which is why the liver becomes congested and scars."
+  },
+  "LA": {
+   "p": "m 7",
+   "note": "Left atrial pressure is the downstream end of the lung circulation. Anything that raises it, such as a stiff or weak ventricle, a leaking tricuspid valve or loss of the normal atrial rhythm, raises the venous pressure further or cuts the flow across the lungs."
+  },
+  "PVs": {
+   "sat": ""
+  },
+  "Ao": {
+   "sat": 92,
+   "note": "All the venous blood is now directed to the lungs, so the mixing has ended and the saturation at rest is commonly 90 to 95%. It is rarely higher, because the coronary sinus still drains into the heart and the fenestration passes some venous blood across."
+  }
+ },
+ "features": [
+  {
+   "kind": "fontan",
+   "id": "fontan",
+   "fenestration": true,
+   "note": "Fontan operation with an extracardiac conduit: a synthetic tube carries inferior vena caval blood outside the heart to the right pulmonary artery. The fenestration, a small deliberate hole into the atrium, lets some venous blood bypass the lungs, which keeps the ventricle filled at the cost of saturation."
+  }
+ ],
+ "sources": [
+  "Fontan pressure 10-15 mmHg (most >12), left atrial pressure 5-10, transpulmonary gradient 5-10 (Texas Children's single-ventricle chapter); resting saturation commonly 90-95% (Rychik et al., AHA statement, Circulation 2019)."
+ ]
+}

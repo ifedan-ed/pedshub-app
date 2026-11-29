@@ -1,0 +1,17 @@
+{
+ "format": 1,
+ "name": "166-ta-shunt",
+ "article": 166,
+ "extends": "166-tricuspid-atresia",
+ "title": "Tricuspid atresia: shunt",
+ "alt": "The same heart after a modified Blalock-Taussig-Thomas shunt. A small tube from the innominate artery to the right pulmonary artery carries extra mixed blood from the aorta to the lungs, replacing the ductus. The left ventricle still pumps to both the body and the lungs, and aortic saturation stays about 75 to 85% (typical).",
+ "features": [
+  {
+   "kind": "bt_shunt",
+   "id": "shunt",
+   "blood": "mixed",
+   "note": "Modified Blalock-Taussig-Thomas shunt: a tube of synthetic material from the innominate artery to the right pulmonary artery. Its small bore limits how much aortic blood passes to the lungs, giving a steady source of lung flow that replaces the duct."
+  }
+ ],
+ "caption": "Stage 1 when pulmonary flow is too low: a Blalock-Taussig-Thomas shunt carries aortic blood to the lungs. The ventricle still pumps both flows."
+}

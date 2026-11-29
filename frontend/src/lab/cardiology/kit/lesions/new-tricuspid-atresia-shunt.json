@@ -1,0 +1,38 @@
+{
+ "format": 1,
+ "name": "new-tricuspid-atresia-shunt",
+ "extends": "new-tricuspid-atresia-type-ib",
+ "title": "Type Ib after a shunt",
+ "alt": "The same type Ib heart after a modified Blalock-Taussig-Thomas shunt, with typical saturations. A small synthetic tube joins the innominate artery to the right pulmonary artery and carries mixed blood from the aorta to both lungs in place of the ductus. Lung flow is now somewhat more than body flow, so in this worked example the aortic saturation is about 80% and venous blood about 55%. The left ventricle still receives all the blood from the body and the lungs and pumps to both circulations.",
+ "caption": "A tube from the innominate artery to the right pulmonary artery supplies the lungs from the aorta. Mixing is still complete; the left ventricle pumps both flows. Typical values.",
+ "values": {
+  "SVC": {
+   "sat": 55,
+   "note": "Venous blood returns about 25 points below the arterial saturation, which is roughly what the tissues extract when the output is adequate. With 80% in the aorta that gives about 55%."
+  },
+  "IVC": {
+   "sat": 55,
+   "note": "Venous blood returns about 25 points below the arterial saturation, which is roughly what the tissues extract when the output is adequate. With 80% in the aorta that gives about 55%."
+  },
+  "PA": {
+   "sat": 80,
+   "note": "The pulmonary arteries now fill mostly through the shunt, with whatever still comes through the septal defect. Both sources carry the same mixture as the aorta."
+  },
+  "Ao": {
+   "sat": 80,
+   "note": "With the shunt, lung flow rises to somewhat more than body flow (about 1.4 to 1 by the mixing arithmetic), and the mixture in the left atrium reaches about 80%. A sudden fall means the shunt is blocked."
+  }
+ },
+ "features": [
+  {
+   "kind": "bt_shunt",
+   "id": "shunt",
+   "blood": "mixed",
+   "note": "Modified Blalock-Taussig-Thomas shunt: a tube of polytetrafluoroethylene, 3.5 to 4 mm wide in a newborn, from the innominate artery to the right pulmonary artery. Its bore limits the flow. Blood runs through it in diastole as well as systole, which lowers the aortic diastolic pressure."
+  }
+ ],
+ "sources": [
+  "Arterial saturation 75-85% after first-stage palliation (Common Cardiac Issues in Pediatrics, AAP 2019); systemic venous saturation about 25 points below arterial when output is adequate (Feinstein et al., JACC 2012); pulmonary veins 98% (kit normal set, Fuhrman & Zimmerman Fig. 30.1)"
+ ],
+ "article": 680
+}

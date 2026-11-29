@@ -1,0 +1,94 @@
+{
+ "format": 1,
+ "name": "lab-norwood-1",
+ "based_on": "253-newborn",
+ "title": "Norwood operation: atrial septum removed",
+ "alt": "Schematic of hypoplastic left heart syndrome during the Norwood operation, after the first step. The atrial septum has been cut out, so blood returning from the lungs to the left atrium passes freely to the right atrium. The rest of the heart is unchanged: the right ventricle pumps into the pulmonary trunk and the body is still supplied through the ductus arteriosus. No values are printed.",
+ "blood": {
+  "SVC": "venous",
+  "RA": "mixed",
+  "RV": "mixed",
+  "PA": "mixed",
+  "PVs": "arterial",
+  "LA": "arterial",
+  "LV": "arterial",
+  "Ao": "mixed",
+  "IVC": "venous",
+  "IVC_low": "venous",
+  "UV": "arterial",
+  "DV": "arterial",
+  "UA": "mixed"
+ },
+ "labels": {
+  "IVC_low": {
+   "name": "Low IVC"
+  },
+  "UV": {
+   "name": "Umbilical vein"
+  },
+  "UA": {
+   "name": "Umbilical arteries"
+  },
+  "DV": {
+   "name": "Ductus venosus"
+  },
+  "DAo": {
+   "hide": true
+  }
+ },
+ "features": [
+  {
+   "kind": "hypoplasia",
+   "id": "small-aao",
+   "of": "AAo",
+   "factor": 0.33,
+   "note": "The ascending aorta is a thread, often only 1 to 3 mm across, because no blood has ever flowed forwards through it. Its only task is to carry blood backwards to the coronary arteries, which arise from its root."
+  },
+  {
+   "kind": "atresia",
+   "id": "mitral-atresia",
+   "at": "mitral",
+   "note": "Mitral atresia: the inlet valve of the left ventricle never formed an opening. No blood enters the left ventricle, so blood returning from the lungs can leave the left atrium only by crossing the atrial septum."
+  },
+  {
+   "kind": "atresia",
+   "id": "aortic-atresia",
+   "at": "aortic",
+   "note": "Aortic atresia: the outlet valve of the left ventricle never formed an opening, so nothing is pumped forwards into the aorta. The right ventricle has to supply the body, and the coronary arteries are filled by blood running backwards down the native ascending aorta."
+  },
+  {
+   "kind": "hypoplasia",
+   "id": "small-lv",
+   "of": "LV",
+   "factor": 0.45,
+   "note": "Hypoplasia means too small. With no way in and no way out, the left ventricle carried no blood in fetal life and did not grow (no flow, no grow). It is a slit in the back wall of the heart and takes no part in the circulation."
+  },
+  {
+   "kind": "pda",
+   "id": "ductus",
+   "flow": "RL",
+   "size": "large",
+   "blood": "mixed",
+   "note": "The ductus arteriosus is the only route to the body, the brain and the coronary arteries: a duct-dependent systemic circulation. It normally constricts in the first days of life, so prostaglandin E1 is infused to keep it open."
+  },
+  {
+   "kind": "arrow",
+   "id": "retrograde-arch",
+   "at": [
+    262,
+    79
+   ],
+   "angle": 180
+  },
+  {
+   "kind": "asd",
+   "id": "septectomy",
+   "size": "large",
+   "flow": "LR",
+   "blood": "arterial",
+   "created": "septectomy",
+   "label": false,
+   "note": "Atrial septectomy: the wall between the atria is cut out. Blood from the lungs has no other exit from the left atrium, because the mitral valve is closed, so the opening must never be able to narrow."
+  }
+ ]
+}

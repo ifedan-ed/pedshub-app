@@ -1,0 +1,58 @@
+{
+ "format": 1,
+ "title": "Congenitally corrected transposition",
+ "alt": "Schematic of congenitally corrected transposition without other defects. The blood follows the normal route: oxygen-poor blood passes from the right atrium to the right-sided ventricle and out to the lungs, and oxygen-rich blood passes from the left atrium to the left-sided ventricle and out to the aorta. Saturations are normal, about 98% in the aorta and 70% in the pulmonary artery (typical values). The ventricles, however, have exchanged places: the right-sided ventricle that pumps to the lungs is the morphologic left ventricle with the mitral valve, and the left-sided ventricle that pumps to the body is the morphologic right ventricle with the tricuspid valve.",
+ "values": {
+  "Ao": {
+   "sat": 98,
+   "note": "Two wrong connections cancel out: oxygen-rich blood from the left atrium enters the left-sided ventricle and is pumped to the aorta, so the saturation is normal. That ventricle is a morphologic right ventricle (right ventricular in structure) doing systemic work for life."
+  },
+  "PA": {
+   "sat": 70,
+   "note": "Oxygen-poor blood from the right atrium crosses the mitral valve into the right-sided ventricle, a morphologic left ventricle (left ventricular in structure), and is pumped to the lungs. The blood takes the normal route, so this is ordinary venous blood, about 70% saturated."
+  }
+ },
+ "labels": {
+  "RV": {
+   "name": "LV",
+   "at": [
+    151,
+    388
+   ]
+  },
+  "LV": {
+   "name": "RV",
+   "at": [
+    268,
+    388
+   ]
+  }
+ },
+ "features": [],
+ "notes": [
+  {
+   "text": "Morphologic|left ventricle|(mitral valve)|pumps to lungs",
+   "at": [
+    151,
+    410
+   ],
+   "anchor": "middle",
+   "on_blood": true
+  },
+  {
+   "text": "Morphologic|right ventricle|(tricuspid valve)|pumps to body",
+   "at": [
+    268,
+    410
+   ],
+   "anchor": "middle",
+   "on_blood": true
+  }
+ ],
+ "sources": [
+  "Normal saturations: Fuhrman & Zimmerman's Pediatric Critical Care 6e, Fig. 30.1"
+ ],
+ "caption": "Two wrong connections cancel out: the blood takes the normal route and saturations are normal (typical values), but the morphologic right ventricle and the tricuspid valve carry the systemic circulation.",
+ "name": "new-transposition-of-the-great-arteries-cctga",
+ "article": 674
+}

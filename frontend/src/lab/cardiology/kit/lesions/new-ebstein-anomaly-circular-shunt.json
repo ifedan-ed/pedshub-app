@@ -1,0 +1,88 @@
+{
+ "format": 1,
+ "name": "new-ebstein-anomaly-circular-shunt",
+ "extends": "new-ebstein-anomaly-newborn",
+ "drop": [
+  "note",
+  "pfo"
+ ],
+ "title": "The circular shunt",
+ "alt": "Schematic of the circular shunt in severe Ebstein anomaly. Both the tricuspid valve and the pulmonary valve leak. Blood pumped into the aorta by the left ventricle passes through the ductus arteriosus into the pulmonary artery, runs backwards down the pulmonary trunk through the leaking pulmonary valve into the right ventricle, backwards through the leaking tricuspid valve into the right atrium, across the foramen ovale to the left atrium, into the left ventricle and out to the aorta again. Because aortic blood re-enters the right ventricle and right atrium, these chambers carry mixed blood. This loop passes through neither the lungs nor the body, so little blood reaches either.",
+ "caption": "Aorta, duct, pulmonary trunk (backwards), right ventricle, right atrium, foramen ovale, left heart, aorta: a loop that perfuses nothing. Both the lungs and the body are starved of flow.",
+ "features": [
+  {
+   "kind": "asd",
+   "id": "pfo",
+   "type": "pfo",
+   "size": "moderate",
+   "flow": "RL",
+   "blood": "mixed",
+   "note": "Right atrial pressure is higher than left, so blood that has leaked back through both valves crosses the foramen ovale and is pumped into the aorta again. This loop through the duct, the right heart and the left heart passes through no capillary bed, so it starves both the lungs and the body."
+  },
+  {
+   "kind": "flow",
+   "of": "MPA",
+   "arrows": [
+    [
+     165,
+     215,
+     90
+    ],
+    [
+     165,
+     300,
+     90
+    ]
+   ]
+  },
+  {
+   "kind": "flow",
+   "of": "LPA",
+   "arrows": [
+    [
+     200,
+     160,
+     180
+    ]
+   ]
+  },
+  {
+   "kind": "flow",
+   "of": "RPA",
+   "arrows": []
+  },
+  {
+   "kind": "note",
+   "text": "Valve|leaks",
+   "at": [
+    144,
+    216
+   ],
+   "to": [
+    151,
+    343
+   ],
+   "anchor": "end"
+  },
+  {
+   "kind": "flow",
+   "of": "DAo",
+   "arrows": []
+  },
+  {
+   "kind": "note",
+   "text": "Little flow reaches the body",
+   "at": [
+    377,
+    232
+   ],
+   "rot": 90,
+   "on_blood": true
+  }
+ ],
+ "blood": {
+  "RA": "mixed",
+  "RV": "mixed"
+ },
+ "article": 678
+}

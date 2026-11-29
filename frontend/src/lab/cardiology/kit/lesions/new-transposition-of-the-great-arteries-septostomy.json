@@ -1,0 +1,38 @@
+{
+ "format": 1,
+ "name": "new-transposition-of-the-great-arteries-septostomy",
+ "article": 674,
+ "extends": "new-transposition-of-the-great-arteries-intact",
+ "drop": [
+  "pfo"
+ ],
+ "title": "After balloon septostomy",
+ "alt": "The same heart after balloon atrial septostomy. The flap of the foramen ovale has been torn, leaving a large hole in the atrial septum (BAS) through which blood moves freely in both directions: oxygen-rich blood from the left atrium to the right atrium and on to the aorta, and an equal amount of oxygen-poor blood the other way to the lungs. Aortic saturation rises to about 80%, a typical value after septostomy.",
+ "blood": {
+  "Ao": "mixed",
+  "RA": "mixed",
+  "RV": "mixed",
+  "LA": "mixed",
+  "LV": "mixed",
+  "PA": "mixed"
+ },
+ "values": {
+  "Ao": {
+   "sat": 80,
+   "note": "More oxygen-rich blood now crosses the wide atrial opening to the right heart and the aorta, so the saturation rises to about 80% (a typical value). The baby is still blue, but safely so, until the arterial switch."
+  }
+ },
+ "features": [
+  {
+   "kind": "asd",
+   "id": "septostomy",
+   "type": "secundum",
+   "size": "large",
+   "flow": "both",
+   "created": "septostomy",
+   "label": "BAS",
+   "note": "Balloon atrial septostomy (BAS): a balloon pulled sharply from the left atrium to the right tears the flap of the foramen ovale. The wide hole has no flap to close it, so blood washes both ways with each beat and breath and the exchange between the circuits rises."
+  }
+ ],
+ "caption": "The flap of the foramen ovale has been torn (BAS). Blood now crosses the atrial septum freely in both directions and the aortic saturation rises to about 80% (typical value)."
+}

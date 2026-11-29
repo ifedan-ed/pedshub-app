@@ -1,0 +1,97 @@
+{
+ "format": 1,
+ "name": "196-repaired",
+ "article": 196,
+ "title": "Complete AVSD after repair",
+ "alt": "Schematic of a complete atrioventricular septal defect after two-patch repair, with normal saturations. One patch closes the ventricular part of the hole below the valves and a second closes the atrial part above them; the common valve has been divided into a right and a left valve attached where the two patches meet. Oxygen-poor blood (70%) now goes only to the lungs and oxygen-rich blood (98%) only to the body. A note marks the closed cleft of the left valve, the part most likely to leak later.",
+ "values": {
+  "SVC": {
+   "sat": 70,
+   "note": "Blood returning from the upper body has given up oxygen to the tissues, so it comes back about 70% saturated."
+  },
+  "IVC": {
+   "sat": 70,
+   "note": "Blood returning from the lower body, about 70% saturated after the tissues have taken their oxygen."
+  },
+  "RA": {
+   "sat": 70,
+   "note": "With both parts of the hole closed no oxygen-rich blood reaches the right side, so right atrial blood is venous again."
+  },
+  "RV": {
+   "sat": 70,
+   "note": "The right ventricle now receives only venous blood and is separated from systemic pressure. It has no hole to empty through, which matters if the lung arteries clamp down in the first days after surgery."
+  },
+  "PA": {
+   "sat": 70,
+   "note": "Only venous blood now goes to the lungs, at normal flow. Arteries that carried high pressure and flow for months have thick muscular walls and can still constrict abruptly in the first days, a pulmonary hypertensive crisis."
+  },
+  "PVs": {
+   "sat": 98,
+   "note": "Blood leaving the lungs is fully oxygenated, and the amount returning is now normal."
+  },
+  "LA": {
+   "sat": 98,
+   "note": "Left atrial blood now goes only to the left ventricle. The repaired left valve is the long-term weak point: if it leaks, pressure rises here and the breathlessness and poor growth return."
+  },
+  "LV": {
+   "sat": 98,
+   "note": "The left ventricle now pumps only to the aorta. The left valve that fills it was made from three leaflets into two by closing the cleft, and it is watched for life for leakage."
+  },
+  "Ao": {
+   "sat": 98,
+   "note": "Oxygen-rich blood goes only to the body and saturation is normal. The layout of the circulation is now that of a normal heart."
+  }
+ },
+ "features": [
+  {
+   "kind": "asd",
+   "id": "asd-patch",
+   "type": "primum",
+   "size": "large",
+   "closure": "patch",
+   "label": false,
+   "note": "A patch of the child's own pericardium (the membrane around the heart) closes the atrial part of the hole above the valves. The atrioventricular node lies at the back rim of this defect, so stitches there are placed with care to avoid heart block."
+  },
+  {
+   "kind": "vsd",
+   "id": "vsd-patch",
+   "type": "inlet",
+   "size": "moderate",
+   "closure": "patch",
+   "label": false,
+   "note": "A patch sewn along the right side of the crest of the ventricular septum, beneath the valve leaflets, closes the ventricular part of the hole. The leaflets are held between this patch and the atrial one, and the new right and left valves hinge on that partition."
+  }
+ ],
+ "notes": [
+  {
+   "text": "Atrial patch",
+   "at": [
+    252,
+    334
+   ],
+   "anchor": "start",
+   "on_blood": true
+  },
+  {
+   "text": "Ventricular patch",
+   "at": [
+    214,
+    380
+   ],
+   "anchor": "start",
+   "on_blood": true
+  },
+  {
+   "text": "Left valve:|cleft closed",
+   "at": [
+    268,
+    454
+   ],
+   "anchor": "middle",
+   "on_blood": true
+  }
+ ],
+ "sources": [
+  "Normal venous and arterial saturations and left-sided pressures: Fuhrman & Zimmerman's Pediatric Critical Care, 6th ed., Fig. 30.1 (kit normal set)"
+ ]
+}

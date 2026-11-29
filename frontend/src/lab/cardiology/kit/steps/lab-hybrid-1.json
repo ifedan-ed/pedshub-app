@@ -1,0 +1,128 @@
+{
+ "format": 1,
+ "name": "lab-hybrid-1",
+ "based_on": "253-newborn",
+ "title": "Hybrid stage 1: branch pulmonary arteries banded",
+ "alt": "Schematic of hypoplastic left heart syndrome after the first part of a hybrid stage 1 procedure. A band has been tied round the right and the left pulmonary artery separately to limit flow to the lungs. The ductus arteriosus, kept open by prostaglandin, still carries the right ventricle's blood to the body. No values are printed.",
+ "blood": {
+  "SVC": "venous",
+  "RA": "mixed",
+  "RV": "mixed",
+  "PA": "mixed",
+  "PVs": "arterial",
+  "LA": "arterial",
+  "LV": "arterial",
+  "Ao": "mixed",
+  "IVC": "venous",
+  "IVC_low": "venous",
+  "UV": "arterial",
+  "DV": "arterial",
+  "UA": "mixed"
+ },
+ "labels": {
+  "IVC_low": {
+   "name": "Low IVC"
+  },
+  "UV": {
+   "name": "Umbilical vein"
+  },
+  "UA": {
+   "name": "Umbilical arteries"
+  },
+  "DV": {
+   "name": "Ductus venosus"
+  },
+  "DAo": {
+   "hide": true
+  }
+ },
+ "features": [
+  {
+   "kind": "hypoplasia",
+   "id": "small-aao",
+   "of": "AAo",
+   "factor": 0.33,
+   "note": "The ascending aorta is a thread, often only 1 to 3 mm across, because no blood has ever flowed forwards through it. Its only task is to carry blood backwards to the coronary arteries, which arise from its root."
+  },
+  {
+   "kind": "atresia",
+   "id": "mitral-atresia",
+   "at": "mitral",
+   "note": "Mitral atresia: the inlet valve of the left ventricle never formed an opening. No blood enters the left ventricle, so blood returning from the lungs can leave the left atrium only by crossing the atrial septum."
+  },
+  {
+   "kind": "atresia",
+   "id": "aortic-atresia",
+   "at": "aortic",
+   "note": "Aortic atresia: the outlet valve of the left ventricle never formed an opening, so nothing is pumped forwards into the aorta. The right ventricle has to supply the body, and the coronary arteries are filled by blood running backwards down the native ascending aorta."
+  },
+  {
+   "kind": "hypoplasia",
+   "id": "small-lv",
+   "of": "LV",
+   "factor": 0.45,
+   "note": "Hypoplasia means too small. With no way in and no way out, the left ventricle carried no blood in fetal life and did not grow (no flow, no grow). It is a slit in the back wall of the heart and takes no part in the circulation."
+  },
+  {
+   "kind": "asd",
+   "id": "atrial-opening",
+   "type": "pfo",
+   "size": "moderate",
+   "flow": "LR",
+   "blood": "arterial",
+   "label": "ASD",
+   "note": "The opening in the atrial septum, a stretched foramen ovale or a true defect, is the only way out of the left atrium. Oxygen-rich blood crosses it from left to right; if it is very small, blood dams back and fluid is forced into the lungs."
+  },
+  {
+   "kind": "pda",
+   "id": "ductus",
+   "flow": "RL",
+   "size": "large",
+   "blood": "mixed",
+   "note": "The ductus arteriosus is the only route to the body, the brain and the coronary arteries: a duct-dependent systemic circulation. It normally constricts in the first days of life, so prostaglandin E1 is infused to keep it open."
+  },
+  {
+   "kind": "arrow",
+   "id": "retrograde-arch",
+   "at": [
+    262,
+    79
+   ],
+   "angle": 180
+  },
+  {
+   "kind": "pa_band",
+   "id": "rpa-band",
+   "at": "RPA",
+   "label": false,
+   "note": "A band tied round the right pulmonary artery to limit flow to that lung. The trunk itself cannot be banded, because it is also the route to the body."
+  },
+  {
+   "kind": "pa_band",
+   "id": "lpa-band",
+   "at": "LPA",
+   "label": false,
+   "note": "A band tied round the left pulmonary artery. With one on each branch the lungs are protected while the trunk and duct stay wide open to the body."
+  },
+  {
+   "kind": "note",
+   "text": "Band",
+   "at": [
+    123,
+    144
+   ],
+   "anchor": "middle",
+   "bold": true
+  },
+  {
+   "kind": "note",
+   "text": "Band",
+   "at": [
+    278,
+    144
+   ],
+   "anchor": "end",
+   "bold": true
+  }
+ ]
+}

@@ -1,0 +1,70 @@
+{
+ "format": 1,
+ "name": "166-tapvr-repair",
+ "article": 166,
+ "title": "TAPVR after repair",
+ "alt": "Schematic after repair of total anomalous pulmonary venous return. The chamber where the pulmonary veins join has been opened widely into the back of the left atrium (dashed amber suture line), the vertical vein is tied (dashed outline) and the atrial septal defect is closed. Oxygen-rich blood now returns to the left atrium and the circulation is normal, with typical saturations of 98% in the aorta and 70% in the pulmonary artery.",
+ "values": {
+  "Ao": {
+   "sat": 98,
+   "note": "Pulmonary venous blood now enters the left atrium and goes to the aorta without mixing, so the saturation is normal. Before repair the aorta carried the same mixture as every other chamber."
+  },
+  "PA": {
+   "sat": 70,
+   "note": "The right heart again carries only blood returning from the body, about 70% saturated. Before repair the pulmonary artery held the same mixture as the aorta, and much of its flow was blood that had just come from the lungs."
+  }
+ },
+ "features": [
+  {
+   "kind": "vessel",
+   "id": "vertical-vein",
+   "name": "vertical vein",
+   "path": [
+    [
+     306,
+     228
+    ],
+    [
+     268,
+     228
+    ],
+    [
+     268,
+     186
+    ]
+   ],
+   "width": 9,
+   "divided": true,
+   "note": "The vertical vein, which carried pulmonary venous blood away to the systemic veins, is tied (dashed). Blood from the lungs can no longer escape that way and must enter the left atrium through the new wide opening."
+  },
+  {
+   "kind": "suture",
+   "id": "anastomosis",
+   "at": [
+    325,
+    247
+   ],
+   "width": 30
+  },
+  {
+   "kind": "asd",
+   "id": "asd-closed",
+   "closure": "patch",
+   "label": false,
+   "note": "The atrial septal defect is closed with a patch. Before repair it was the left heart's only supply of blood; now that the pulmonary veins open into the left atrium it is no longer needed."
+  }
+ ],
+ "sources": [
+  "Normal saturations: Fuhrman & Zimmerman Fig. 30.1"
+ ],
+ "labels": {
+  "Ao": {
+   "at": [
+    181,
+    192
+   ],
+   "anchor": "start"
+  }
+ },
+ "caption": "The venous confluence is opened into the back of the left atrium (dashed line), the vertical vein is tied and the atrial defect closed."
+}

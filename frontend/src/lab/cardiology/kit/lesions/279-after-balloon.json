@@ -1,0 +1,51 @@
+{
+ "format": 1,
+ "name": "279-after-balloon",
+ "article": 279,
+ "extends": "279-aortic-stenosis",
+ "drop": [
+  "as",
+  "thick"
+ ],
+ "title": "After balloon aortic valvuloplasty",
+ "alt": "Schematic of the same heart after balloon aortic valvuloplasty. The fused valve has been split open, so the wedges of the obstruction are gone. The left ventricle now generates about 125 mmHg to deliver about 100 mmHg to the aorta, a residual gradient of about 25 mmHg. A two-headed arrow at the valve and the words \"Valve leaks back\" show that some blood now leaks back into the left ventricle in diastole (aortic regurgitation), and the aortic diastolic pressure is a little lower at about 55 mmHg. The left ventricular wall is still thick; it thins over months. Saturations are normal. Values are typical.",
+ "values": {
+  "LV": {
+   "sat": 98,
+   "p": "125/10",
+   "note": "The balloon has split the fused valve, so the ventricle now needs about 125 mmHg to deliver 100, a residual gradient of about 25. The aim is to reduce the gradient, not abolish it: a valve dilated until no gradient remains will almost certainly leak severely."
+  },
+  "Ao": {
+   "sat": 98,
+   "p": "100/55",
+   "note": "The torn valve no longer seals fully, so some blood falls back into the ventricle in diastole (aortic regurgitation) and the diastolic pressure is a little lower. Regurgitation is the price of the procedure."
+  }
+ },
+ "features": [
+  {
+   "kind": "arrow",
+   "id": "ar",
+   "at": [
+    235,
+    338
+   ],
+   "angle": 90,
+   "length": 22,
+   "both": true
+  }
+ ],
+ "notes": [
+  {
+   "text": "Valve leaks back",
+   "at": [
+    263,
+    452
+   ],
+   "anchor": "middle",
+   "on_blood": true
+  }
+ ],
+ "sources": [
+  "Typical values chosen to illustrate; gradients consistent with Reich 2004 and Balmer 2004 as cited in Stark & de Leval 3e (gradient 78 to 28 mmHg, LV systolic 162 to 124 mmHg) and with the catheter severity bands (severe: peak-to-peak above 50 mmHg)."
+ ]
+}

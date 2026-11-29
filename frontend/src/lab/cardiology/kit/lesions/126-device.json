@@ -1,0 +1,65 @@
+{
+ "format": 1,
+ "name": "126-device",
+ "article": 126,
+ "title": "After device closure",
+ "alt": "Schematic of the heart after device closure of a muscular ventricular septal defect, with normal values. A double-disc device sits in the hole, one disc on each side of the septum joined by a short waist that fills the defect. The ventricles are separate again: right ventricle 25/3 and pulmonary artery 25/10 mmHg with 70% saturation, left ventricle and aorta 100 mmHg with 98% saturation.",
+ "values": {
+  "SVC": {
+   "sat": 70,
+   "note": "Blood returning from the upper body, about 70% saturated after the tissues have taken their oxygen."
+  },
+  "IVC": {
+   "sat": 70,
+   "note": "Blood returning from the lower body, about 70% saturated, as in a normal circulation."
+  },
+  "RA": {
+   "sat": 70,
+   "p": "m 3",
+   "note": "The right atrium receives the venous return from the body at 70%. Its mean pressure (m) is normal; it was never on the path of the shunt."
+  },
+  "PVs": {
+   "sat": 98,
+   "note": "Blood returning from the lungs is fully saturated, and now in normal amount: pulmonary flow equals systemic flow."
+  },
+  "LA": {
+   "sat": 98,
+   "p": "m 8",
+   "note": "With no shunt the left atrium receives a normal return from the lungs, so its mean pressure (m) is normal and it returns towards normal size over the following months."
+  },
+  "RV": {
+   "sat": 70,
+   "p": "25/3",
+   "note": "With the hole plugged the ventricles are separate again. The right ventricle carries venous blood only and its pressure falls to normal, about 25 mmHg in systole."
+  },
+  "PA": {
+   "sat": 70,
+   "p": "25/10",
+   "note": "No oxygen-rich blood crosses the septum any more, so pulmonary artery saturation equals the venous 70%, and the pressure is normal because the artery is no longer exposed to the left ventricle."
+  },
+  "LV": {
+   "sat": 98,
+   "p": "100/8",
+   "note": "The left ventricle is relieved of its volume load: it pumps only what the body needs, at about 100 mmHg, and none of it crosses the septum."
+  },
+  "Ao": {
+   "sat": 98,
+   "p": "100/60",
+   "note": "The aorta carries fully saturated blood at normal pressure, as it did before closure. Saturation was never the problem; the excess flow to the lungs was."
+  }
+ },
+ "features": [
+  {
+   "kind": "vsd",
+   "id": "vsd",
+   "type": "muscular",
+   "size": "large",
+   "closure": "device",
+   "label": "Device",
+   "note": "A double-disc device of fine wire mesh. The waist sits in the hole and fills it, and one disc opens on each side of the septum to grip the rim. Nothing is cut, and the heart's own lining grows over the mesh in the following months."
+  }
+ ],
+ "sources": [
+  "Normal values: Fuhrman & Zimmerman's Pediatric Critical Care, 6th ed., Fig. 30.1"
+ ]
+}

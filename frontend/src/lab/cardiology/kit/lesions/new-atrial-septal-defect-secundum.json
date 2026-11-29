@@ -1,0 +1,69 @@
+{
+ "format": 1,
+ "name": "new-atrial-septal-defect-secundum",
+ "title": "Secundum ASD, unrepaired",
+ "alt": "Circulation diagram of a large secundum atrial septal defect with typical values. Blood from the body returns to the right atrium 70% saturated. Oxygen-rich blood (98%) crosses the hole in the middle of the atrial septum from the left atrium to the right atrium and mixes with it, so the right atrium, right ventricle and pulmonary artery carry blood about 84% saturated: the saturation steps up between the venae cavae and the right atrium. The right ventricle and pulmonary artery carry twice the normal flow at normal pressure (25/10 mmHg in the pulmonary artery). The left ventricle and aorta are fully saturated at 100/60 mmHg.",
+ "blood": {
+  "RA": "mixed",
+  "RV": "mixed",
+  "PA": "mixed"
+ },
+ "values": {
+  "SVC": {
+   "sat": 70,
+   "note": "Blood returning from the upper body, about 70% saturated after the tissues have taken their oxygen. No shunted blood has joined it yet."
+  },
+  "IVC": {
+   "sat": 70,
+   "note": "Blood returning from the lower body, about 70% saturated after the tissues have taken their oxygen. Compare it with the right atrium: the saturation steps up there, which is how the level of a shunt is found at catheterization."
+  },
+  "RA": {
+   "sat": 84,
+   "note": "One part of 70% blood from the body meets one part of 98% blood crossing the defect, so the mixture is 84%. This step up from the venae cavae is the mark of an atrial shunt, and it means lung flow is twice body flow."
+  },
+  "RV": {
+   "sat": 84,
+   "p": "25/3",
+   "note": "The right ventricle fills with the 84% mixture and carries twice the normal volume, so it dilates. Its pressure stays normal: this is a volume load, more blood pumped at the usual pressure, which a ventricle tolerates for decades."
+  },
+  "PA": {
+   "sat": 84,
+   "p": "25/10",
+   "note": "The pulmonary artery carries twice the normal flow of 84% blood at a normal pressure of 25/10 mmHg. The small arteries of the lungs widen to take the extra flow with almost no rise in pressure, which is why the lungs are spared for so long."
+  },
+  "PVs": {
+   "sat": 98,
+   "note": "Blood leaving the lungs is fully oxygenated at 98%. Half of it has only just been through the lungs and is going round them again."
+  },
+  "LA": {
+   "sat": 98,
+   "note": "The left atrium receives all the blood from the lungs at 98%, but empties through the defect as fast as the extra blood arrives. Its pressure does not rise and it stays close to normal size, unlike in a ventricular defect or an open duct."
+  },
+  "LV": {
+   "sat": 98,
+   "p": "100/8",
+   "note": "The left ventricle receives only what goes to the body, fully saturated, at normal pressure. Its thick wall makes it stiffer than the right ventricle, and that difference in compliance (how readily a chamber accepts blood) is what sends blood across the defect."
+  },
+  "Ao": {
+   "sat": 98,
+   "p": "100/60",
+   "note": "The aorta carries a normal amount of fully oxygenated blood at normal pressure, so the child is pink and usually well. Nothing is lost to the body; the cost falls on the right heart and the lungs."
+  }
+ },
+ "features": [
+  {
+   "kind": "asd",
+   "id": "asd",
+   "type": "secundum",
+   "size": "large",
+   "flow": "LR",
+   "note": "Oxygen-rich blood crosses from the left atrium to the right through nearly the whole heartbeat, most of all while the ventricles fill."
+  }
+ ],
+ "sources": [
+  "Normal venous and arterial saturations and ventricular, pulmonary artery and aortic pressures: Fuhrman & Zimmerman's Pediatric Critical Care, 6th ed., Fig. 30.1 (kit normal set)",
+  "Right-sided saturation: mixing of equal volumes of 70% and 98% blood at Qp:Qs 2:1 gives 84%, the worked example of Nelson Textbook of Pediatrics 22e, Fig. 475.2; Qp:Qs with large defects usually 2:1 to 4:1 (Nelson 22e ch. 475.1)",
+  "Right-sided pressures usually normal in children: Nelson 22e ch. 475.1 (diagnosis)"
+ ],
+ "article": 677
+}

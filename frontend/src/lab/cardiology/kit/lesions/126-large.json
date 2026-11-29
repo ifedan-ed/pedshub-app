@@ -1,0 +1,66 @@
+{
+ "format": 1,
+ "name": "126-large",
+ "article": 126,
+ "title": "Large (nonrestrictive) VSD at 2 months",
+ "alt": "Schematic of a large, nonrestrictive ventricular septal defect at about two months of age, after pulmonary vascular resistance has fallen, with typical values. Systolic pressure is the same, about 100 mmHg, in the left ventricle, right ventricle, pulmonary artery and aorta. Oxygen-rich blood (98%) crosses the defect from left to right and joins oxygen-poor blood from the body (70%), so pulmonary artery blood is about 85% saturated: pulmonary flow is about twice systemic flow. The extra blood returns through the pulmonary veins to the left atrium and left ventricle. Aortic blood stays fully saturated (98%).",
+ "blood": {
+  "RV": "mixed",
+  "PA": "mixed"
+ },
+ "values": {
+  "SVC": {
+   "sat": 70,
+   "note": "Blood returning from the upper body, about 70% saturated after the tissues have taken their oxygen. A left-to-right shunt does not change it, because the body still receives fully saturated blood."
+  },
+  "IVC": {
+   "sat": 70,
+   "note": "Blood returning from the lower body, about 70% saturated, as in a normal circulation."
+  },
+  "RA": {
+   "sat": 70,
+   "note": "The right atrium is not on the path of the shunt. It receives only the normal venous return from the body, at 70%, and stays normal in size."
+  },
+  "PVs": {
+   "sat": 98,
+   "note": "Blood returning from the lungs is fully saturated. There is about twice the normal amount of it, because blood that crossed the septum has gone round the lungs again."
+  },
+  "LA": {
+   "sat": 98,
+   "note": "All the extra blood comes back through the pulmonary veins, so the left atrium receives far more than its normal inflow. It dilates and its pressure rises, which congests the lungs and makes the baby breathe fast."
+  },
+  "RV": {
+   "p": "100 syst",
+   "note": "The right ventricle contracts at the same pressure as the left, about 100 mmHg, four times its normal pressure. Shunted blood passes almost straight across and out to the pulmonary artery, so this ventricle thickens from the pressure but does not dilate much."
+  },
+  "PA": {
+   "sat": 85,
+   "p": "100 syst",
+   "note": "Oxygen-rich blood that crossed the septum joins the 70% venous blood, raising pulmonary artery saturation to about 85%: pulmonary flow is about twice systemic flow. The artery is at systemic pressure, which in time damages the small arteries of the lungs."
+  },
+  "LV": {
+   "sat": 98,
+   "p": "100 syst",
+   "note": "The left ventricle must accept and pump the whole of the increased return from the lungs to deliver a normal flow to the body. This is a volume load, so the ventricle dilates. Its blood is fully saturated."
+  },
+  "Ao": {
+   "sat": 98,
+   "p": "100 syst",
+   "note": "Aortic saturation is normal, because all the blood reaching the body has been through the lungs. The problem is too much blood flow through the lungs, not too little oxygen."
+  }
+ },
+ "features": [
+  {
+   "kind": "vsd",
+   "id": "vsd",
+   "size": "large",
+   "flow": "LR",
+   "note": "Large hole: both ventricles and both great arteries are at the same systolic pressure, and the low resistance of the lungs draws the blood there."
+  }
+ ],
+ "sources": [
+  "Normal values: Fuhrman & Zimmerman's Pediatric Critical Care, 6th ed., Fig. 30.1",
+  "Nelson Textbook of Pediatrics, 22nd ed. (2024), ch. 475.6: a restrictive defect leaves right ventricular pressure normal; a nonrestrictive defect equalizes right and left ventricular pressure",
+  "Pulmonary artery saturation 85% is the worked example of article 419 (Qp:Qs 2.2); large shunt is over 2:1 (Nelson 22e)"
+ ]
+}

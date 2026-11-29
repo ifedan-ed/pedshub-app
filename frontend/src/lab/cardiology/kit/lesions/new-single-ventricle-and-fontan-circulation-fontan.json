@@ -1,0 +1,98 @@
+{
+ "format": 1,
+ "name": "new-single-ventricle-and-fontan-circulation-fontan",
+ "article": 676,
+ "title": "Fontan without a fenestration",
+ "alt": "Schematic of a single left ventricle (tricuspid atresia) with a completed extracardiac Fontan circulation and no fenestration; values are typical. Blood from the superior vena cava and, through the tube outside the heart, from the inferior vena cava flows to the lungs driven only by a venous pressure of about 12 mmHg, against a left atrial pressure of about 7 mmHg. The heart receives only oxygen-rich blood from the lungs, apart from its own coronary venous blood, and the left ventricle pumps it to the body at a saturation of about 93%.",
+ "blood": {
+  "RA": "arterial",
+  "LA": "arterial",
+  "LV": "arterial",
+  "RV": "arterial",
+  "Ao": "arterial",
+  "PA": "venous"
+ },
+ "values": {
+  "SVC": {
+   "p": "m 12",
+   "note": "With no pump before the lungs, the veins must hold the pressure needed to cross them: left atrial pressure plus the transpulmonary gradient (the pressure lost across the lungs). With 7 mmHg in the atrium and a gradient of 5, that is 12, about four times the normal venous pressure."
+  },
+  "IVC": {
+   "p": "m 12",
+   "note": "The operation raises the pressure in the lower body's veins from about 5 mmHg to this level within minutes. The liver, gut, kidneys and lymphatic ducts drain into veins at this pressure for life, and fluid collects in the chest and abdomen in the first weeks."
+  },
+  "LA": {
+   "p": "m 7",
+   "note": "Left atrial pressure is the ventricle's filling pressure passed backward. Any rise here, from a stiff ventricle, a leaking inlet valve or the loss of atrial contraction, must be matched by a higher pressure in the veins, or the flow through the lungs falls."
+  },
+  "Ao": {
+   "sat": 93,
+   "note": "All caval blood now crosses the lungs, so the aorta carries almost fully oxygenated blood. The saturation is commonly 90 to 95% and seldom higher, because a little venous blood still reaches the left side, such as that of the heart's own veins."
+  },
+  "PVs": {
+   "sat": 98,
+   "note": "Blood leaving the lungs is fully oxygenated, about 98%. It is now the ventricle's whole supply, so the output is limited by how much blood a few mmHg of venous pressure can push through the lungs, not by the strength of the ventricle."
+  }
+ },
+ "labels": {
+  "PA": {
+   "hide": true
+  },
+  "RV": {
+   "at": [
+    154,
+    394
+   ]
+  }
+ },
+ "features": [
+  {
+   "kind": "atresia",
+   "id": "tricuspid-atresia",
+   "at": "tricuspid",
+   "note": "Tricuspid atresia: the valve between the right atrium and the right ventricle never formed an opening. This was the lesion in Fontan's first patient. The left ventricle is the only pump, and after the Fontan it pumps only to the body."
+  },
+  {
+   "kind": "hypoplasia",
+   "id": "small-rv",
+   "of": "RV",
+   "note": "Hypoplastic (small) right ventricle: with no inlet valve of its own it fills only through the hole in the ventricular septum and never grew. It cannot pump the lungs' circulation, which is why the veins are joined directly to the pulmonary arteries."
+  },
+  {
+   "kind": "divide",
+   "id": "pa-divided",
+   "of": "MPA",
+   "note": "The pulmonary trunk was closed at the Glenn (drawn dashed), so no blood passes from the ventricle to the lungs. Blood moves slowly in its blind stump, one of the places where a clot can form."
+  },
+  {
+   "kind": "asd",
+   "id": "asd",
+   "size": "large",
+   "flow": "RL",
+   "blood": "arterial",
+   "note": "Atrial septal defect: the hole between the atria. No caval blood enters the right atrium any longer, so only the heart's own venous blood crosses here. That small stream is one reason the saturation stays a little below normal."
+  },
+  {
+   "kind": "vsd",
+   "id": "vsd",
+   "type": "outlet",
+   "size": "moderate",
+   "flow": "LR",
+   "blood": "arterial",
+   "note": "Ventricular septal defect: the hole between the ventricles. Blood from the left ventricle moves in and out of the small right ventricle through it; that chamber is blind, because the pulmonary trunk above it is closed."
+  },
+  {
+   "kind": "glenn",
+   "id": "glenn",
+   "note": "Bidirectional Glenn, made at the second stage: the superior vena cava is sewn to the right pulmonary artery, so blood from the head and arms flows to both lungs without a pump. The Fontan adds the lower body's blood to the same arteries."
+  },
+  {
+   "kind": "fontan",
+   "id": "fontan",
+   "note": "Extracardiac Fontan: a synthetic tube outside the heart carries the inferior vena cava's blood to the right pulmonary artery. All the body's venous blood now crosses the lungs before reaching the heart, so mixing ends and the two circulations are in series, with no pump for the lungs."
+  }
+ ],
+ "sources": [
+  "Fontan pathway and pulmonary artery pressure 10-15 mmHg, left atrial pressure 5-10 mmHg (Jonas, Comprehensive Surgical Management of Congenital Heart Disease 2e, Fig. on PDF p. 93; Texas Children's single-ventricle chapter); fenestrated Fontan saturation high 80s to low 90s, unfenestrated almost normal (Rudolph's Pediatrics, ch. 492); resting saturation commonly 90-95% (Rychik et al., Circulation 2019)."
+ ]
+}

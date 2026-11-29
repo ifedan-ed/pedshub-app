@@ -1,0 +1,62 @@
+{
+ "format": 1,
+ "name": "new-tricuspid-atresia-fontan",
+ "extends": "new-tricuspid-atresia-glenn",
+ "drop": [
+  "asd",
+  "vsd"
+ ],
+ "title": "After the Fontan",
+ "alt": "The same heart after the Fontan operation with an extracardiac conduit, with typical saturations. A synthetic tube outside the heart carries blood from the inferior vena cava up to the pulmonary arteries, so venous blood from the whole body, about 63% saturated, reaches the lungs without a pump. The left atrium and left ventricle receive oxygen-rich blood from the lungs and pump it to the body. A small fenestration lets a little oxygen-poor blood pass from the conduit into the atrium, so the aortic saturation is in the high 80s, about 88% in this example; it becomes nearly normal when the fenestration closes.",
+ "caption": "A conduit carries inferior vena cava blood to the lungs too, so the left ventricle pumps only oxygenated blood. The fenestration lets a little venous blood through. Typical values.",
+ "blood": {
+  "RA": "arterial",
+  "LA": "arterial",
+  "LV": "arterial",
+  "RV": "arterial",
+  "Ao": "arterial"
+ },
+ "values": {
+  "SVC": {
+   "sat": 63,
+   "note": "With an arterial saturation in the high 80s, venous blood returns at about 60 to 65%. The pressure in both venae cavae is now that of the pulmonary arteries, usually 10 to 15 mmHg."
+  },
+  "IVC": {
+   "sat": 63,
+   "note": "Lower-body venous blood, now carried to the lungs by the conduit instead of entering the right atrium."
+  },
+  "Ao": {
+   "sat": 88,
+   "note": "The left ventricle now receives blood from the lungs only, apart from the small amount of venous blood that crosses the fenestration. That keeps the saturation in the high 80s to low 90s; when the fenestration closes it is almost normal."
+  }
+ },
+ "features": [
+  {
+   "kind": "asd",
+   "id": "asd-f",
+   "size": "large",
+   "flow": "RL",
+   "blood": "arterial",
+   "note": "Neither vena cava opens into the right atrium any longer, so the atrial opening has lost its old task. The two atria work as one chamber that receives pulmonary venous blood."
+  },
+  {
+   "kind": "vsd",
+   "id": "vsd-f",
+   "type": "outlet",
+   "size": "small",
+   "flow": "LR",
+   "blood": "arterial",
+   "note": "The septal defect still joins the left ventricle to the small right ventricle, but with the pulmonary trunk closed that chamber leads nowhere."
+  },
+  {
+   "kind": "fontan",
+   "id": "fontan",
+   "fenestration": true,
+   "note": "Extracardiac Fontan: the inferior vena cava is divided from the right atrium and joined by a tube of polytetrafluoroethylene to the underside of the right pulmonary artery. A hole of 4 to 6 mm between tube and atrium, the fenestration, lets blood through to keep the ventricle filled when the lungs resist."
+  }
+ ],
+ "sources": [
+  "Saturation with a fenestration high 80s to low 90s (as in the single-ventricle article; AHA Fontan statement 2019)"
+ ],
+ "article": 680
+}

@@ -1,0 +1,21 @@
+<!-- The Listen player's service, merged into the app's manifest at build
+     time (no config plugin): Media3 runs it in the foreground, with its
+     media notification, while an article is being read aloud, so it goes on
+     with the screen locked or another app in front. No microphone and no
+     notification permission: a media notification needs none. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+  <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+  <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+  <uses-permission android:name="android.permission.WAKE_LOCK" />
+
+  <application>
+    <service
+      android:name="expo.modules.listenaudio.ListenPlaybackService"
+      android:exported="true"
+      android:foregroundServiceType="mediaPlayback">
+      <intent-filter>
+        <action android:name="androidx.media3.session.MediaSessionService" />
+      </intent-filter>
+    </service>
+  </application>
+</manifest>

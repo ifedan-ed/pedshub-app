@@ -1,0 +1,45 @@
+{
+ "format": 1,
+ "name": "253-norwood-bt",
+ "article": 253,
+ "extends": "253-newborn",
+ "drop": [
+  "small-aao",
+  "atrial-opening",
+  "ductus",
+  "retrograde-arch"
+ ],
+ "title": "Norwood operation with a BTT shunt",
+ "alt": "Schematic of the circulation after a Norwood operation with a modified Blalock–Taussig–Thomas shunt; saturations are typical values. The pulmonary trunk has been cut away from the branch pulmonary arteries and joined to the small native aorta and a patched arch to make a neo-aorta, so the right ventricle now pumps straight to the body (saturation about 80%). The atrial septum has been removed, so oxygen-rich blood from the pulmonary veins (98%) mixes freely with oxygen-poor blood from the venae cavae (55%) in the right atrium. The lungs are supplied only by a small graft from the innominate artery to the right pulmonary artery. The thin native ascending aorta carries blood backwards to the coronary arteries.",
+ "values": {
+  "RV": {
+   "sat": ""
+  },
+  "PA": {
+   "sat": ""
+  },
+  "LA": {
+   "sat": ""
+  },
+  "Ao": {
+   "sat": 80,
+   "note": "The right ventricle now pumps the mixed blood straight into the neo-aorta. The circulation is still parallel with complete mixing, so 75 to 85% is expected; persistently above 90% means too much lung flow, and a falling reading raises the question of a blocked shunt."
+  }
+ },
+ "features": [
+  {
+   "kind": "norwood",
+   "id": "norwood",
+   "note": "Norwood operation: the pulmonary trunk is cut from the branch pulmonary arteries and joined to the tiny aorta and a patched arch to make a new aorta (neo-aorta), and the atrial septum is cut out. The right ventricle then supplies the body without the ductus."
+  },
+  {
+   "kind": "bt_shunt",
+   "id": "bt-shunt",
+   "label": "BTT shunt",
+   "note": "Modified Blalock–Taussig–Thomas shunt: a narrow synthetic tube from the innominate artery to the right pulmonary artery, whose bore limits lung flow. Blood runs through it in diastole too, which lowers the aortic diastolic pressure that fills the coronary arteries."
+  }
+ ],
+ "sources": [
+  "Saturations: typical values. Arterial 75-85% before and after stage 1 (SPA case guide 2023; Texas Children's single-ventricle chapter); arteriovenous difference 20-25% (Feinstein et al., JACC 2012); pulmonary veins 98% (kit normal set)."
+ ]
+}

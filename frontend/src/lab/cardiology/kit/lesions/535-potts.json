@@ -1,0 +1,110 @@
+{
+ "format": 1,
+ "name": "535-potts",
+ "article": 535,
+ "title": "Potts shunt",
+ "alt": "Schematic of a Potts shunt made for severe pulmonary arterial hypertension, with illustrative saturations. The heart has no septal defect. The arteries of the lungs are narrowed and the right ventricle is thick-walled. A surgical connection joins the left pulmonary artery to the descending aorta. Because pulmonary artery pressure is higher than aortic pressure, oxygen-poor blood passes through the connection into the descending aorta, which relieves the right ventricle. The ascending aorta and arch, which supply the heart, head and arms, still carry fully oxygenated blood from the left ventricle (97%). The descending aorta beyond the connection carries a mixture, so the feet read a lower saturation (about 85%).",
+ "caption": "The right ventricle empties part of its output into the descending aorta. Oxygen-poor blood goes only to the lower body; the heart and brain keep oxygenated blood. Illustrative values.",
+ "blood": {
+  "DAo": "mixed"
+ },
+ "values": {
+  "PVs": {
+   "sat": 97,
+   "note": "Blood that has passed through the lungs returns fully oxygenated."
+  },
+  "LA": {
+   "sat": 97,
+   "note": "There is no septal defect, so nothing oxygen-poor joins the blood in the left atrium. After the shunt the left ventricle fills better from here."
+  },
+  "LV": {
+   "sat": 97,
+   "note": "The left ventricle ejects fully oxygenated blood into the ascending aorta and arch, so the coronary arteries, brain and arms are protected. This is the advantage over an atrial septostomy (an opening made between the atria), which lowers saturation throughout the body."
+  },
+  "DAo": {
+   "sat": 85,
+   "note": "Oxygen-poor blood from the pulmonary artery joins the aorta here, so a probe on the foot reads low while one on the hand reads normally. The lower saturation is the price of relieving the right ventricle."
+  }
+ },
+ "labels": {
+  "DAo": {
+   "name": "Feet"
+  }
+ },
+ "features": [
+  {
+   "kind": "pda",
+   "id": "potts",
+   "flow": "RL",
+   "size": "large",
+   "stent": true,
+   "label": "Potts shunt",
+   "note": "Potts shunt: a connection between the left pulmonary artery and the descending aorta, made by a surgeon or with a stent. Pulmonary artery pressure is above aortic, so blood passes into the aorta: the right ventricle gains a second outlet and its pressure is capped at systemic level."
+  },
+  {
+   "kind": "hypertrophy",
+   "id": "rvh",
+   "of": "RV",
+   "note": "The right ventricle is thick-walled from pumping against the narrowed lung arteries. When it cannot get enough blood through the lungs to fill the left ventricle the child faints and fails; the shunt is made to relieve it."
+  },
+  {
+   "kind": "hypoplasia",
+   "id": "rpa-narrow",
+   "of": "RPA",
+   "factor": 0.7,
+   "note": "The arteries of the lungs are narrowed, so pulmonary artery pressure is higher than aortic pressure. The shunt is suitable only when that is so: were it lower, blood would flow from the aorta to the lungs and flood them."
+  },
+  {
+   "kind": "hypoplasia",
+   "id": "lpa-narrow",
+   "of": "LPA",
+   "factor": 0.7,
+   "note": "The lung arteries stay narrowed after the shunt, which does not treat the disease in them. It gives the child the circulation of Eisenmenger syndrome with a duct, which carries a better outlook than the same pressures in a closed heart."
+  },
+  {
+   "kind": "vessel",
+   "id": "arch-beyond-shunt",
+   "path": [
+    [
+     298,
+     79
+    ],
+    [
+     384,
+     79
+    ],
+    [
+     384,
+     125
+    ]
+   ],
+   "width": 26,
+   "radius": 24,
+   "blood": "mixed",
+   "arrows": [
+    [
+     330,
+     79,
+     0
+    ]
+   ],
+   "halo": false,
+   "layer": "over",
+   "name": "arch beyond the shunt",
+   "note": "Beyond the connection the aorta carries a mixture of the left ventricle's oxygen-rich blood and oxygen-poor blood from the pulmonary artery. It lies past the arteries to the heart, head and arms, so only the lower body is desaturated."
+  }
+ ],
+ "notes": [
+  {
+   "text": "Head and arms 97%",
+   "at": [
+    150,
+    46
+   ],
+   "anchor": "middle"
+  }
+ ],
+ "sources": [
+  "Illustrative; upper body saturation unchanged and lower body saturation reduced after a Potts shunt (Baruteau et al., Eur J Cardiothorac Surg 2015)"
+ ]
+}

@@ -1,0 +1,70 @@
+{
+ "format": 1,
+ "name": "new-total-anomalous-pulmonary-venous-return-infracardiac",
+ "title": "Obstructed infracardiac TAPVR",
+ "alt": "Schematic of obstructed infracardiac total anomalous pulmonary venous return in a newborn. The pulmonary veins join behind the heart and drain down a long vein through the diaphragm to the portal vein and liver, and only then to the inferior vena cava and right atrium. The vein is narrowed on the way (wedges), so blood dams back into the lungs, which fill with fluid. What does return mixes in the right atrium; part crosses the atrial septum to the left heart. Pressure in the pulmonary artery is at or above aortic pressure, so blood also passes from the pulmonary artery through the ductus arteriosus to the descending aorta. All chambers carry the same mixed blood. No numbers are printed.",
+ "caption": "The veins drain through the diaphragm to the portal vein. The route is narrow, blood dams back into the lungs, and blood shunts right to left at septum and duct.",
+ "blood": {
+  "RA": "mixed",
+  "RV": "mixed",
+  "PA": "mixed",
+  "LA": "mixed",
+  "LV": "mixed",
+  "Ao": "mixed",
+  "IVC": "mixed"
+ },
+ "features": [
+  {
+   "kind": "tapvr",
+   "id": "veins",
+   "type": "infracardiac",
+   "note": "None of the pulmonary veins reaches the left atrium. They join behind the heart and drain down a long vein that passes through the diaphragm beside the esophagus and joins the portal vein or the ductus venosus. The blood reaches the right atrium only after crossing the liver."
+  },
+  {
+   "kind": "stenosis",
+   "id": "obstruction",
+   "at": [
+    357,
+    455,
+    "v",
+    9
+   ],
+   "note": "The long vein is squeezed where it passes through the diaphragm, and once the ductus venosus closes after birth all its blood must seep through the liver's sinusoids. The pulmonary veins cannot empty, pressure rises in the lung capillaries, and pulmonary edema follows within hours."
+  },
+  {
+   "kind": "asd",
+   "id": "asd",
+   "size": "moderate",
+   "flow": "RL",
+   "blood": "mixed",
+   "note": "The mixture that crosses the atrial septum from right to left is the only blood the left heart receives. With obstructed veins little crosses, so the baby is deeply blue and the output to the body is low. Flow that is right to left only points away from persistent pulmonary hypertension."
+  },
+  {
+   "kind": "pda",
+   "id": "duct",
+   "flow": "RL",
+   "blood": "mixed",
+   "note": "While the ductus arteriosus is open, pulmonary artery pressure at or above aortic pressure drives blood through it to the descending aorta. This adds to the output to the body but takes flow away from the lungs. Persistent pulmonary hypertension does the same, so it does not tell the two apart."
+  }
+ ],
+ "notes": [
+  {
+   "text": "Obstruction",
+   "at": [
+    326,
+    459
+   ],
+   "anchor": "end",
+   "bold": true,
+   "on_blood": true,
+   "to": [
+    350,
+    455
+   ]
+  }
+ ],
+ "sources": [
+  "No saturations or pressures printed: they vary with the severity of obstruction"
+ ],
+ "article": 681
+}

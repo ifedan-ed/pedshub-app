@@ -1,0 +1,59 @@
+{
+ "format": 1,
+ "name": "new-pulmonary-atresia-with-intact-ventricular-septum-one-and-a-half",
+ "title": "One-and-a-half ventricle repair",
+ "alt": "Circulation diagram of a one-and-a-half ventricle repair for pulmonary atresia with intact ventricular septum. The superior vena cava has been divided from the right atrium and joined to the right pulmonary artery (a bidirectional Glenn connection), so blood from the head and arms flows straight to the lungs without passing through the heart. The right ventricle, smaller than normal, with its outflow enlarged by a patch across the pulmonary valve ring, pumps only the blood returning from the lower body through the inferior vena cava. The opening in the atrial septum has been closed. In one series the mean superior vena caval pressure was 14 mmHg, the right atrial pressure 10 mmHg and the arterial saturation 94%.",
+ "caption": "The Glenn connection takes the upper body's blood straight to the lungs; the small right ventricle pumps only the lower body's return. Pressures and saturation are the means reported in one series (Kreutzer 1999).",
+ "values": {
+  "SVC": {
+   "p": "m 14",
+   "note": "The superior vena cava now feeds the lungs directly, so its pressure is the pulmonary artery pressure."
+  },
+  "RA": {
+   "p": "m 10",
+   "note": "Mean right atrial pressure. The atrium receives only the lower body's venous blood and hands it to a ventricle that pumps, so the pressure here, and in the inferior vena cava and liver, is lower than in a Fontan pathway."
+  },
+  "Ao": {
+   "sat": 94,
+   "note": "Near normal: the two circulations are separated. A small hole left in the atrial patch, or veins that bypass the lungs, account for the last few points."
+  }
+ },
+ "labels": {
+  "PA": {
+   "hide": true
+  }
+ },
+ "features": [
+  {
+   "kind": "hypoplasia",
+   "id": "small-rv",
+   "of": "RV",
+   "factor": 0.75,
+   "note": "A right ventricle too small to carry the whole venous return can still carry the lower body's share."
+  },
+  {
+   "kind": "rvot_patch",
+   "id": "rvot-patch",
+   "transannular": true,
+   "note": "A patch across the valve ring keeps the outflow of the right ventricle wide open; the valve then leaks."
+  },
+  {
+   "kind": "glenn",
+   "id": "glenn",
+   "note": "Superior vena cava joined end-to-side to the right pulmonary artery; its connection with the right atrium is closed."
+  },
+  {
+   "kind": "asd",
+   "id": "asd",
+   "type": "secundum",
+   "size": "moderate",
+   "closure": "patch",
+   "label": "",
+   "note": "The atrial opening is closed, sometimes leaving a small hole as a safety valve."
+  }
+ ],
+ "sources": [
+  "Kreutzer C et al. J Thorac Cardiovasc Surg 1999;117:662-8, as cited in Jonas 2014 ch. 31: mean saturation 94%, mean SVC pressure 14, mean right atrial pressure 10 mmHg."
+ ],
+ "article": 682
+}

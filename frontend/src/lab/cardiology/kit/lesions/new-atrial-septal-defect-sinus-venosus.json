@@ -1,0 +1,108 @@
+{
+ "format": 1,
+ "name": "new-atrial-septal-defect-sinus-venosus",
+ "title": "Sinus venosus defect with PAPVR",
+ "alt": "Circulation diagram of a superior sinus venosus defect with partial anomalous pulmonary venous return, with typical values. A vein from the upper part of the right lung, carrying oxygen-rich blood, joins the superior vena cava instead of the left atrium, so the lower superior vena cava carries mixed blood. A defect high in the atrial septum, beside the mouth of the superior vena cava, lets more oxygen-rich blood cross from the left atrium to the right atrium. Both routes return oxygenated blood to the right heart, so the right atrium, right ventricle and pulmonary artery carry about 84% saturated blood at normal pressure, and the aorta stays fully saturated.",
+ "blood": {
+  "RA": "mixed",
+  "RV": "mixed",
+  "PA": "mixed",
+  "SVC_low": "mixed"
+ },
+ "values": {
+  "SVC": {
+   "sat": 70,
+   "note": "Blood from the upper body at about 70%, as found above the anomalous vein. Below the point where that vein joins, the superior vena cava already carries oxygen-rich blood from the lung, so the step up in saturation begins in the cava itself."
+  },
+  "IVC": {
+   "sat": 70,
+   "note": "Blood returning from the lower body, about 70% saturated after the tissues have taken their oxygen. Compare it with the right atrium: the saturation steps up there, which is how the level of a shunt is found at catheterization."
+  },
+  "RA": {
+   "sat": 84,
+   "note": "Blood from the body at 70% meets oxygen-rich blood arriving by two routes: down the superior vena cava from the anomalous vein, and across the defect. With equal parts of each the mixture is 84%, and lung flow is twice body flow."
+  },
+  "RV": {
+   "sat": 84,
+   "p": "25/3",
+   "note": "The right ventricle fills with the 84% mixture and carries twice the normal volume, so it dilates. Its pressure stays normal: this is a volume load, more blood pumped at the usual pressure, which a ventricle tolerates for decades."
+  },
+  "PA": {
+   "sat": 84,
+   "p": "25/10",
+   "note": "The pulmonary artery carries twice the normal flow of 84% blood at a normal pressure of 25/10 mmHg. The small arteries of the lungs widen to take the extra flow with almost no rise in pressure, which is why the lungs are spared for so long."
+  },
+  "PVs": {
+   "sat": 98,
+   "note": "The pulmonary veins that connect normally bring 98% blood to the left atrium. The right upper vein carries the same oxygen-rich blood but delivers it to the superior vena cava."
+  },
+  "LA": {
+   "sat": 98,
+   "note": "The left atrium receives 98% blood from the normally connected pulmonary veins and loses part of it through the defect to the right atrium. Its pressure does not rise, so it stays close to normal size."
+  },
+  "LV": {
+   "sat": 98,
+   "p": "100/8",
+   "note": "The left ventricle receives only what goes to the body, fully saturated, at normal pressure. Its thick wall makes it stiffer than the right ventricle, and that difference in compliance (how readily a chamber accepts blood) is what sends blood across the defect."
+  },
+  "Ao": {
+   "sat": 98,
+   "p": "100/60",
+   "note": "The aorta carries a normal amount of fully oxygenated blood at normal pressure, so the child is pink and usually well. Nothing is lost to the body; the cost falls on the right heart and the lungs."
+  }
+ },
+ "features": [
+  {
+   "kind": "asd",
+   "id": "asd",
+   "type": "sinus_venosus",
+   "size": "moderate",
+   "flow": "LR",
+   "label": false,
+   "note": "A sinus venosus defect is an opening high at the back of the atria, beside the mouth of the superior vena cava, and not a hole in the septum itself. Oxygen-rich blood crosses it from left atrium to right atrium. It offers a device nothing to hold, so the repair is surgical."
+  },
+  {
+   "kind": "vessel",
+   "id": "anomalous-vein",
+   "name": "anomalous pulmonary vein",
+   "path": [
+    [
+     42,
+     146
+    ],
+    [
+     70,
+     146
+    ]
+   ],
+   "width": 9,
+   "blood": "arterial",
+   "arrows": [
+    [
+     55,
+     146,
+     0
+    ]
+   ],
+   "layer": "over",
+   "note": "Partial anomalous pulmonary venous return: the right upper pulmonary vein joins the superior vena cava and not the left atrium. Its oxygenated blood goes straight back to the lungs, a left-to-right shunt that needs no hole, so the repair must also lead this vein to the left atrium."
+  }
+ ],
+ "notes": [
+  {
+   "text": "Right upper|pulmonary|vein to|SVC",
+   "at": [
+    4,
+    222
+   ],
+   "anchor": "start"
+  }
+ ],
+ "sources": [
+  "Normal venous and arterial saturations and ventricular, pulmonary artery and aortic pressures: Fuhrman & Zimmerman's Pediatric Critical Care, 6th ed., Fig. 30.1 (kit normal set)",
+  "Right-sided saturation: mixing of equal volumes of 70% and 98% blood at Qp:Qs 2:1 gives 84%, the worked example of Nelson Textbook of Pediatrics 22e, Fig. 475.2; Qp:Qs with large defects usually 2:1 to 4:1 (Nelson 22e ch. 475.1)",
+  "Right-sided pressures usually normal in children: Nelson 22e ch. 475.1 (diagnosis)",
+  "Anomalous drainage of right pulmonary veins into the SVC with sinus venosus defects; hemodynamics as secundum ASD: Nelson 22e ch. 475.3"
+ ],
+ "article": 677
+}

@@ -1,0 +1,55 @@
+{
+ "format": 1,
+ "name": "lab-pda-device-1",
+ "based_on": "normal",
+ "title": "Patent ductus arteriosus in a child",
+ "alt": "Schematic of the heart of a term infant or child with a patent ductus arteriosus. Oxygen-rich blood passes through the duct from the aorta to the pulmonary artery, makes a second pass through the lungs and returns to the left atrium and left ventricle, which carry the extra volume. Saturations in the heart chambers and aorta are normal; the pulmonary artery, which carries a mixture, is left without a number, and no pressures are printed.",
+ "blood": {
+  "MPA": "venous",
+  "RPA": "mixed",
+  "LPA": "mixed"
+ },
+ "values": {
+  "SVC": {
+   "sat": 70,
+   "note": "The superior vena cava returns oxygen-poor blood from the head and arms. It is about 70% saturated because the tissues take roughly a quarter to a third of the oxygen out on each pass."
+  },
+  "IVC": {
+   "sat": 70,
+   "note": "The inferior vena cava returns oxygen-poor blood from the lower body to the right atrium, at about 70% saturation."
+  },
+  "RA": {
+   "sat": 70,
+   "note": "Venous blood from the body, normal. The shunt through the duct does not reach the right atrium."
+  },
+  "RV": {
+   "sat": 70,
+   "note": "The right ventricle pumps only the body's venous return. The duct joins beyond it, so it carries no extra volume unless lung pressure rises."
+  },
+  "PVs": {
+   "sat": 98,
+   "note": "Blood leaving the lungs has taken up oxygen and is about 98% saturated. The pulmonary veins return it to the left atrium."
+  },
+  "LA": {
+   "sat": 98,
+   "note": "Fully oxygenated blood from the lungs, but more of it than normal: the shunted blood returns here, so the left atrium enlarges when the duct is large."
+  },
+  "LV": {
+   "sat": 98,
+   "note": "The left ventricle pumps the body's flow plus the flow that escapes through the duct. This volume load is what causes heart failure with a large duct."
+  },
+  "Ao": {
+   "sat": 98,
+   "note": "Normal saturation. Part of this blood leaves through the duct in systole and in diastole, which lowers the diastolic pressure and makes the pulses bounding."
+  }
+ },
+ "features": [
+  {
+   "kind": "pda",
+   "id": "pda",
+   "flow": "LR",
+   "size": "moderate",
+   "note": "The ductus arteriosus, the fetal vessel between the aorta and the pulmonary artery, still open. After birth aortic pressure is the higher throughout the heartbeat, so blood runs through it from the aorta to the lungs."
+  }
+ ]
+}

@@ -1,0 +1,53 @@
+{
+ "format": 1,
+ "name": "419-arterial-switch",
+ "article": 419,
+ "title": "After the arterial switch",
+ "alt": "Schematic of transposition after the arterial switch operation, with normal saturations. Both great arteries have been cut across above their valves and sewn back on the other root, so the aorta now arises from the left ventricle and the pulmonary artery from the right. The coronary arteries have been moved, each on a button of arterial wall, to the new aortic root. The atrial opening has been closed and the duct divided. Oxygen-poor blood (70%) goes to the lungs and oxygen-rich blood (98%) to the body.",
+ "values": {
+  "SVC": {
+   "sat": 70,
+   "note": "Oxygen-poor blood returning from the head and arms. About 70% is normal, because the tissues take roughly a quarter to a third of the oxygen out on each pass."
+  },
+  "IVC": {
+   "sat": 70,
+   "note": "Oxygen-poor blood returning from the lower body, at the normal 70% or so."
+  },
+  "PA": {
+   "sat": 70,
+   "note": "After the switch the pulmonary artery arises from the right ventricle, so it carries oxygen-poor blood to the lungs as in a normal heart."
+  },
+  "PVs": {
+   "sat": 98,
+   "note": "Blood leaving the lungs is about 98% saturated. It returns to the left atrium and the left ventricle, which after the switch pumps it to the body."
+  },
+  "Ao": {
+   "sat": 98,
+   "note": "The aorta now arises from the left ventricle and carries oxygen-rich blood to the body. The two circulations are in series and the saturation is normal."
+  }
+ },
+ "features": [
+  {
+   "kind": "arterial_switch",
+   "id": "switch",
+   "note": "Arterial switch (Jatene operation): both great arteries are cut across above their valves and sewn to the other root, and the coronary arteries are moved, each on a button of wall, to the new aortic root. A kinked or narrowed coronary artery is the most serious early risk."
+  },
+  {
+   "kind": "asd",
+   "id": "asd-closed",
+   "closure": "patch",
+   "label": false,
+   "note": "The atrial opening, which the baby needed for mixing before the operation, is closed. With the circulation in series, no blood should cross between the atria."
+  },
+  {
+   "kind": "pda",
+   "id": "duct-divided",
+   "closure": "ligation",
+   "label": false,
+   "note": "The duct is tied and divided at the operation. Before the switch it helped mixing by sending aortic blood to the lungs; with the circulation in series it is no longer needed."
+  }
+ ],
+ "sources": [
+  "Normal values: Fuhrman & Zimmerman's Pediatric Critical Care, 6th ed., Fig. 30.1"
+ ]
+}

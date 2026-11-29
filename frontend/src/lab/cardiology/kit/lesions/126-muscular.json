@@ -1,0 +1,67 @@
+{
+ "format": 1,
+ "name": "126-muscular",
+ "article": 126,
+ "title": "Large muscular VSD",
+ "alt": "Schematic of a large defect in the muscular part of the ventricular septum, low in the septum and away from the valves, with typical values. The physiology is that of any large defect: equal systolic pressure of about 100 mmHg in both ventricles and both great arteries, a left-to-right shunt, and pulmonary artery saturation raised to about 85%.",
+ "blood": {
+  "RV": "mixed",
+  "PA": "mixed"
+ },
+ "values": {
+  "SVC": {
+   "sat": 70,
+   "note": "Blood returning from the upper body, about 70% saturated after the tissues have taken their oxygen. A left-to-right shunt does not change it, because the body still receives fully saturated blood."
+  },
+  "IVC": {
+   "sat": 70,
+   "note": "Blood returning from the lower body, about 70% saturated, as in a normal circulation."
+  },
+  "RA": {
+   "sat": 70,
+   "note": "The right atrium is not on the path of the shunt. It receives only the normal venous return from the body, at 70%, and stays normal in size."
+  },
+  "PVs": {
+   "sat": 98,
+   "note": "Blood returning from the lungs is fully saturated. There is about twice the normal amount of it, because blood that crossed the septum has gone round the lungs again."
+  },
+  "LA": {
+   "sat": 98,
+   "note": "All the extra blood comes back through the pulmonary veins, so the left atrium receives far more than its normal inflow. It dilates and its pressure rises, which congests the lungs and makes the baby breathe fast."
+  },
+  "RV": {
+   "p": "100 syst",
+   "note": "The right ventricle contracts at the same pressure as the left, about 100 mmHg, four times its normal pressure. Shunted blood passes almost straight across and out to the pulmonary artery, so this ventricle thickens from the pressure but does not dilate much."
+  },
+  "PA": {
+   "sat": 85,
+   "p": "100 syst",
+   "note": "Oxygen-rich blood that crossed the septum joins the 70% venous blood, raising pulmonary artery saturation to about 85%: pulmonary flow is about twice systemic flow. The artery is at systemic pressure, which in time damages the small arteries of the lungs."
+  },
+  "LV": {
+   "sat": 98,
+   "p": "100 syst",
+   "note": "The left ventricle must accept and pump the whole of the increased return from the lungs to deliver a normal flow to the body. This is a volume load, so the ventricle dilates. Its blood is fully saturated."
+  },
+  "Ao": {
+   "sat": 98,
+   "p": "100 syst",
+   "note": "Aortic saturation is normal, because all the blood reaching the body has been through the lungs. The problem is too much blood flow through the lungs, not too little oxygen."
+  }
+ },
+ "features": [
+  {
+   "kind": "vsd",
+   "id": "vsd",
+   "type": "muscular",
+   "size": "large",
+   "flow": "LR",
+   "note": "A muscular defect has muscle all the way round its edge and lies low in the septum, away from the valves and from the bundle of His (the cable that carries each heartbeat's signal to the ventricles). A large one behaves as any large defect does; its position is what makes a device suitable."
+  }
+ ],
+ "sources": [
+  "Normal values: Fuhrman & Zimmerman's Pediatric Critical Care, 6th ed., Fig. 30.1",
+  "Nelson Textbook of Pediatrics, 22nd ed. (2024), ch. 475.6: a restrictive defect leaves right ventricular pressure normal; a nonrestrictive defect equalizes right and left ventricular pressure",
+  "Saturations: worked example (Qp:Qs 2.2)"
+ ]
+}

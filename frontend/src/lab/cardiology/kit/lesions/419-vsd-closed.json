@@ -1,0 +1,50 @@
+{
+ "format": 1,
+ "name": "419-vsd-closed",
+ "article": 419,
+ "title": "Complete repair: the defect closed with a patch",
+ "alt": "Schematic of a ventricular septal defect after complete repair, with normal saturations. A patch sewn over the hole separates the two ventricles, so oxygen-poor blood (70%) goes only to the lungs and oxygen-rich blood (98%) only to the body, as in a normal heart.",
+ "values": {
+  "SVC": {
+   "sat": 70,
+   "note": "Oxygen-poor blood returning from the upper body, about 70% saturated because the tissues take roughly a quarter to a third of the oxygen out on each pass."
+  },
+  "IVC": {
+   "sat": 70,
+   "note": "Oxygen-poor blood returning from the lower body, at the normal 70% or so."
+  },
+  "RV": {
+   "sat": 70,
+   "note": "With the hole closed the right ventricle receives only venous blood, and it works at its own low pressure again."
+  },
+  "PA": {
+   "sat": 70,
+   "note": "No oxygen-rich blood joins the venous blood on its way to the lungs any more, so the step-up has gone and the pulmonary artery matches the venae cavae."
+  },
+  "PVs": {
+   "sat": 98,
+   "note": "Blood leaving the lungs is about 98% saturated. Only the normal flow now passes through the lungs, so the left heart is no longer volume-loaded."
+  },
+  "LV": {
+   "sat": 98,
+   "note": "The left ventricle receives oxygen-rich blood from the lungs and sends all of it to the aorta; none escapes through the septum."
+  },
+  "Ao": {
+   "sat": 98,
+   "note": "Oxygen-rich blood goes only to the body. The two circulations are in series with no shunt, so lung flow equals body flow."
+  }
+ },
+ "features": [
+  {
+   "kind": "vsd",
+   "id": "vsd",
+   "size": "large",
+   "closure": "patch",
+   "label": "Patch",
+   "note": "The defect is covered with a patch of the child's own pericardium (the sac round the heart) or of synthetic fabric, sewn to its edges. With the ventricles separated there is no shunt and the saturations are normal."
+  }
+ ],
+ "sources": [
+  "Normal values: Fuhrman & Zimmerman's Pediatric Critical Care, 6th ed., Fig. 30.1"
+ ]
+}

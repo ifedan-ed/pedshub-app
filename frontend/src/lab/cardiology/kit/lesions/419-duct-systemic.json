@@ -1,0 +1,63 @@
+{
+ "format": 1,
+ "name": "419-duct-systemic",
+ "article": 419,
+ "title": "Critical coarctation: the duct supplies the lower body",
+ "alt": "Schematic of a critical coarctation of the aorta in a newborn while the ductus arteriosus is open. The aorta is severely narrowed just before the duct joins it. The left ventricle supplies the head and arms with oxygen-rich blood; the lower body is supplied mainly by oxygen-poor blood passing from the pulmonary artery through the duct into the descending aorta, so saturation in the feet is lower than in the right hand. When the duct closes the lower body loses its supply.",
+ "blood": {
+  "DAo": "mixed"
+ },
+ "features": [
+  {
+   "kind": "stenosis",
+   "id": "coarctation",
+   "at": [
+    279,
+    79,
+    "h",
+    26
+   ],
+   "note": "Coarctation: a narrowing of the aorta itself, where the duct joins it. In a critical coarctation the left ventricle cannot push a full output past it, so the lower body depends on the duct."
+  },
+  {
+   "kind": "pda",
+   "id": "duct",
+   "flow": "RL",
+   "size": "large",
+   "label": "Duct",
+   "note": "Oxygen-poor blood passes from the pulmonary artery through the duct into the descending aorta, so the right ventricle supplies the lower body. When the duct constricts the passage narrows further, the lower body loses its supply and shock follows."
+  },
+  {
+   "kind": "vessel",
+   "id": "arch-beyond-duct",
+   "path": [
+    [
+     298,
+     79
+    ],
+    [
+     384,
+     79
+    ],
+    [
+     384,
+     125
+    ]
+   ],
+   "width": 26,
+   "radius": 24,
+   "blood": "mixed",
+   "arrows": [
+    [
+     330,
+     79,
+     0
+    ]
+   ],
+   "halo": false,
+   "layer": "over",
+   "name": "arch beyond the duct",
+   "note": "The aorta beyond the duct carries mainly oxygen-poor blood from the right ventricle, so the feet are bluer than the right hand, whose artery leaves the aorta before the duct joins it. This is differential cyanosis."
+  }
+ ]
+}

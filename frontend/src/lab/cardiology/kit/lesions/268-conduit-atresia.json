@@ -1,0 +1,81 @@
+{
+ "format": 1,
+ "name": "268-conduit-atresia",
+ "article": 268,
+ "extends": "268-pa-duct",
+ "drop": [
+  "duct",
+  "vsd",
+  "small-rpa",
+  "small-lpa",
+  "lpa-flow",
+  "rvh"
+ ],
+ "title": "Repair of pulmonary atresia with a conduit",
+ "alt": "Schematic of tetralogy of Fallot with pulmonary atresia after repair. A patch closes the ventricular septal defect, and a tube containing a valve, the conduit, is sewn from an opening in the front of the right ventricle to the pulmonary arteries, giving the right ventricle the outlet it never had. The duct is closed. Oxygen-poor blood now goes only to the lungs and oxygen-rich blood only to the body, so aortic saturation is normal.",
+ "blood": {
+  "Ao": "arterial",
+  "PA": "venous"
+ },
+ "values": {
+  "SVC": {
+   "sat": 70,
+   "note": "Blood returning from the upper body, about 70% as in a normal circulation. The tissues are now supplied with fully saturated blood, so the venous saturation is no longer pulled down."
+  },
+  "RA": {
+   "sat": 70,
+   "note": "The right atrium collects the venous return from the body, about 70% saturated."
+  },
+  "RV": {
+   "sat": 70,
+   "p": "",
+   "note": "After the repair the right ventricle holds venous blood only, and it pumps all of it through the conduit to the lungs."
+  },
+  "PA": {
+   "sat": "",
+   "p": ""
+  },
+  "PVs": {
+   "sat": 98,
+   "note": "Blood returning from the lungs is fully saturated, about 98%."
+  },
+  "LA": {
+   "sat": 98,
+   "note": "The left atrium receives only the blood returning from the lungs, so it is fully saturated."
+  },
+  "LV": {
+   "sat": 98,
+   "p": "100/8",
+   "note": "The left ventricle pumps fully saturated blood at 100 mmHg, and after the repair it is the only ventricle that opens into the aorta."
+  },
+  "Ao": {
+   "sat": 98,
+   "p": "100/60",
+   "note": "With the hole patched the aorta receives only left ventricular blood, so its saturation is normal, about 98%."
+  }
+ },
+ "features": [
+  {
+   "kind": "vsd",
+   "id": "vsd-patch",
+   "type": "outlet",
+   "size": "large",
+   "closure": "patch",
+   "label": "Patch",
+   "note": "A patch sewn over the ventricular septal defect from the right ventricular side. It is set at an angle so that the whole aortic valve lies on the left ventricular side, and the aorta then receives only left ventricular blood."
+  },
+  {
+   "kind": "pda",
+   "id": "duct-closed",
+   "closure": "ligation",
+   "label": false,
+   "note": "The duct is closed at the repair. The lungs now receive venous blood from the right ventricle through the conduit, so the supply from the aorta is no longer needed."
+  },
+  {
+   "kind": "sano",
+   "id": "conduit",
+   "label": "Conduit",
+   "note": "Conduit: a tube with a valve inside it, sewn from an opening made in the front wall of the right ventricle to the pulmonary arteries. It gives the right ventricle the outlet it never had. It does not grow with the child and wears out, so it will need replacing."
+  }
+ ]
+}

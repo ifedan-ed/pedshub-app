@@ -1,0 +1,80 @@
+{
+ "format": 1,
+ "name": "new-truncus-arteriosus-regurgitation",
+ "extends": "new-truncus-arteriosus-unrepaired",
+ "drop": [
+  "lungs-part",
+  "body-part"
+ ],
+ "title": "Truncus with a leaking truncal valve",
+ "alt": "Schematic of truncus arteriosus in diastole when the truncal valve leaks. The ventricles are relaxed and should be filling only from the atria. Blood in the trunk escapes in two directions: forwards into the pulmonary arteries, which are open to the trunk and offer little resistance, and backwards through the leaking truncal valve into the ventricles. Both escapes lower the diastolic pressure in the trunk and aorta, the pressure that drives blood into the coronary arteries, and the blood that falls back must be pumped again.",
+ "caption": "Diastole. Blood leaves the trunk two ways at once: forwards into the lungs and backwards through the leaking valve. Diastolic pressure in the aorta falls further, coronary flow falls with it, and the ventricles must pump the returned blood again.",
+ "values": {
+  "SVC": {
+   "sat": ""
+  },
+  "RA": {
+   "sat": ""
+  },
+  "RV": {
+   "sat": ""
+  },
+  "PVs": {
+   "sat": ""
+  },
+  "LA": {
+   "sat": ""
+  },
+  "LV": {
+   "sat": ""
+  },
+  "PA": {
+   "sat": ""
+  }
+ },
+ "features": [
+  {
+   "kind": "flow",
+   "id": "tr",
+   "of": "AAo",
+   "arrows": [
+    [
+     200,
+     222,
+     90
+    ]
+   ]
+  },
+  {
+   "kind": "note",
+   "id": "tr-note",
+   "text": "Backflow|through the|leaking valve",
+   "at": [
+    182,
+    205
+   ],
+   "anchor": "end"
+  },
+  {
+   "kind": "note",
+   "id": "runoff-note",
+   "text": "Runoff into|the lungs",
+   "at": [
+    145,
+    122
+   ],
+   "anchor": "middle"
+  },
+  {
+   "kind": "note",
+   "id": "cor-note",
+   "text": "Low diastolic|pressure: less|coronary flow",
+   "at": [
+    340,
+    32
+   ],
+   "anchor": "middle"
+  }
+ ],
+ "article": 679
+}

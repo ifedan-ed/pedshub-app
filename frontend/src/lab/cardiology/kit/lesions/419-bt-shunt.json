@@ -1,0 +1,52 @@
+{
+ "format": 1,
+ "name": "419-bt-shunt",
+ "article": 419,
+ "title": "Blalock-Taussig-Thomas shunt",
+ "alt": "Schematic of pulmonary atresia after a modified Blalock-Taussig-Thomas shunt. The ductus arteriosus has closed. A tube of synthetic graft joins the artery to the right arm (a branch of the aorta) to the right pulmonary artery, so part of the mixed blood pumped by the left ventricle passes through the tube to both lungs. Aortic saturation is typically 75 to 85%.",
+ "extends": "419-mixing",
+ "drop": [
+  "duct"
+ ],
+ "values": {
+  "SVC": {
+   "sat": ""
+  },
+  "IVC": {
+   "sat": ""
+  },
+  "RA": {
+   "sat": ""
+  },
+  "LV": {
+   "sat": ""
+  },
+  "PA": {
+   "sat": ""
+  },
+  "PVs": {
+   "sat": ""
+  },
+  "Ao": {
+   "sat": "75–85%",
+   "note": "This is still a mixing circulation. The width of the tube sets the lung flow, and the aim is the balanced state, about 75 to 85%. A child who is bluer than usual and whose shunt murmur has disappeared may have a clotted shunt, which is an emergency."
+  }
+ },
+ "features": [
+  {
+   "kind": "pda",
+   "id": "duct-closed",
+   "closure": "ligation",
+   "label": false,
+   "note": "Once the shunt is in place the duct is allowed to close or is tied. In effect the surgeon has replaced a duct that will close with an artificial one that will not."
+  },
+  {
+   "kind": "bt_shunt",
+   "id": "bt",
+   "note": "Modified Blalock-Taussig-Thomas shunt: a short synthetic tube from the innominate or subclavian artery to the pulmonary artery. Blood runs through it throughout the heartbeat, which gives a continuous murmur and lowers the diastolic pressure on which coronary flow depends."
+  }
+ ],
+ "sources": [
+  "Typical saturation after a systemic-to-pulmonary shunt: 75-85%"
+ ]
+}

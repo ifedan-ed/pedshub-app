@@ -1,0 +1,70 @@
+{
+ "format": 1,
+ "name": "555-kawashima",
+ "article": 555,
+ "title": "After the Kawashima operation",
+ "alt": "Schematic of a single-ventricle heart with left isomerism after the Kawashima operation; the saturation shown is typical. The superior vena cava, which also carries the lower body's blood because the azygos vein joins it, has been cut from the atrium and sewn to the right pulmonary artery, and the pulmonary trunk is closed. All systemic venous blood except that of the liver therefore flows to both lungs without being pumped. The hepatic veins still drain oxygen-poor blood from the liver into the atrium, where it mixes with oxygen-rich blood from the pulmonary veins, and the ventricles pump the mixture to the aorta at a saturation of about 85 to 90%.",
+ "caption": "The superior vena cava, carrying the azygos blood as well, is joined to the pulmonary artery. Only liver blood still bypasses the lungs; typical saturation shown.",
+ "blood": {
+  "RA": "mixed",
+  "LA": "mixed",
+  "RV": "mixed",
+  "LV": "mixed",
+  "Ao": "mixed",
+  "PA": "venous"
+ },
+ "labels": {
+  "PA": {
+   "hide": true
+  },
+  "RA": {
+   "name": "Atrium"
+  },
+  "LA": {
+   "name": "Atrium"
+  }
+ },
+ "values": {
+  "Ao": {
+   "sat": "85–90%",
+   "note": "Liver blood, about a quarter of the venous return, still enters the atrium and mixes with oxygen-rich blood from the lungs. The mixture is mostly oxygenated, so saturation is higher than after an ordinary Glenn, where the whole lower body still bypasses the lungs."
+  }
+ },
+ "features": [
+  {
+   "kind": "azygos_continuation",
+   "id": "azygos",
+   "note": "The inferior vena cava is interrupted: its segment between the kidneys and the liver never formed. Lower-body blood climbs the azygos vein beside the spine and joins the superior vena cava, which then carries nearly all the body's venous blood. Only the liver's veins enter the atrium from below."
+  },
+  {
+   "kind": "asd",
+   "id": "common-atrium",
+   "size": "large",
+   "flow": "both",
+   "label": false,
+   "note": "The two atria act as one chamber. Oxygen-poor blood from the hepatic veins mixes here with oxygen-rich blood from the pulmonary veins, which is why the aorta is not fully saturated after this stage."
+  },
+  {
+   "kind": "avsd",
+   "id": "common-valve",
+   "flow": "both",
+   "label": "Common valve",
+   "note": "A single common valve in place of separate tricuspid and mitral valves. Through it the mixed blood of the atrium reaches the ventricles, which work as one pump for the body."
+  },
+  {
+   "kind": "divide",
+   "id": "pa-divided",
+   "of": "MPA",
+   "note": "The pulmonary trunk is closed, so the ventricles no longer pump any blood to the lungs. Lung flow comes only from the veins joined to the pulmonary artery, driven by venous pressure without a pump."
+  },
+  {
+   "kind": "glenn",
+   "id": "kawashima",
+   "label": "Kawashima",
+   "note": "Kawashima operation: the superior vena cava is cut from the atrium and sewn to the right pulmonary artery. Because the azygos vein has already brought the lower body's blood into it, upper and lower body reach the lungs in one step. The one stream it does not carry is the liver's."
+  }
+ ],
+ "sources": [
+  "Mean SpO2 85.1 +/- 6% between Kawashima and completion: Kutty S et al., Ann Thorac Surg 2010;90:1609-13; median 89% (85-92%) early after: McElhinney DB et al., Ann Thorac Surg 2005;80:1597-603"
+ ]
+}
