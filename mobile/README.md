@@ -399,9 +399,10 @@ over-the-air update cannot add it.
 
 Source maps, so a report's stack reads as source:
 
-- EAS builds upload them (and the iPhone build's debug symbols) by
-  themselves, with `SENTRY_AUTH_TOKEN` set as an EAS environment variable
-  of the project in every environment that builds (production, preview).
+- Store builds upload them (and the iPhone build's debug symbols) by
+  themselves, with `SENTRY_AUTH_TOKEN` set: on GitHub, a secret of the
+  public copy's `release` environment; on EAS, an environment variable of
+  the project in every environment that builds (production, preview).
   Without it the build's upload step fails the build; set
   `SENTRY_DISABLE_AUTO_UPLOAD=true` instead to build without maps. The e2e
   profile (test builds in the development environment, never installed by
@@ -426,7 +427,12 @@ npm run types        # regenerate src/lib/openapi.d.ts from ./openapi.json
 
 ## Building
 
-Builds run on EAS, never on the server. Store builds and over-the-air
+Builds never run on the server. Store builds are made with fastlane on
+GitHub's runners from a public copy of the app's code alone
+(github.com/ifedan-ed/pedshub-app, made by
+`tools/public-app-mirror/public-mirror.sh --push`; [RELEASING.md](RELEASING.md),
+"Store builds on GitHub"), each recorded there so updates target it like
+an EAS build. Store builds and over-the-air
 updates are started from ops-ansible's `apps.yml`
 (`-e apps=pedshub -e kind=check|update|store`); an update runs
 `scripts/safe-update.mjs` in each build line's checkout, which publishes
