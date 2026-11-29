@@ -17,15 +17,27 @@
 # (scripts/safe-update.mjs, which runs where the app is developed) knows of
 # the builds made here: it targets them as it targets EAS's.
 #
-# Secrets (repository secrets; never in this repository):
+# Secrets: the signing material is in the Actions environment "release",
+# which only main may use (its deployment branch policy), so a run of any
+# other branch never sees a key. In it:
 #   ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8      App Store Connect API key
-#   IOS_DIST_P12_BASE64, IOS_DIST_P12_PASSWORD the distribution certificate
-#   IOS_PROFILE_BASE64                         the App Store profile
-#   ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD,
+#   IOS_DIST_P12_B64, IOS_DIST_P12_PASSWORD    the distribution certificate
+#   ANDROID_KEYSTORE_B64, ANDROID_KEYSTORE_PASSWORD,
 #   ANDROID_KEY_ALIAS, ANDROID_KEY_PASSWORD    the Play upload key
-#   PLAY_SERVICE_ACCOUNT_JSON                  Google Play's API key
+#   PLAY_JSON_KEY                              Google Play's API key
+#   MASK_WORDS                                 the signer's name, kept out of the log
 #   GOOGLE_SERVICES_JSON_BASE64                Firebase's file (Android push)
 #   SENTRY_AUTH_TOKEN                          the crash collector's source-map upload
+# Variables: ANDROID_CERT_SHA256 (the upload key's certificate, which the
+# bundle's signer must be) and RELEASE_AGE_RECIPIENT (the build server's age
+# key, to which a build that is not uploaded is sealed: a public
+# repository's artifacts are anybody's). The one repository-level secret is
+# PUBLIC_DENYLIST, the private words public-check looks for in the whole
+# history (also on every push: public-check.yml).
+#
+# The lanes the Fastfile calls and the actions below (mask, setup-fastlane,
+# public-check, seal) are github.com/ifedan-ed/app-release's, pinned to one
+# commit.
 name: Phone apps
 
 on:
@@ -82,11 +94,24 @@ jobs:
           print("matrix=" + json.dumps({"include": include}))
           PY
 
+  # The public-safety check (gitleaks and the private denylist over the
+  # whole history) before anything is built from it.
+  check:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: ifedan-ed/app-release/actions/public-check@dd4bcdffd704a13172c86bc7d3cb04f936803504
+        with:
+          denylist: ${{ secrets.PUBLIC_DENYLIST }}
+
   build:
-    needs: plan
+    needs: [plan, check]
     name: ${{ matrix.platform }}
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 120
+    environment: release
     # contents: write for the build's record (a release of this repository).
     permissions:
       contents: write
@@ -101,6 +126,11 @@ jobs:
       STORE_VERSION: ${{ inputs.version }}
       EXPO_NO_TELEMETRY: "1"
     steps:
+      # Before anything can print it: the signer's name (Xcode prints it).
+      - uses: ifedan-ed/app-release/actions/mask@dd4bcdffd704a13172c86bc7d3cb04f936803504
+        with:
+          words: ${{ secrets.MASK_WORDS }}
+
       - uses: actions/checkout@v5
 
       - uses: actions/setup-node@v5
@@ -115,47 +145,11 @@ jobs:
           distribution: temurin
           java-version: 17
 
-      - uses: ruby/setup-ruby@v1
-        with:
-          ruby-version: "3.3"
-          bundler-cache: true
-          working-directory: mobile
+      # Ruby and app-release's pinned fastlane (BUNDLE_GEMFILE is set to its
+      # Gemfile for the steps after).
+      - uses: ifedan-ed/app-release/actions/setup-fastlane@dd4bcdffd704a13172c86bc7d3cb04f936803504
 
       - run: npm ci
-
-      # Keys as files in the runner's temporary folder, readable by this
-      # user only; the runner and the folder are thrown away after the job.
-      - name: Keys
-        env:
-          PLATFORM: ${{ matrix.platform }}
-          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
-          IOS_DIST_P12_BASE64: ${{ secrets.IOS_DIST_P12_BASE64 }}
-          IOS_PROFILE_BASE64: ${{ secrets.IOS_PROFILE_BASE64 }}
-          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
-          PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
-        run: |
-          umask 077
-          keys="$RUNNER_TEMP/keys"
-          mkdir -p "$keys"
-          # iOS needs the App Store Connect key, the certificate and the
-          # profile; Android the upload key and Play's key.
-          if [ "$PLATFORM" = ios ]; then
-            printf '%s\n' "$ASC_KEY_P8" > "$keys/asc.p8"
-            printf '%s' "$IOS_DIST_P12_BASE64" | base64 --decode > "$keys/dist.p12"
-            printf '%s' "$IOS_PROFILE_BASE64" | base64 --decode > "$keys/appstore.mobileprovision"
-            {
-              echo "ASC_KEY_PATH=$keys/asc.p8"
-              echo "IOS_P12_PATH=$keys/dist.p12"
-              echo "IOS_PROFILE_PATH=$keys/appstore.mobileprovision"
-            } >> "$GITHUB_ENV"
-          else
-            printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$keys/upload.jks"
-            printf '%s' "$PLAY_SERVICE_ACCOUNT_JSON" > "$keys/play.json"
-            {
-              echo "ANDROID_KEYSTORE_PATH=$keys/upload.jks"
-              echo "PLAY_JSON_KEY_PATH=$keys/play.json"
-            } >> "$GITHUB_ENV"
-          fi
 
       # Firebase's google-services.json (Android push), where EAS Build puts
       # a file variable (eas-environment-secrets/). The Android runtime
@@ -170,6 +164,7 @@ jobs:
           mkdir -p "$RUNNER_TEMP/eas-environment-secrets"
           printf '%s' "$GOOGLE_SERVICES_BASE64" | base64 --decode > "$RUNNER_TEMP/eas-environment-secrets/google-services.json"
           echo "GOOGLE_SERVICES_JSON=$RUNNER_TEMP/eas-environment-secrets/google-services.json" >> "$GITHUB_ENV"
+
       # The runtime version, computed before prebuild makes the native
       # folder (which would otherwise count), and handed to expo-updates'
       # build step the way EAS Build hands it. The whole fingerprint is kept
@@ -190,10 +185,15 @@ jobs:
         env:
           ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
           ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
-          IOS_P12_PASSWORD: ${{ secrets.IOS_DIST_P12_PASSWORD }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          IOS_DIST_P12_B64: ${{ secrets.IOS_DIST_P12_B64 }}
+          IOS_DIST_P12_PASSWORD: ${{ secrets.IOS_DIST_P12_PASSWORD }}
+          ANDROID_KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
           ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          ANDROID_CERT_SHA256: ${{ vars.ANDROID_CERT_SHA256 }}
+          PLAY_JSON_KEY: ${{ secrets.PLAY_JSON_KEY }}
           PLAY_TRACK: ${{ inputs.android_track }}
           PLAY_RELEASE_STATUS: ${{ inputs.android_release_status }}
           SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
@@ -250,10 +250,12 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
 
       # A build that was not uploaded is kept for three days, to install by
-      # hand; an uploaded one is in the store already.
+      # hand, sealed to the build server's key (its signature names the
+      # signer); an uploaded one is in the store already.
       - if: ${{ !inputs.upload }}
-        uses: actions/upload-artifact@v4
+        uses: ifedan-ed/app-release/actions/seal@dd4bcdffd704a13172c86bc7d3cb04f936803504
         with:
+          path: mobile/build
           name: ${{ matrix.platform }}
-          path: mobile/build/
-          retention-days: 3
+          recipient: ${{ vars.RELEASE_AGE_RECIPIENT }}
+          retention-days: "3"

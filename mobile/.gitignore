@@ -40,9 +40,7 @@ yarn-error.*
 /ios
 /android
 
-# fastlane (fastlane/Fastfile): bundler's gems on a build machine, the built
-# .ipa/.aab, and fastlane's own reports.
-vendor/bundle/
+# fastlane (fastlane/Fastfile): the built .ipa/.aab and fastlane's own reports.
 build/
 fastlane/report.xml
 fastlane/README.md
