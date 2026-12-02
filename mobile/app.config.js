@@ -22,10 +22,32 @@
 // scripts/safe-update.mjs requires it for Android, and `eas build -p
 // android` started from this server needs it too (EAS compares the
 // runtime it computes with the one computed here and stops on a mismatch).
+//
+// Over-the-air updates come from PedsHub's own API (pedshub-go's
+// internal/appupdates, since 2026-12-01; the owner: "Please move all app
+// processes off expo"), signed with PedsHub's key: the app refuses an update
+// whose signature does not check against certs/certificate.pem (RELEASING.md,
+// "Over-the-air updates"). EXPO_UPDATES_LINE=1 gives back the config the
+// builds before were made with (Expo's server, app.json's updates, no
+// certificate), and with it their fingerprint: only for publishing to those
+// builds through `eas update` (scripts/safe-update.mjs) until they are
+// replaced. Never set for a build.
+// The store version of the last builds that ask Expo (1.3.0, App Store build
+// 11 and Google Play's): every build from 1.3.1 on asks PedsHub.
+const EXPO_LINE_VERSION = "1.3.0";
+const OWN_UPDATES = {
+  url: "https://pedshub.com/api/v1/app-updates/manifest",
+  codeSigningCertificate: "./certs/certificate.pem",
+  codeSigningMetadata: { keyid: "main", alg: "rsa-v1_5-sha256" },
+};
+
 module.exports = ({ config }) => {
   const file = process.env.GOOGLE_SERVICES_JSON;
   if (process.env.EAS_BUILD_PLATFORM === "android" && !file) {
     throw new Error("GOOGLE_SERVICES_JSON is not set: add the EAS file variable (google-services.json) for this build's environment.");
   }
-  return file ? { ...config, android: { ...config.android, googleServicesFile: file } } : config;
+  const withFile = file ? { ...config, android: { ...config.android, googleServicesFile: file } } : config;
+  // The old builds' config whole: Expo's server and their store version (the
+  // version counts in the fingerprint), so their runtime is what they run.
+  return process.env.EXPO_UPDATES_LINE === "1" ? { ...withFile, version: EXPO_LINE_VERSION } : { ...withFile, updates: OWN_UPDATES };
 };
