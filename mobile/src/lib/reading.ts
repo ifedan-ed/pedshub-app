@@ -11,14 +11,64 @@
 // - offersCopy: whether a text is long enough for its own Copy button. A
 //   short one is selected whole with one long press; the button is for the
 //   text that runs over several paragraphs, which no one selection crosses.
+// - blockTextStyle: the text style a selectable block (components/Markdown's
+//   textgroup) is drawn with, so every run in it has a font size.
+import textStyleProps from "@ronradtke/react-native-markdown-display/dist/lib/view/data/textStyleProps";
+
 import { linkify } from "./crossRefs";
 import { markdownParser } from "./markdownParser";
 
-/** Where a ReadingText draws: a selectable block's text view (the iPhone), a run inside one, or React Native's own Text. */
-export function readingRole(os: string, insideBlock: boolean, selectable: boolean | undefined): "block" | "run" | "plain" {
-  if (os !== "ios") return "plain";
+/** Where a ReadingText draws: a selectable block's text view (the iPhone), a
+ * run inside one, or React Native's own Text. With a screen reader on
+ * (`screenReader`) never a text view, which has no accessibility of its own:
+ * React Native's Text gives VoiceOver its links. */
+export function readingRole(os: string, insideBlock: boolean, selectable: boolean | undefined, screenReader = false): "block" | "run" | "plain" {
+  if (os !== "ios" || screenReader) return "plain";
   if (insideBlock) return "run";
   return selectable === true ? "block" : "plain";
+}
+
+type Style = Record<string, unknown>;
+type StyleIn = Style | null | undefined | false | StyleIn[];
+
+/** A style as one object (React Native's StyleSheet.flatten, for the plain objects Markdown's styles are). */
+function flatten(style: StyleIn): Style {
+  if (!style) return {};
+  if (Array.isArray(style)) return Object.assign({}, ...style.map(flatten));
+  return style;
+}
+
+/**
+ * The text style of a block of words (a paragraph's, a heading's, a list
+ * item's), from the parts it sits in: the body's size, line height and
+ * colour, a heading's own size and weight, and so on, nearest last. It is
+ * what the markdown library hands each run of text with no children
+ * (`inherited`), worked out the same way, for the block itself.
+ *
+ * Why the block needs it: on the iPhone each run of a selectable block is a
+ * piece of one text view (@bsky.app/react-native-uitextview), which takes
+ * its style from the block and the runs around it, never from the page's
+ * defaults. A run the library draws without `inherited` (a line break inside
+ * a paragraph, a named highlight's icon) found the block's empty style and
+ * reached the phone with font size 0: invisible, or a line run together.
+ * React Native's Text (Android, the browser) inherits from its block too, so
+ * there such a run took the default 14 pt in the default ink.
+ */
+export function blockTextStyle(parents: readonly { type: string }[] | undefined, styles: Record<string, StyleIn>): Style {
+  const out: Style = {};
+  const list = parents || [];
+  // From the outermost part (the body) in, so the nearest one wins.
+  for (let i = list.length - 1; i >= 0; i -= 1) {
+    const type = list[i].type;
+    let own = flatten(styles[type]);
+    // A list item's words take its list's content style too, as the library's runs do.
+    if (type === "list_item") {
+      const outer = list[i + 1]?.type;
+      own = { ...own, ...flatten(outer === "bullet_list" ? styles.bullet_list_content : outer === "ordered_list" ? styles.ordered_list_content : null) };
+    }
+    for (const prop of textStyleProps) if (own[prop] !== undefined) out[prop] = own[prop];
+  }
+  return out;
 }
 
 /** A text this long (in characters) or longer gets a Copy button: about three sentences. */
@@ -80,11 +130,19 @@ export function plainText(markdown: string | null | undefined): string {
         if (row) { row.push(words.replace(/\s*\n\s*/g, " ")); break; }
         if (!words && !marker) break;
         // An item's first paragraph takes its marker; a list's items sit one a line, in one block.
-        const line = marker + words;
-        if (marker && inList) blocks[blocks.length - 1] += `\n${line}`;
-        else blocks.push(line);
-        if (marker) inList = true;
-        marker = "";
+        if (marker) {
+          const line = marker + words;
+          if (inList) blocks[blocks.length - 1] += `\n${line}`;
+          else blocks.push(line);
+          inList = true;
+          marker = "";
+          break;
+        }
+        // A paragraph of its own: a later paragraph of a list's item (a loose
+        // list) is indented under its item's words, and the next item starts
+        // a block of its own after it, rather than running on into it.
+        blocks.push("  ".repeat(lists.length) + words);
+        if (lists.length) inList = false;
         break;
       }
       default: break;

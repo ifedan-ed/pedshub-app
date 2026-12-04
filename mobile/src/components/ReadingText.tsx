@@ -29,11 +29,20 @@
 //   a long answer or explanation is the Copy button's (components/CopyText).
 // - Labels, buttons and list rows never use `selectable`: a long press there
 //   is a press, and a text view would take the touch from its button.
+//
+// With a screen reader on (VoiceOver), a block is React Native's Text after
+// all (lib/screenReader): the text view has no accessibility of its own, so
+// its links and citation marks would be read as plain words. Text gives
+// VoiceOver its links, and the citation mark its chip with "Source n".
 import { UITextView } from "@bsky.app/react-native-uitextview";
 import { createContext, useContext } from "react";
 import { Platform, Text as RNText, type TextProps } from "react-native";
 
 import { readingRole } from "@/lib/reading";
+import { prime, useScreenReader } from "@/lib/screenReader";
+
+// Asked at the app's start, so the phone's answer is in before any text is drawn.
+prime();
 
 /** True inside a selectable block's text view on the iPhone, where a view in the line can't be tapped. */
 const InBlock = createContext(false);
@@ -46,12 +55,22 @@ export function useInReadingBlock(): boolean {
 /** React Native's Text, with real partial selection on the iPhone when `selectable`. */
 export function ReadingText(props: TextProps) {
   const inside = useContext(InBlock);
-  const role = readingRole(Platform.OS, inside, props.selectable);
+  const role = readingRole(Platform.OS, inside, props.selectable, false);
   // Android and the browser: React Native's Text selects on its own. A run
   // there inherits `selectable` from its block, as nested Text always has.
   if (role === "plain") return <RNText {...props} />;
   // A run of a block: one styled stretch of the block's text view.
   if (role === "run") return <UITextView {...props} />;
+  return <ReadingBlock {...props} />;
+}
+
+/** A selectable block on the iPhone: its text view, or React Native's Text
+ * while a screen reader is on. Its own component, so only blocks (not each
+ * of their runs) listen for the screen reader. */
+function ReadingBlock(props: TextProps) {
+  const reader = useScreenReader();
+  // Its runs then find no block around them and are Text runs too.
+  if (readingRole(Platform.OS, false, props.selectable, reader) === "plain") return <RNText {...props} />;
   return (
     <InBlock.Provider value>
       <UITextView uiTextView {...props} />

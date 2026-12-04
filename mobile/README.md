@@ -121,7 +121,9 @@ it reaches phones with the next native build, not over the air.
   rate). A long explanation or AI answer (280 characters or more) has a
   quiet Copy icon for all its words: no pictures or Markdown marks, a
   table's rows as lines, an answer's citations as [n] with its sources
-  listed under it.
+  listed under it. With VoiceOver on, reading text is drawn as plain React
+  Native text, so its links and an answer's citations ("Source n") are read and
+  opened as links, and a named highlight is read by its name.
 - **More**: search (articles, flashcards, pictures), where you're signed in, sign out.
 
 ## Staying up to date, and working offline
@@ -303,11 +305,19 @@ npm run e2e          # the native app on an Android emulator in EAS, against the
   deck tree, highlights and cross-references, card grading, exam dates, presets,
   steps, due wording) run beside the website's code in `../frontend/src` on the
   same inputs and must give the same answers.
-- **Reading** (`tests/reading.test.cjs`): where a selectable paragraph is a
-  text view and where React Native's Text, the words Copy takes, when Copy is
-  offered, and that every run inside a selectable paragraph is drawn as one.
-  In the web build, `../e2e/app/text-selection.spec.js` drags a selection in
-  an article, an explanation and an AI answer and checks what Copy copied.
+- **Reading** (`tests/reading.test.cjs`, `tests/reading-render.test.cjs`):
+  where a selectable paragraph is a text view and where React Native's Text,
+  the words Copy takes, when Copy is offered, and that every run inside a
+  selectable paragraph is drawn as one. The second draws articles and AI
+  answers under Node (`tests/rn-render.cjs`: the real Markdown, ReadingText
+  and text view code, React Native stood in for) and checks what reaches
+  the iPhone's text view: every run with a font size and colour, nothing
+  but runs inside it, a citation tappable across its chip, and with
+  VoiceOver on, links and citations as links. In the web build,
+  `../e2e/app/text-selection.spec.js` drags a selection in an article, an
+  explanation and an AI answer, opens a cross-reference from a selectable
+  paragraph and checks what Copy copied; it does not reach the iPhone's
+  text view, which only a store build draws.
 - **Widgets** (`tests/widgets-*.test.cjs`): each article widget's maths and data
   (`src/components/widgets/*Math.ts`, and `src/shared/widgets`, the one copy the
   website runs too), held to what the website's own widgets computed before they

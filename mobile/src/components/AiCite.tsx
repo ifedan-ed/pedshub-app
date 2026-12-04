@@ -6,8 +6,14 @@
 //
 // Inside a selectable paragraph on the iPhone (components/ReadingText) a
 // view in the line can't be tapped (the text view lies over it), so there
-// the mark is a run of the line's own text instead: its number between
-// no-break spaces on the same tint, tappable as a link is.
+// the mark is a run of the line's own text instead, tappable as a link is.
+// A run answers only on its own characters (across the line's height), so
+// it is made as wide as the chip with its margins: the number between
+// figure spaces (each a digit wide, as the chip's padding) on the tint, and
+// a narrow space either side of that, untinted but tappable (the chip's
+// margin and hit slop). All of them are no-break spaces: a line never
+// breaks inside the mark. With a screen reader on there is no text view,
+// and the mark is the chip, read as "Source n".
 import { Platform, Pressable, StyleSheet, Text } from "react-native";
 
 import { alpha, makeStyles } from "@/lib/theme";
@@ -22,9 +28,10 @@ export function CiteChip({ n, size, onPress }: { n: number; size: number; onPres
   const font = Math.round(size * 0.78 * 2) / 2;
   if (inBlock) {
     return (
-      <ReadingText onPress={() => onPress(n)} accessibilityRole="link" accessibilityLabel={`Source ${n}`} testID={`ai-cite-${n}`}
-        style={[st.run, { fontSize: font }]}>
-        {`\u00a0${n}\u00a0`}
+      <ReadingText onPress={() => onPress(n)} testID={`ai-cite-${n}`} style={[st.runPad, { fontSize: size }]}>
+        {"\u202f"}
+        <ReadingText style={[st.run, { fontSize: font }]}>{`\u2007${n}\u2007`}</ReadingText>
+        {"\u202f"}
       </ReadingText>
     );
   }
@@ -47,6 +54,8 @@ const useStyles = makeStyles((colors) => StyleSheet.create({
   chip: { marginHorizontal: 1, paddingHorizontal: 5, borderRadius: 5, backgroundColor: alpha(colors.primary, 0.1) },
   pressed: { backgroundColor: alpha(colors.primary, 0.22) },
   text: { color: colors.primary, fontWeight: "700" },
-  // The chip as a run of text: the same tint and ink, without a box's padding or corners.
+  // The chip as a run of text: the same tint and ink, without a box's corners.
   run: { color: colors.primary, fontWeight: "700", backgroundColor: alpha(colors.primary, 0.14) },
+  // The untinted, tappable space either side of it.
+  runPad: { backgroundColor: "transparent" },
 }));
