@@ -19,6 +19,10 @@
 // parts of the markdown (lib/streamMarkdown), figures and pictures as each is
 // ready; the answer as kept then takes its place. The screen follows the end
 // of the answer unless the person has scrolled up.
+// An answer's words (and the question asked) are selectable a paragraph at
+// a time (components/ReadingText); a long answer, once written, has a quiet
+// Copy of all its words, its citations as [n] and its sources listed under
+// them (components/CopyText).
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View, type NativeScrollEvent, type NativeSyntheticEvent } from "react-native";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -32,7 +36,9 @@ import { CITE_SCHEME } from "@/components/AiCite";
 import { PaperCard, PaperSource, type Paper } from "@/components/AiPaper";
 import { Icon } from "@/components/Icon";
 import { KeyboardRoom, useFieldInView } from "@/components/KeyboardRoom";
+import { CopyText } from "@/components/CopyText";
 import { Markdown } from "@/components/Markdown";
+import { ReadingText } from "@/components/ReadingText";
 import { ScreenHead } from "@/components/ScreenHead";
 import { Sheet } from "@/components/Sheet";
 import { Button, ErrorBox, Loading, tap } from "@/components/ui";
@@ -47,6 +53,7 @@ import { citedSoFar, liveBlocks } from "@/lib/streamMarkdown";
 import { useSteadyText } from "@/lib/steadyText";
 import { FadeIn } from "@/components/FadeIn";
 import { stripPictureMarkers, tailRoom } from "@/lib/aiReading";
+import { offersCopy, plainText } from "@/lib/reading";
 import { gutter, makeStyles, useColors } from "@/lib/theme";
 
 // A PubMed source carries its paper (reference, passage, link); the rest are the library's own.
@@ -350,7 +357,7 @@ export default function AiMode() {
           ) : m.role === "user" ? (
             <View key={m.id} style={st.mine}
               onLayout={i === lastAsked ? (e) => setQuestionY(Math.round(threadBox.current + e.nativeEvent.layout.y)) : undefined}>
-              <Text style={st.mineText}>{m.content}</Text>
+              <ReadingText selectable style={st.mineText}>{m.content}</ReadingText>
             </View>
           ) : !String(m.content || "").trim() ? (
             <View key={m._key || m.id} style={st.answer}>
@@ -392,6 +399,17 @@ export default function AiMode() {
         onDeleted={(id) => { if (threadId === id) startThread(); }} onError={setError} />
     </SafeAreaView>
   );
+}
+
+/** An answer's words as Copy takes them: its text with each citation as [n]
+ * (pictures' markers left out), then its sources by number, a paper by its
+ * reference, as the Sources list under it reads. */
+function answerWords(content: string, index: Map<string, number>, sources: Citation[]): string {
+  const body = plainText(stripPictureMarkers(content)
+    .replace(CITATION, (_all, kind, ref) => { const n = index.get(`[[${kind}:${ref}]]`); return n ? ` [${n}]` : ""; }));
+  if (!sources.length) return body;
+  const listed = sources.map((c, i) => `${i + 1}. ${c.kind === "pubmed" && c.paper ? c.paper.reference : c.title}`);
+  return `${body}\n\nSources\n${listed.join("\n")}`;
 }
 
 /** A source opened from the Sources list or its mark in the text: an article at its section, a card in the cards. */
@@ -490,6 +508,9 @@ function Answer({ m, chosen, locked, onChoose, practising, built, onPractise, on
           ) : <Button small icon="play" label={practising ? "Building a session…" : "Practise this"} busy={practising} onPress={onPractise} style={{ alignSelf: "flex-start", marginTop: 4 }} />}
         </View>
       ) : null}
+      {!live && offersCopy(m.content) ? (
+        <CopyText words={() => answerWords(m.content || "", index, sources)} label="Copy answer" style={st.copy} testID="ai-copy" />
+      ) : null}
       <Sheet open={!!paperShown} title={paperShown ? `Source ${paperShown.n}` : ""} onClose={() => setPaperShown(null)}>
         {paperShown ? <View style={{ padding: 16 }}><PaperCard paper={paperShown.paper} /></View> : null}
       </Sheet>
@@ -548,6 +569,8 @@ const useStyles = makeStyles((colors) => StyleSheet.create({
   sourceTitle: { flex: 1, color: colors.primary, fontSize: 14.5, fontWeight: "600", lineHeight: 20 },
   built: { gap: 8, padding: 12, borderRadius: 12, backgroundColor: colors.correctBg, marginTop: 6 },
   builtTitle: { color: colors.correctFg, fontWeight: "800", fontSize: 15 },
+  // Under the answer's last line, its icon on the words' left edge.
+  copy: { marginTop: 4, marginLeft: -8, marginBottom: -8 },
   composer: { flexDirection: "row", alignItems: "flex-end", gap: 10, padding: 12, backgroundColor: colors.card, borderTopWidth: 1, borderTopColor: colors.border },
   input: { flex: 1, minHeight: 44, maxHeight: 140, borderRadius: 12, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.bg, paddingHorizontal: 12, paddingVertical: 10, fontSize: 15.5, color: colors.text },
 }));

@@ -3,12 +3,14 @@
 // PMID as the link to PubMed, in the phone's browser. A paper cannot be read
 // inside the app the way an article is, so there is nothing to open here;
 // a tap (or a long press) shows what the answer took from it instead: the
-// passage of the abstract Dr Ike was given and the paper's short reference.
+// passage of the abstract Dr Ike was given and the paper's short reference,
+// the passage selectable (components/ReadingText).
 import { useState } from "react";
 import { Linking, Pressable, StyleSheet, Text, View, type StyleProp, type ViewStyle } from "react-native";
 
 import { tap } from "@/components/ui";
 import { makeStyles } from "@/lib/theme";
+import { ReadingText } from "./ReadingText";
 
 export type Paper = { pmid: string; short: string; reference: string; excerpt: string; url: string };
 
@@ -43,7 +45,7 @@ export function PaperCard({ paper, style }: { paper: Paper; style?: StyleProp<Vi
   return (
     <View style={[st.card, style]} testID="ai-paper-card">
       <Text style={st.short}>{paper.short}</Text>
-      {paper.excerpt ? <Text style={st.excerpt}>{paper.excerpt}</Text> : null}
+      {paper.excerpt ? <ReadingText selectable style={st.excerpt}>{paper.excerpt}</ReadingText> : null}
       <Pressable onPress={() => openPubMed(paper.url)} style={st.open} accessibilityRole="link">
         <Text style={st.openText}>PubMed ↗</Text>
       </Pressable>

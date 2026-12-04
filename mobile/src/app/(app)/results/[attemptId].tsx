@@ -14,11 +14,14 @@ import { SafeAreaView } from "react-native-safe-area-context";
 
 import { AuthImage } from "@/components/Figure";
 import { Icon } from "@/components/Icon";
+import { CopyText } from "@/components/CopyText";
 import { Markdown } from "@/components/Markdown";
+import { ReadingText } from "@/components/ReadingText";
 import { QuestionFeedback } from "@/components/SessionTools";
 import { Sheet } from "@/components/Sheet";
 import { Button, ErrorBox, Loading, tap } from "@/components/ui";
 import { api } from "@/lib/api";
+import { explanationWords, offersCopy } from "@/lib/reading";
 import { gutter, makeStyles, useColors } from "@/lib/theme";
 import type { AttemptAnswer, AttemptDetail } from "@/lib/types";
 
@@ -137,7 +140,7 @@ export default function Review() {
                       <Text style={st.statPct}>{stats[i].percentage}%</Text>
                     </View>
                   ) : null}
-                  {a.option_explanations?.[opt] ? <Text style={st.optionWhy}>{a.option_explanations[opt]}</Text> : null}
+                  {a.option_explanations?.[opt] ? <ReadingText selectable style={st.optionWhy}>{a.option_explanations[opt]}</ReadingText> : null}
                 </View>
               </View>
             );
@@ -151,14 +154,20 @@ export default function Review() {
         ) : null}
         {a.explanation || a.explanation_image_path ? (
           <View style={st.expl}>
-            <Text style={st.explTitle}>{state === "skip" ? "Answer" : state === "right" ? "Correct" : `The answer is ${a.correct_answer}`}</Text>
+            {/* The title, and for a long explanation a quiet Copy of its words (components/CopyText). */}
+            <View style={st.explHead}>
+              <Text style={st.explTitle}>{state === "skip" ? "Answer" : state === "right" ? "Correct" : `The answer is ${a.correct_answer}`}</Text>
+              {offersCopy(a.explanation) ? (
+                <CopyText words={() => explanationWords(a.explanation, a.key_points)} label="Copy explanation" style={st.explCopy} testID="copy-explanation" />
+              ) : null}
+            </View>
             {a.explanation ? <Markdown size={15.5} attemptId={d.id}>{a.explanation}</Markdown> : null}
             {a.explanation_image_path ? <AuthImage path={a.explanation_image_path} attemptId={d.id}
               aspect={a.explanation_image_width && a.explanation_image_height ? a.explanation_image_width / a.explanation_image_height : undefined} /> : null}
             {a.key_points?.length ? (
               <View style={{ marginTop: 6 }}>
                 <Text style={st.keyTitle}>Key points</Text>
-                {a.key_points.map((k, i) => <Text key={i} style={st.key}>• {k.text}</Text>)}
+                {a.key_points.map((k, i) => <ReadingText key={i} selectable style={st.key}>• {k.text}</ReadingText>)}
               </View>
             ) : null}
           </View>
@@ -246,7 +255,10 @@ const useStyles = makeStyles((colors) => StyleSheet.create({
   tip: { flexDirection: "row", gap: 10, marginTop: 10, padding: 12, borderRadius: 12, borderWidth: 1, backgroundColor: colors.explBg, borderColor: colors.explBd },
   tipMark: { fontSize: 18, color: colors.muted },
   expl: { marginTop: 16, padding: 14, borderRadius: 12, backgroundColor: colors.explBg, borderLeftWidth: 4, borderLeftColor: colors.explBd },
-  explTitle: { color: colors.text, fontSize: 16.5, fontWeight: "800", marginBottom: 8 },
+  explHead: { flexDirection: "row", alignItems: "flex-start", gap: 8, marginBottom: 8 },
+  explTitle: { flex: 1, color: colors.text, fontSize: 16.5, fontWeight: "800" },
+  // Level with the title's first line, its edge on the box's padding.
+  explCopy: { marginTop: -8, marginRight: -8 },
   keyTitle: { color: colors.text, fontWeight: "800", marginBottom: 4 },
   key: { color: colors.text, fontSize: 15, lineHeight: 21, marginBottom: 3 },
   foot: { flexDirection: "row", gap: 10, padding: 12, backgroundColor: colors.card, borderTopWidth: 1, borderTopColor: colors.border },

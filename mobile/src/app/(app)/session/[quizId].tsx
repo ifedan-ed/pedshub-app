@@ -17,7 +17,9 @@ import { SafeAreaView } from "react-native-safe-area-context";
 
 import { Icon } from "@/components/Icon";
 import { AuthImage } from "@/components/Figure";
+import { CopyText } from "@/components/CopyText";
 import { Markdown } from "@/components/Markdown";
+import { ReadingText } from "@/components/ReadingText";
 import { Calculator, LabValues, QuestionFeedback } from "@/components/SessionTools";
 import { Sheet, SheetAction, useAfterClose } from "@/components/Sheet";
 import { Button, ErrorBox, Loading, tap, useToast } from "@/components/ui";
@@ -29,6 +31,7 @@ import { isOnline, useOnline } from "@/lib/net";
 import { askOnceAfterFinish } from "@/lib/push";
 import { enqueue, flush, pending, send } from "@/lib/outbox";
 import { demoSnapshot, STORE_DEMO } from "@/lib/storeDemo";
+import { explanationWords, offersCopy } from "@/lib/reading";
 import { gutter, makeStyles, shadow, useColors } from "@/lib/theme";
 import type { Progress, QuizDetail } from "@/lib/types";
 
@@ -575,7 +578,7 @@ function Player({ id, start }: { id: number; start: Snapshot }) {
                         <Text style={st.statPct}>{stats[i].percentage}%</Text>
                       </View>
                     ) : null}
-                    {shown && q.option_explanations?.[opt] ? <Text style={st.optionWhy}>{q.option_explanations[opt]}</Text> : null}
+                    {shown && q.option_explanations?.[opt] ? <ReadingText selectable style={st.optionWhy}>{q.option_explanations[opt]}</ReadingText> : null}
                   </View>
                 </Pressable>
                 {!marked ? (
@@ -596,13 +599,19 @@ function Player({ id, start }: { id: number; start: Snapshot }) {
         ) : null}
         {shown && (q.explanation || q.explanation_image_path) ? (
           <View style={st.expl}>
-            <Text style={st.explTitle}>{mine == null || mine === "" ? "Answer" : mine === q.correct_answer ? "Correct" : `The answer is ${q.correct_answer}`}</Text>
+            {/* The title, and for a long explanation a quiet Copy of its words (components/CopyText). */}
+            <View style={st.explHead}>
+              <Text style={st.explTitle}>{mine == null || mine === "" ? "Answer" : mine === q.correct_answer ? "Correct" : `The answer is ${q.correct_answer}`}</Text>
+              {offersCopy(q.explanation) ? (
+                <CopyText words={() => explanationWords(q.explanation, q.key_points)} label="Copy explanation" style={st.explCopy} testID="copy-explanation" />
+              ) : null}
+            </View>
             {q.explanation ? <Markdown size={15.5} attemptId={attemptId}>{q.explanation}</Markdown> : null}
             {q.explanation_image_path ? <AuthImage path={q.explanation_image_path} attemptId={attemptId} /> : null}
             {q.key_points?.length ? (
               <View style={{ marginTop: 6 }}>
                 <Text style={st.keyTitle}>Key points</Text>
-                {q.key_points.map((k, i) => <Text key={i} style={st.key}>• {k.text}</Text>)}
+                {q.key_points.map((k, i) => <ReadingText key={i} selectable style={st.key}>• {k.text}</ReadingText>)}
               </View>
             ) : null}
           </View>
@@ -756,7 +765,10 @@ const useStyles = makeStyles((colors) => StyleSheet.create({
   cover: { flex: 1, backgroundColor: colors.bg, alignItems: "center", justifyContent: "center", padding: 28, gap: 18 },
   coverTitle: { color: colors.text, fontSize: 24, fontWeight: "800" },
   expl: { marginTop: 16, padding: 14, borderRadius: 12, backgroundColor: colors.explBg, borderLeftWidth: 4, borderLeftColor: colors.explBd },
-  explTitle: { color: colors.text, fontSize: 16.5, fontWeight: "800", marginBottom: 8 },
+  explHead: { flexDirection: "row", alignItems: "flex-start", gap: 8, marginBottom: 8 },
+  explTitle: { flex: 1, color: colors.text, fontSize: 16.5, fontWeight: "800" },
+  // Level with the title's first line, its edge on the box's padding.
+  explCopy: { marginTop: -8, marginRight: -8 },
   keyTitle: { color: colors.text, fontWeight: "800", marginBottom: 4 },
   key: { color: colors.text, fontSize: 15, lineHeight: 21, marginBottom: 3 },
   done: { marginTop: 20, padding: 18, borderRadius: 14, backgroundColor: colors.card, alignItems: "center", ...shadow(colors) },

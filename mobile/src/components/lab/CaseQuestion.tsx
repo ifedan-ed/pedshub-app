@@ -2,10 +2,12 @@
 // look (the study screens' correct and wrong colours): a tap answers it, the
 // correct choice and a wrong one chosen are marked, and the reasoning opens
 // under the choices. An answer stands once given. The marking is the
-// website's (cases.ts markOf).
+// website's (cases.ts markOf). The stem and the reasoning are selectable
+// (components/ReadingText); the choices are buttons, and are not.
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import { markOf, type CaseQuestion as Q } from "@lab/cardiology/cases";
 
+import { ReadingText } from "@/components/ReadingText";
 import { tap } from "@/components/ui";
 import { makeStyles, useColors } from "@/lib/theme";
 
@@ -17,7 +19,7 @@ export function CaseQuestion({ q, n, chosen, onChoose }: { q: Q; n: number; chos
   const answered = chosen !== undefined;
   return (
     <View style={st.card}>
-      <Text style={st.stem}>{n}. {q.stem}</Text>
+      <ReadingText selectable style={st.stem}>{n}. {q.stem}</ReadingText>
       <View style={{ gap: 8 }} accessibilityLabel={`Question ${n}`} testID={`case-q-${n}`}>
         {q.choices.map((choice, i) => {
           const mark = markOf(q, chosen, i);
@@ -33,7 +35,7 @@ export function CaseQuestion({ q, n, chosen, onChoose }: { q: Q; n: number; chos
           );
         })}
       </View>
-      {answered ? <View style={st.expl} accessibilityLiveRegion="polite"><Text style={st.explText}>{q.explanation}</Text></View> : null}
+      {answered ? <View style={st.expl} accessibilityLiveRegion="polite"><ReadingText selectable style={st.explText}>{q.explanation}</ReadingText></View> : null}
     </View>
   );
 }

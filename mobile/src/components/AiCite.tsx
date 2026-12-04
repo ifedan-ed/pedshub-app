@@ -1,18 +1,33 @@
 // A citation mark in an AI Mode answer: the source's number, small, in a
 // tinted rounded chip within the line, as the website draws its .ai-cite
 // (frontend/src/pages/AiModePage.css), and tappable. It is an inline view
-// in the paragraph's text, as the markdown library's own links are, so a
-// long sentence still wraps around it as text does.
+// in the paragraph's text, so a long sentence still wraps around it as
+// text does.
+//
+// Inside a selectable paragraph on the iPhone (components/ReadingText) a
+// view in the line can't be tapped (the text view lies over it), so there
+// the mark is a run of the line's own text instead: its number between
+// no-break spaces on the same tint, tappable as a link is.
 import { Platform, Pressable, StyleSheet, Text } from "react-native";
 
 import { alpha, makeStyles } from "@/lib/theme";
+import { ReadingText, useInReadingBlock } from "./ReadingText";
 
 /** The link address an answer's markers become (ai.tsx), read back by Markdown's `cite`. */
 export const CITE_SCHEME = "pedshub-cite:";
 
 export function CiteChip({ n, size, onPress }: { n: number; size: number; onPress: (n: number) => void }) {
   const st = useStyles();
+  const inBlock = useInReadingBlock();
   const font = Math.round(size * 0.78 * 2) / 2;
+  if (inBlock) {
+    return (
+      <ReadingText onPress={() => onPress(n)} accessibilityRole="link" accessibilityLabel={`Source ${n}`} testID={`ai-cite-${n}`}
+        style={[st.run, { fontSize: font }]}>
+        {`\u00a0${n}\u00a0`}
+      </ReadingText>
+    );
+  }
   // A phone stands an inline view on the line's baseline (its bottom there),
   // which lifts the number above the words; moved down to sit with them, as
   // the website's vertical-align: 1px does. The browser lines up the text
@@ -32,4 +47,6 @@ const useStyles = makeStyles((colors) => StyleSheet.create({
   chip: { marginHorizontal: 1, paddingHorizontal: 5, borderRadius: 5, backgroundColor: alpha(colors.primary, 0.1) },
   pressed: { backgroundColor: alpha(colors.primary, 0.22) },
   text: { color: colors.primary, fontWeight: "700" },
+  // The chip as a run of text: the same tint and ink, without a box's padding or corners.
+  run: { color: colors.primary, fontWeight: "700", backgroundColor: alpha(colors.primary, 0.14) },
 }));

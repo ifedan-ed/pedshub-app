@@ -10,8 +10,16 @@
 // nothing when it draws again; each run of text is a SpokenText, which
 // lights its own part of what is being read; a picture, a widget or a table
 // is outlined while it is being read, and a table's row and cell tinted.
+//
+// Its words are selectable a block at a time (a paragraph, a heading, a list
+// item's text): the phone's own long press, handles and Copy
+// (components/ReadingText: a UITextView on the iPhone, where React Native's
+// Text offers only Copy of a whole block). Every run of text inside a block
+// is a ReadingText too, and a link is a tappable run of the line rather than
+// a box in it, so it still opens inside a selectable block. Pictures,
+// figures, widgets and tables are drawn as before, outside the blocks.
 import { memo, useCallback, useEffect, useMemo, useRef, useSyncExternalStore, type ReactNode } from "react";
-import { Linking, Pressable, ScrollView, StyleSheet, Text, View, type StyleProp, type ViewStyle } from "react-native";
+import { Linking, ScrollView, StyleSheet, Text, View, type StyleProp, type ViewStyle } from "react-native";
 import MarkdownView from "@ronradtke/react-native-markdown-display";
 import { router } from "expo-router";
 
@@ -32,6 +40,7 @@ import { CITE_SCHEME, CiteChip } from "./AiCite";
 import { FadeIn } from "./FadeIn";
 import { AuthImage } from "./Figure";
 import { markHits, SpokenText, useMarks } from "./listen/SpokenText";
+import { ReadingText } from "./ReadingText";
 import { widgetFor, widgetNameFor } from "./widgets";
 
 export { learnArticleTitles, linkify, markHits };
@@ -75,8 +84,12 @@ const stylesBySize = new Map<string, ReturnType<typeof markdownStyles>>();
  * then drawn from lib/listen/pageText's AST (made once per text, its keys
  * the same every time, so a redraw never puts a picture up again), with the
  * read-along's runs, outlines and anchors. */
-export const Markdown = memo(function Markdown({ children, size = 16, attemptId, highlight, section, row, cite, lede = false, live = false }: {
+export const Markdown = memo(function Markdown({ children, size = 16, attemptId, highlight, section, row, cite, lede = false, live = false, selectable = true }: {
   children?: string | null; size?: number; attemptId?: number | null;
+  /** The words take the phone's selection (on); off where the text sits in
+   * something pressed, whose press a text view would take (a flashcard's
+   * face, tapped to turn it over). */
+  selectable?: boolean;
   /** An article's summary at its head: the lede's muted ink, and no space
    * under its last paragraph (the screen spaces it). */
   lede?: boolean;
@@ -105,14 +118,16 @@ export const Markdown = memo(function Markdown({ children, size = 16, attemptId,
   let styles = stylesBySize.get(styleKey);
   if (!styles) stylesBySize.set(styleKey, (styles = markdownStyles(size, palettes[scheme], lede)));
   const hits = useMemo(() => hitPattern(highlight), [highlight]);
-  const rules = useMemo(() => markdownRules(size, attemptId, hits, scheme, hit, section && row ? { section, row } : null, cite, live),
-    [size, attemptId, hits, scheme, hit, section, row, cite, live]);
+  const rules = useMemo(() => markdownRules(size, attemptId, hits, scheme, hit, section && row ? { section, row } : null, cite, live, selectable),
+    [size, attemptId, hits, scheme, hit, section, row, cite, live, selectable]);
   // Drawn again when the library list brings a cross-reference's title.
   const titles = useSyncExternalStore(onTitles, titlesNow, titlesNow);
   // The AST is made again only when the text (or a title it names) changes.
   const ast = useMemo(() => (section && row ? astFor(row, children, titles) : null), [children, section, row, titles]);
   return (
-    <MarkdownView style={styles} colorScheme={scheme} markdownit={parser} onLinkPress={openLink} rules={rules}>
+    // `textcomponent`: the library's own runs (bold, italic, code, breaks)
+    // are ReadingText, so they stay runs of their block's text view.
+    <MarkdownView style={styles} colorScheme={scheme} markdownit={parser} onLinkPress={openLink} rules={rules} textcomponent={ReadingText}>
       {ast || linkify(children || "")}
     </MarkdownView>
   );
@@ -165,34 +180,40 @@ const useOutlineStyles = makeStyles((colors) => StyleSheet.create({
  * under Listen, its runs, anchors and outlines too. Made once for each text
  * size (and row). */
 function markdownRules(size: number, attemptId: number | null | undefined, hits: RegExp | null, scheme: Scheme,
-  hit: ReturnType<typeof useMarks>["hit"], listen: Listen = null, cite?: (n: number) => void, live = false) {
+  hit: ReturnType<typeof useMarks>["hit"], listen: Listen = null, cite?: (n: number) => void, live = false, selectable = true) {
   const colors = palettes[scheme];
   const wrap = (node: any, element: ReactNode) => (listen
     ? <ListenOutline key={node.key} section={listen.section} nodeKey={node.key}>{element}</ListenOutline>
     : element);
   return {
-    // AI Mode's citation marks. Every other link is drawn as the library
-    // draws it (a pressable link, its address to openLink).
-    ...(cite ? {
-      link: (node: any, children: any, _parent: any, styles: any, onLinkPress?: any) => {
-        const href = String(node.attributes?.href || "");
-        if (href.startsWith(CITE_SCHEME)) {
-          const n = Number(href.slice(CITE_SCHEME.length));
-          if (Number.isInteger(n) && n > 0) return <CiteChip key={node.key} n={n} size={size} onPress={cite} />;
-        }
-        return (
-          <Pressable accessibilityRole="link" key={node.key} onPress={() => { if (typeof onLinkPress !== "function" || onLinkPress(href)) Linking.openURL(href).catch(() => {}); }}>
-            <Text style={styles.link}>{children}</Text>
-          </Pressable>
-        );
-      },
-    } : {}),
+    // A block of words (a paragraph's, a heading's, a list item's): the unit
+    // the phone selects in, the text view on the iPhone.
+    textgroup: (node: any, children: any, _parent: any, styles: any) => (
+      <ReadingText key={node.key} selectable={selectable} style={styles.textgroup}>{children}</ReadingText>
+    ),
+    // A link: a run of its line that opens it (its address to openLink), so
+    // it wraps with the words and opens inside a selectable block, where a
+    // pressable box in the line can't be tapped on the iPhone. In AI Mode a
+    // link to `pedshub-cite:N` is source N's citation mark.
+    link: (node: any, children: any, _parent: any, styles: any, onLinkPress?: any) => {
+      const href = String(node.attributes?.href || "");
+      if (cite && href.startsWith(CITE_SCHEME)) {
+        const n = Number(href.slice(CITE_SCHEME.length));
+        if (Number.isInteger(n) && n > 0) return <CiteChip key={node.key} n={n} size={size} onPress={cite} />;
+      }
+      return (
+        <ReadingText key={node.key} accessibilityRole="link" style={styles.link}
+          onPress={() => { if (typeof onLinkPress !== "function" || onLinkPress(href)) Linking.openURL(href).catch(() => {}); }}>
+          {children}
+        </ReadingText>
+      );
+    },
     // Only text is marked, as on the website: a code span, a picture's
     // address or caption and a link's address are left as they are.
     // Otherwise the library's own text rule, with a key point's ink.
     ...(!listen ? {
       text: (node: any, _kids: any, parent: any, styles: any, inherited: any) => (
-        <Text key={node.key} style={[inherited, styles.text, markInk(parent, scheme)]}>{hits ? markHits(node.content, hits, hit) : node.content}</Text>
+        <ReadingText key={node.key} style={[inherited, styles.text, markInk(parent, scheme)]}>{hits ? markHits(node.content, hits, hit) : node.content}</ReadingText>
       ),
     } : {}),
     // An answer being written: the same View, under a key that never changes,
@@ -223,10 +244,10 @@ function markdownRules(size: number, attemptId: number | null | undefined, hits:
       const h = HIGHLIGHT_BY_KEY[node.sourceMeta?.kind || ""];
       const look = h?.[scheme];
       return (
-        <Text key={node.key} style={look ? { backgroundColor: look.bg, color: look.fg, fontWeight: "600" } : { backgroundColor: KEY_POINT.bg, color: KEY_POINT.fg }}
+        <ReadingText key={node.key} style={look ? { backgroundColor: look.bg, color: look.fg, fontWeight: "600" } : { backgroundColor: KEY_POINT.bg, color: KEY_POINT.fg }}
           accessibilityLabel={h ? `${h.label}:` : undefined}>
           {h ? `${h.icon} ` : ""}{kids}
-        </Text>
+        </ReadingText>
       );
     },
     image: (node: any) => {

@@ -110,6 +110,18 @@ it reaches phones with the next native build, not over the air.
   Pinned, then Today, Yesterday, Previous 3, 7 and 30 days and months, and
   your account at the bottom. A long press on a chat (or ⋯ on the open one)
   renames, pins or deletes it.
+- **Selecting and copying** (needs the app's next native build, see below):
+  the words of an article and its summary, a question's stem, the reasons
+  under its options, its explanation and key points, an AI answer and the
+  question asked, a lab case's stem and reasoning, and a PubMed passage are
+  selectable with the phone's own long press, handles and menu (Copy, Look
+  Up, Translate, Share), a paragraph at a time. Pictures, figures, widgets
+  and tables are as before; labels, buttons and list rows are not
+  selectable, nor a flashcard's face (it is tapped to turn and swiped to
+  rate). A long explanation or AI answer (280 characters or more) has a
+  quiet Copy icon for all its words: no pictures or Markdown marks, a
+  table's rows as lines, an answer's citations as [n] with its sources
+  listed under it.
 - **More**: search (articles, flashcards, pictures), where you're signed in, sign out.
 
 ## Staying up to date, and working offline
@@ -291,6 +303,11 @@ npm run e2e          # the native app on an Android emulator in EAS, against the
   deck tree, highlights and cross-references, card grading, exam dates, presets,
   steps, due wording) run beside the website's code in `../frontend/src` on the
   same inputs and must give the same answers.
+- **Reading** (`tests/reading.test.cjs`): where a selectable paragraph is a
+  text view and where React Native's Text, the words Copy takes, when Copy is
+  offered, and that every run inside a selectable paragraph is drawn as one.
+  In the web build, `../e2e/app/text-selection.spec.js` drags a selection in
+  an article, an explanation and an AI answer and checks what Copy copied.
 - **Widgets** (`tests/widgets-*.test.cjs`): each article widget's maths and data
   (`src/components/widgets/*Math.ts`, and `src/shared/widgets`, the one copy the
   website runs too), held to what the website's own widgets computed before they
@@ -446,6 +463,13 @@ on iPhone, Kotlin with Media3 on Android, autolinked from `modules/`), with
 needs a new build; Expo Go does not have the module, so working on Listen
 needs a development build (`npx expo run:ios|android` or
 `eas build --profile development`).
+
+Selecting text uses two libraries with native code, from the next store
+build on: `@bsky.app/react-native-uitextview` (on the iPhone a selectable
+paragraph is a UITextView, since React Native's Text there offers only Copy
+of a whole block; `src/components/ReadingText.tsx`) and `expo-clipboard`
+(the Copy icon, `src/components/CopyText.tsx`). Builds without them have a
+different fingerprint, so no update with them reaches those builds.
 
 ## Releasing
 

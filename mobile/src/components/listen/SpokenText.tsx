@@ -9,9 +9,15 @@
 // the light and is drawn again only when that answer changes: a few runs
 // per word, never the whole paragraph. With Listen closed it is drawn
 // exactly as the text always was.
+//
+// Every piece is a ReadingText (components/ReadingText), so inside a
+// selectable paragraph on the iPhone each stays a run of its text view: the
+// words select across the lit ones, and a tap on a sentence still reads
+// from it. Outside one (a table's cell) it is React Native's Text, as before.
 import { memo, useCallback, useSyncExternalStore, type ReactNode } from "react";
-import { Text, type StyleProp, type TextStyle } from "react-native";
+import { type StyleProp, type TextStyle } from "react-native";
 
+import { ReadingText as Text } from "@/components/ReadingText";
 import * as paint from "@/lib/listen/paint";
 import { splitHits } from "@/lib/searchHit";
 import { makeStyles, type Palette } from "@/lib/theme";

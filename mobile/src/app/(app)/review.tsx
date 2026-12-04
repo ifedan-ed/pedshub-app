@@ -282,22 +282,25 @@ function Player({ loaded, custom, cram, tz, onClose }: { loaded: Loaded; custom:
         <View onTouchStart={onTouchStart} onTouchMove={onTouchMove} onTouchEnd={onTouchEnd} onTouchCancel={() => { touch.current = null; setDrag(0); }}
           style={[st.stage, drag ? { transform: [{ translateX: drag }, { rotate: `${drag / 40}deg` }] } : null]}>
           <ScrollView ref={scroller} {...fieldInView} style={st.card} contentContainerStyle={{ padding: 18, paddingBottom: 26 }} keyboardShouldPersistTaps="handled">
+            {/* A card's words are not selectable (Markdown's `selectable`): the
+                card is tapped to turn and swiped to rate, and a text view on
+                the iPhone would take those touches from it. */}
             <Pressable onPress={reveal} disabled={flipped} accessibilityLabel={flipped ? undefined : "Card. Tap to show the answer"}>
               <Text style={st.kicker}>{flipped ? "Answer" : "Question"}{card._kind === "new" ? " · new" : ""}</Text>
               {askedAbove ? (
                 <>
-                  <Markdown size={17}>{card.front}</Markdown>
+                  <Markdown size={17} selectable={false}>{card.front}</Markdown>
                   {pictureAbove ? <AuthImage path={question} /> : null}
                   <View style={st.rule} />
                 </>
               ) : null}
               {/* Before the reveal a reference on the question is its words only: an article could hold the answer. */}
               {SELF_ANSWERING.includes(type) || type === "diagram_cloze" || type === "table_cloze"
-                ? <Markdown size={18}>{flipped ? card.front : plainWikiText(card.front)}</Markdown>
-                : <Markdown size={18}>{flipped ? (type !== "occlusion" ? card.back : card.front) : plainWikiText(card.front)}</Markdown>}
+                ? <Markdown size={18} selectable={false}>{flipped ? card.front : plainWikiText(card.front)}</Markdown>
+                : <Markdown size={18} selectable={false}>{flipped ? (type !== "occlusion" ? card.back : card.front) : plainWikiText(card.front)}</Markdown>}
               {flipped && (type === "diagram_cloze" || type === "table_cloze" || type === "occlusion") && card.back ? <Text style={st.clozeAnswer}>{plainWikiText(card.back)}</Text> : null}
               {flipped && type === "cloze" && card.cloze_answer ? <Text style={st.clozeAnswer}>{plainWikiText(card.cloze_answer)}</Text> : null}
-              {flipped && card.note ? <View style={st.note}><Markdown size={15.5}>{card.note}</Markdown></View> : null}
+              {flipped && card.note ? <View style={st.note}><Markdown size={15.5} selectable={false}>{card.note}</Markdown></View> : null}
             </Pressable>
             {type === "occlusion" && card.image_path && card.occlusion ? (
               <Pressable onPress={reveal} disabled={flipped}>
@@ -328,7 +331,7 @@ function Player({ loaded, custom, cram, tz, onClose }: { loaded: Loaded; custom:
             ) : null}
             {showQuestionPicture && !pictureAbove ? <AuthImage path={question} /> : null}
             {card.answer_image && flipped ? <AuthImage path={card.answer_image} /> : null}
-            {flipped && card.extra ? <View style={st.extra}><Markdown size={15.5}>{card.extra}</Markdown></View> : null}
+            {flipped && card.extra ? <View style={st.extra}><Markdown size={15.5} selectable={false}>{card.extra}</Markdown></View> : null}
           </ScrollView>
           {notice ? (
             <View style={st.floating} accessibilityRole="alert">
