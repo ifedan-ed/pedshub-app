@@ -5,15 +5,16 @@
 // here: Text, View and the rest are components that draw their children,
 // StyleSheet's create and flatten work on plain objects, and Platform.OS is
 // whatever a test sets. Everything above it is the real code: the markdown
-// library, the app's rules, ReadingText and the iPhone text view's own
-// JavaScript (@bsky.app/react-native-uitextview), down to the two native
-// views it hands its runs to. Those two are recorders:
-// - the text view (`RNUITextView`): a block on the iPhone;
-// - its run (`RNUITextViewChild`): one string with the style the native
-//   side draws it in. Its fontSize goes to the phone as given, and a run
-//   without one is drawn at size 0 (the native prop's default).
+// library, the app's rules, ReadingText and the rich text module's own
+// JavaScript (modules/rich-text), down to the native text view it hands a
+// paragraph to. That view is a recorder (`RichText`, Expo's
+// requireNativeView stood in for): each of its runs is recorded with the
+// size, ink and background the native side draws it in (`style`, as a text
+// style would say them: colours back as numbers, ARGB) and, for a link, a
+// press that calls the view's onLinkPress as a tap or a screen reader would.
 // React Native's Text records its strings too, with the style a Text run
-// inherits from the Text around it (Android and the browser).
+// inherits from the Text around it (the browser, and text that is not
+// selectable).
 //
 // The screen is drawn once with react-dom/server: hooks and contexts work,
 // effects don't run (nothing here needs them).
@@ -45,8 +46,8 @@ require.extensions['.js'] = (module, filename) => {
   module._compile(out.outputText, filename);
 };
 
-/** What the last draw sent: `runs` (text view runs), `texts` (React Native Text strings), `misplaced` (a box inside a text view), `boxes` (every view, with its props). */
-const seen = { runs: [], texts: [], misplaced: [], boxes: [] };
+/** What the last draw sent: `paragraphs` (each native text view's paragraph), `runs` (their runs), `texts` (React Native Text strings), `boxes` (every view, with its props). */
+const seen = { paragraphs: [], runs: [], texts: [], boxes: [] };
 
 const flatten = (style) => {
   if (!style) return {};
@@ -54,23 +55,20 @@ const flatten = (style) => {
   return style;
 };
 
-// Inside a text view (the iPhone's block), and the Text style around a
-// React Native Text run.
-const InTextView = React.createContext(false);
+// The Text style around a React Native Text run.
 const TextStyle = React.createContext(null);
 
 const kids = (children) => React.createElement(React.Fragment, null, children);
 
-/** A view: drawn as its children. Inside a text view it is a box in the line, which the text view can't select or tap. */
+/** A view: drawn as its children. (A box inside a selectable block never
+ * gets here: the block reads its children as runs and throws at one.) */
 const box = (name) => function Box({ children, ...props }) {
-  if (React.useContext(InTextView)) seen.misplaced.push(name);
   seen.boxes.push({ name, props });
   return kids(typeof children === 'function' ? children({ pressed: false }) : children);
 };
 
 /** React Native's Text: its strings recorded with the style, link and press they have from the Text around them. */
 function Text({ style, children, accessibilityRole, onPress, selectable }) {
-  if (React.useContext(InTextView)) seen.misplaced.push('Text');
   const outer = React.useContext(TextStyle) || { style: {}, role: undefined, onPress: undefined, block: false };
   const own = {
     style: { ...outer.style, ...flatten(style) },
@@ -85,8 +83,22 @@ function Text({ style, children, accessibilityRole, onPress, selectable }) {
   return React.createElement(TextStyle.Provider, { value: own }, children);
 }
 
-const reader = { on: false, listeners: [] };
 const Platform = { OS: 'ios', select: (o) => (Platform.OS in o ? o[Platform.OS] : o.default) };
+
+/** React Native's processColor for the colours the app writes (#rgb,
+ * #rrggbb, #rrggbbaa, rgb(), rgba(), "transparent"): unsigned ARGB. */
+function processColor(c) {
+  if (typeof c === 'number') return c;
+  const s = String(c).trim().toLowerCase();
+  if (s === 'transparent') return 0;
+  let m = /^#([0-9a-f]{3})$/.exec(s);
+  if (m) return parseInt('ff' + [...m[1]].map((x) => x + x).join(''), 16) >>> 0;
+  m = /^#([0-9a-f]{6})([0-9a-f]{2})?$/.exec(s);
+  if (m) return parseInt((m[2] || 'ff') + m[1], 16) >>> 0;
+  m = /^rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*(?:,\s*([\d.]+)\s*)?\)$/.exec(s);
+  if (m) return (((Math.round((m[4] === undefined ? 1 : Number(m[4])) * 255) << 24) | (+m[1] << 16) | (+m[2] << 8) | +m[3]) >>> 0);
+  return null;
+}
 const reactNative = {
   Platform,
   Text,
@@ -99,23 +111,28 @@ const reactNative = {
   StyleSheet: { create: (s) => s, flatten, hairlineWidth: 1, absoluteFill: {}, absoluteFillObject: {} },
   Linking: { openURL: async () => {} },
   AccessibilityInfo: {
-    isScreenReaderEnabled: () => Promise.resolve(reader.on),
     isReduceMotionEnabled: () => Promise.resolve(false),
-    addEventListener: (name, fn) => { if (name === 'screenReaderChanged') reader.listeners.push(fn); return { remove() {} }; },
+    addEventListener: () => ({ remove() {} }),
   },
   useColorScheme: () => 'light',
   Appearance: { getColorScheme: () => 'light', addChangeListener: () => ({ remove() {} }) },
   Dimensions: { get: () => ({ width: 390, height: 844, scale: 3, fontScale: 1 }) },
+  useWindowDimensions: () => ({ width: 390, height: 844, scale: 3, fontScale: 1 }),
+  processColor,
   findNodeHandle: () => null,
 };
 
-// The iPhone text view's two native views.
-function RNUITextView({ children }) {
-  return React.createElement(InTextView.Provider, { value: true }, children);
-}
-function RNUITextViewChild({ text, style, onPress, testID }) {
-  seen.runs.push({ text, style: style || {}, onPress, testID });
-  return text;
+// The native text view (modules/rich-text), on both phones.
+function RichText({ paragraph, selectable, header, onLinkPress, testID, style }) {
+  seen.paragraphs.push({ paragraph, selectable, header, testID, style: flatten(style) });
+  for (const r of paragraph.runs) {
+    seen.runs.push({
+      text: r.text, kind: r.kind, testID,
+      style: { fontSize: r.size, color: r.color, backgroundColor: r.background, fontWeight: r.weight, underline: r.underline },
+      onPress: r.link && onLinkPress ? () => onLinkPress({ nativeEvent: { id: r.link } }) : undefined,
+    });
+  }
+  return null;
 }
 
 const stubs = {
@@ -123,6 +140,7 @@ const stubs = {
   'react-native-fit-image': box('FitImage'),
   '@react-native-vector-icons/material-design-icons': box('Icon'),
   'expo-router': { router: { push() {} }, Link: box('Link') },
+  expo: { requireNativeView: (name) => { if (name !== 'RichText') throw new Error(`no native view ${name}`); return RichText; } },
 };
 // The app's own pictures, widgets and fades are drawn outside the blocks and need a phone.
 const appStubs = { Figure: { AuthImage: box('AuthImage') }, widgets: { widgetFor: () => null, widgetNameFor: () => null }, FadeIn: { FadeIn: box('FadeIn') } };
@@ -130,8 +148,6 @@ const appStubs = { Figure: { AuthImage: box('AuthImage') }, widgets: { widgetFor
 const load = Module._load;
 Module._load = function (request, parent, isMain) {
   if (stubs[request]) return stubs[request];
-  if (/RNUITextViewNativeComponent$/.test(request)) return { __esModule: true, default: RNUITextView };
-  if (/RNUITextViewChildNativeComponent$/.test(request)) return { __esModule: true, default: RNUITextViewChild };
   const app = /^\.\/(Figure|widgets|FadeIn)$/.exec(request);
   if (app && parent && parent.filename.includes(`${path.sep}components${path.sep}`)) return appStubs[app[1]];
   return load.call(this, request, parent, isMain);
@@ -143,14 +159,11 @@ const { CITE_SCHEME } = require('../src/components/AiCite.tsx');
 
 /**
  * Draws a Markdown text as the given platform would and gives what reached
- * the native views: { runs, texts, misplaced, boxes }.
- * `screenReader`: as if VoiceOver were on (the phone has answered).
+ * the native views: { paragraphs, runs, texts, boxes }.
  */
-function drawMarkdown(markdown, { os = 'ios', screenReader = false, ...props } = {}) {
+function drawMarkdown(markdown, { os = 'ios', ...props } = {}) {
   Platform.OS = os;
-  reader.on = screenReader;
-  for (const fn of reader.listeners) fn(screenReader);
-  seen.runs = []; seen.texts = []; seen.misplaced = []; seen.boxes = [];
+  seen.paragraphs = []; seen.runs = []; seen.texts = []; seen.boxes = [];
   renderToStaticMarkup(React.createElement(Markdown, { size: 16, ...props }, markdown));
   return { ...seen };
 }

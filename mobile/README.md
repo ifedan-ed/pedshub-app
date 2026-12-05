@@ -121,9 +121,9 @@ it reaches phones with the next native build, not over the air.
   rate). A long explanation or AI answer (280 characters or more) has a
   quiet Copy icon for all its words: no pictures or Markdown marks, a
   table's rows as lines, an answer's citations as [n] with its sources
-  listed under it. With VoiceOver on, reading text is drawn as plain React
-  Native text, so its links and an answer's citations ("Source n") are read and
-  opened as links, and a named highlight is read by its name.
+  listed under it. VoiceOver and TalkBack find and open the links inside a
+  selectable paragraph (cross-references, an answer's citations) as the
+  phone's own links.
 - **More**: search (articles, flashcards, pictures), where you're signed in, sign out.
 
 ## Staying up to date, and working offline
@@ -306,18 +306,20 @@ npm run e2e          # the native app on an Android emulator in EAS, against the
   steps, due wording) run beside the website's code in `../frontend/src` on the
   same inputs and must give the same answers.
 - **Reading** (`tests/reading.test.cjs`, `tests/reading-render.test.cjs`):
-  where a selectable paragraph is a text view and where React Native's Text,
-  the words Copy takes, when Copy is offered, and that every run inside a
-  selectable paragraph is drawn as one. The second draws articles and AI
-  answers under Node (`tests/rn-render.cjs`: the real Markdown, ReadingText
-  and text view code, React Native stood in for) and checks what reaches
-  the iPhone's text view: every run with a font size and colour, nothing
-  but runs inside it, a citation tappable across its chip, and with
-  VoiceOver on, links and citations as links. In the web build,
+  where a selectable paragraph is the native text view and where React
+  Native's Text, the words Copy takes, when Copy is offered, and that every
+  run inside a selectable paragraph is drawn as one. The second draws
+  articles and AI answers under Node (`tests/rn-render.cjs`: the real
+  Markdown, ReadingText and rich text module code, React Native and the
+  native view stood in for) and checks what reaches the text view on both
+  phones: every run with a font size and colour, a box in a block refused,
+  a link opened through it, and a citation tappable across its chip. On the
+  phones, `.maestro/rich-text.yaml` selects, copies and pastes back an AI
+  answer and a lesson-style article and taps a link (EAS walkthrough,
+  `.eas/workflows/rich-text-walk.yml`). In the web build,
   `../e2e/app/text-selection.spec.js` drags a selection in an article, an
   explanation and an AI answer, opens a cross-reference from a selectable
-  paragraph and checks what Copy copied; it does not reach the iPhone's
-  text view, which only a store build draws.
+  paragraph and checks what Copy copied.
 - **Widgets** (`tests/widgets-*.test.cjs`): each article widget's maths and data
   (`src/components/widgets/*Math.ts`, and `src/shared/widgets`, the one copy the
   website runs too), held to what the website's own widgets computed before they
@@ -474,12 +476,23 @@ needs a new build; Expo Go does not have the module, so working on Listen
 needs a development build (`npx expo run:ios|android` or
 `eas build --profile development`).
 
-Selecting text uses two libraries with native code, from the next store
-build on: `@bsky.app/react-native-uitextview` (on the iPhone a selectable
-paragraph is a UITextView, since React Native's Text there offers only Copy
-of a whole block; `src/components/ReadingText.tsx`) and `expo-clipboard`
-(the Copy icon, `src/components/CopyText.tsx`). Builds without them have a
-different fingerprint, so no update with them reaches those builds.
+Selecting text uses native code of the app's own, `modules/rich-text` (the
+same module as danitex's apps; Swift and Kotlin, autolinked from
+`modules/`): a selectable paragraph is the phone's own text view (a
+UITextView on the iPhone, a TextView on Android) given the paragraph's runs
+(`src/components/ReadingText.tsx`), and `expo-clipboard` (the Copy icon,
+`src/components/CopyText.tsx`). It replaced Bluesky's text view library
+(`@bsky.app/react-native-uitextview`, removed), which had no accessibility
+of its own. A change to the module needs a new build; builds without it have
+a different fingerprint, so no update with it reaches those builds. The
+module's Jest tests (`modules/rich-text/src/__tests__`) run in danitex's
+app, which has Jest; here `tests/reading-render.test.cjs` draws through it.
+The module folder is kept identical in every app that has it: a fix goes
+into all the copies together, and `tests/rich-text-checksum.test.cjs`
+fails when this copy no longer matches the hash in
+`modules/rich-text/CHECKSUM` (the module's README says how to record a new
+one). A heading in an article or answer is a heading to VoiceOver and
+TalkBack: its paragraph's text view carries the heading trait itself.
 
 ## Releasing
 

@@ -13,15 +13,15 @@
 //
 // Its words are selectable a block at a time (a paragraph, a heading, a list
 // item's text): the phone's own long press, handles and Copy
-// (components/ReadingText: a UITextView on the iPhone, where React Native's
-// Text offers only Copy of a whole block). Every run of text inside a block
-// is a ReadingText too, and a link is a tappable run of the line rather than
-// a box in it, so it still opens inside a selectable block. Pictures,
-// figures, widgets and tables are drawn as before, outside the blocks.
+// (components/ReadingText: the app's native text view). Every run of text
+// inside a block is a ReadingText too (or a component that reads as runs:
+// Listen's SpokenText, a citation's CiteChip), and a link is a tappable run
+// of the line rather than a box in it, so it opens inside a selectable block
+// and VoiceOver and TalkBack find it as a link. Pictures, figures, widgets
+// and tables are drawn as before, outside the blocks.
 // A block carries its text style (lib/reading blockTextStyle), so every run
 // in it, even one the library draws bare (a line break, a highlight's icon),
-// has a font size. With a screen reader on, a block is React Native's Text
-// (components/ReadingText), and a named highlight says its name in words.
+// has a font size.
 import { memo, useCallback, useEffect, useMemo, useRef, useSyncExternalStore, type ReactNode } from "react";
 import { Linking, ScrollView, StyleSheet, Text, View, type StyleProp, type ViewStyle } from "react-native";
 import MarkdownView from "@ronradtke/react-native-markdown-display";
@@ -37,8 +37,7 @@ import * as paint from "@/lib/listen/paint";
 import { cellScrollLeft } from "@/lib/listen/readAlongTable";
 import { markdownParser as parser } from "@/lib/markdownParser";
 import { markdownPieces } from "@/lib/markdownPieces";
-import { blockTextStyle } from "@/lib/reading";
-import { useScreenReader } from "@/lib/screenReader";
+import { blockTextStyle, inHeading } from "@/lib/reading";
 import { cellAlign, cellPlainText, cellRuns, estimateColumnWidths, tableRows, type CellRun, type MDNode } from "@/lib/markdownTable";
 import { countHits, hitPattern } from "@/lib/searchHit";
 import { makeStyles, palettes, useColors, useScheme, type Palette, type Scheme } from "@/lib/theme";
@@ -124,11 +123,8 @@ export const Markdown = memo(function Markdown({ children, size = 16, attemptId,
   let styles = stylesBySize.get(styleKey);
   if (!styles) stylesBySize.set(styleKey, (styles = markdownStyles(size, palettes[scheme], lede)));
   const hits = useMemo(() => hitPattern(highlight), [highlight]);
-  // A screen reader turning on or off draws the text again (once): a named
-  // highlight's icon becomes its name in words.
-  const reader = useScreenReader();
-  const rules = useMemo(() => markdownRules(size, attemptId, hits, scheme, hit, section && row ? { section, row } : null, cite, live, selectable, reader),
-    [size, attemptId, hits, scheme, hit, section, row, cite, live, selectable, reader]);
+  const rules = useMemo(() => markdownRules(size, attemptId, hits, scheme, hit, section && row ? { section, row } : null, cite, live, selectable),
+    [size, attemptId, hits, scheme, hit, section, row, cite, live, selectable]);
   // Drawn again when the library list brings a cross-reference's title.
   const titles = useSyncExternalStore(onTitles, titlesNow, titlesNow);
   // The AST is made again only when the text (or a title it names) changes.
@@ -143,6 +139,9 @@ export const Markdown = memo(function Markdown({ children, size = 16, attemptId,
 });
 
 type Listen = { section: string; row: string } | null;
+
+/** A selectable block's box: the whole width of the row it sits in. */
+const FILL = { width: "100%" } as const;
 
 const insideOf = (parents: any[] | undefined, ...types: string[]) => (parents || []).some((p) => types.includes(p?.type));
 
@@ -189,7 +188,7 @@ const useOutlineStyles = makeStyles((colors) => StyleSheet.create({
  * under Listen, its runs, anchors and outlines too. Made once for each text
  * size (and row). */
 function markdownRules(size: number, attemptId: number | null | undefined, hits: RegExp | null, scheme: Scheme,
-  hit: ReturnType<typeof useMarks>["hit"], listen: Listen = null, cite?: (n: number) => void, live = false, selectable = true, reader = false) {
+  hit: ReturnType<typeof useMarks>["hit"], listen: Listen = null, cite?: (n: number) => void, live = false, selectable = true) {
   const colors = palettes[scheme];
   const wrap = (node: any, element: ReactNode) => (listen
     ? <ListenOutline key={node.key} section={listen.section} nodeKey={node.key}>{element}</ListenOutline>
@@ -200,8 +199,16 @@ function markdownRules(size: number, attemptId: number | null | undefined, hits:
     // text style of where it sits (the body's size, a heading's): on the
     // iPhone a run with no size of its own takes the block's, and without
     // one reached the text view at size 0 (lib/reading blockTextStyle).
+    // A selectable block is the whole width of its line (FILL): the library
+    // lays a paragraph and a heading out as a row, and the native text view
+    // has no width of its own there (it takes its parent's), so without it a
+    // paragraph was drawn zero wide on both phones (EAS walkthrough,
+    // 2026-12-04).
+    // A heading's block has the header role: on a phone the text view's own
+    // heading trait (the library's heading View has no role at all).
     textgroup: (node: any, children: any, parent: any, styles: any) => (
-      <ReadingText key={node.key} selectable={selectable} style={[blockTextStyle(parent, styles), styles.textgroup]}>{children}</ReadingText>
+      <ReadingText key={node.key} selectable={selectable} accessibilityRole={inHeading(parent) ? "header" : undefined}
+        style={[blockTextStyle(parent, styles), styles.textgroup, selectable && FILL]}>{children}</ReadingText>
     ),
     // A link: a run of its line that opens it (its address to openLink), so
     // it wraps with the words and opens inside a selectable block, where a
@@ -252,16 +259,13 @@ function markdownRules(size: number, attemptId: number | null | undefined, hits:
           tappable={!insideOf(parent, "link", "blocklink")} inMark={insideOf(parent, "mark")} />
       ),
     } : {}),
-    // A key point, or a named highlight with its icon. A screen reader reads
-    // a run's words, never a label set on it (VoiceOver and TalkBack both
-    // take a paragraph's text whole, links apart), so with one on the icon
-    // is the highlight's name in words ("Red flag: …").
+    // A key point, or a named highlight with its icon.
     mark: (node: any, kids: any) => {
       const h = HIGHLIGHT_BY_KEY[node.sourceMeta?.kind || ""];
       const look = h?.[scheme];
       return (
         <ReadingText key={node.key} style={look ? { backgroundColor: look.bg, color: look.fg, fontWeight: "600" } : { backgroundColor: KEY_POINT.bg, color: KEY_POINT.fg }}>
-          {h ? (reader ? `${h.label}: ` : `${h.icon} `) : null}{kids}
+          {h ? `${h.icon} ` : null}{kids}
         </ReadingText>
       );
     },

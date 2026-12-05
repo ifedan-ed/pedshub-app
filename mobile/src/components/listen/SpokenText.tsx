@@ -10,14 +10,16 @@
 // per word, never the whole paragraph. With Listen closed it is drawn
 // exactly as the text always was.
 //
-// Every piece is a ReadingText (components/ReadingText), so inside a
-// selectable paragraph on the iPhone each stays a run of its text view: the
-// words select across the lit ones, and a tap on a sentence still reads
-// from it. Outside one (a table's cell) it is React Native's Text, as before.
+// Every piece is a ReadingText (components/ReadingText). Inside a
+// selectable paragraph the paragraph's native text view reads the run
+// through SpokenText.asRuns (the same pieces, with no hooks) and follows the
+// node's light itself, so the words select across the lit ones and a tap on
+// a sentence still reads from it. Outside one (a table's cell) it is React
+// Native's Text, as before.
 import { memo, useCallback, useSyncExternalStore, type ReactNode } from "react";
 import { type StyleProp, type TextStyle } from "react-native";
 
-import { ReadingText as Text } from "@/components/ReadingText";
+import { ReadingText as Text, type RunMaker } from "@/components/ReadingText";
 import * as paint from "@/lib/listen/paint";
 import { splitHits } from "@/lib/searchHit";
 import { makeStyles, type Palette } from "@/lib/theme";
@@ -46,7 +48,7 @@ const range = (spec: string | undefined): Range | null => {
   return Number.isFinite(a) && Number.isFinite(b) && b > a ? [a, b] : null;
 };
 
-export const SpokenText = memo(function SpokenText({ section, nodeKey, text, style, hits, tappable = true, inMark = false, testID }: {
+type SpokenProps = {
   section: string;
   /** The run's key in the section's text (lib/listen/pageText). */
   nodeKey: string;
@@ -59,10 +61,20 @@ export const SpokenText = memo(function SpokenText({ section, nodeKey, text, sty
   /** Inside a key point or a coloured highlight: its own colours stay, only the word is lit. */
   inMark?: boolean;
   testID?: string;
-}) {
+};
+
+const SpokenTextView = memo(function SpokenText(props: SpokenProps) {
   const marks = useMarks();
-  const sub = useCallback((fn: () => void) => paint.subscribe(section, fn), [section]);
-  const snap = useSyncExternalStore(sub, () => paint.nodeSnapshot(section, nodeKey), () => "");
+  const sub = useCallback((fn: () => void) => paint.subscribe(props.section, fn), [props.section]);
+  const snap = useSyncExternalStore(sub, () => paint.nodeSnapshot(props.section, props.nodeKey), () => "");
+  return spokenPieces(props, marks, snap);
+});
+
+/** The run as its pieces, for the node's current light (`snap`,
+ * lib/listen/paint nodeSnapshot): ReadingText and strings only, no hooks,
+ * so a selectable paragraph's text view can read them as its runs. */
+function spokenPieces({ section, nodeKey, text, style, hits, tappable = true, inMark = false, testID }: SpokenProps,
+  marks: ReturnType<typeof marksOf>, snap: string): ReactNode {
   if (!snap) return <Text style={style} testID={testID}>{markHits(text, hits, marks.hit)}</Text>;
 
   const [sentenceSpec, wordSpec] = snap.slice(1).split("|");
@@ -127,4 +139,13 @@ export const SpokenText = memo(function SpokenText({ section, nodeKey, text, sty
         : g.runs))}
     </Text>
   );
-});
+}
+
+/** Inside a selectable paragraph: the same pieces, the paragraph following
+ * the node's light (components/ReadingText, RunMaker). */
+export const SpokenText = Object.assign(SpokenTextView, {
+  asRuns: (props: SpokenProps, env) => {
+    env.listensTo(props.section, props.nodeKey);
+    return spokenPieces(props, marksOf(env.colors), paint.nodeSnapshot(props.section, props.nodeKey));
+  },
+} satisfies RunMaker<SpokenProps>);

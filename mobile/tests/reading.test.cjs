@@ -1,36 +1,31 @@
 // Selectable reading text and its Copy (src/lib/reading.ts,
 // src/components/ReadingText.tsx, src/components/CopyText.tsx).
 //
-// - readingRole: a selectable block is a UITextView on the iPhone only, its
-//   runs part of it; Android and the browser keep React Native's Text.
+// - readingRole: a selectable block is the native text view on both phones;
+//   the browser keeps React Native's Text.
 // - plainText / explanationWords: the words Copy takes, pictures, figures
 //   and widgets left out, a table's words kept as rows.
 // - The runs inside a selectable block are ReadingText everywhere they are
-//   drawn (Markdown's rules, Listen's runs, the citation mark): a plain
-//   react-native Text there would be a box in the line on the iPhone, which
-//   can't be selected or tapped. Read from the source, since these files
-//   import react-native.
+//   drawn (Markdown's rules), or say how they read as runs (Listen's runs,
+//   the citation mark: RunMaker). Read from the source, since these files
+//   import react-native; tests/reading-render.test.cjs draws them.
 require('./ts-hook.cjs');
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('fs');
 const path = require('path');
 
-const { readingRole, plainText, offersCopy, explanationWords, blockTextStyle, COPY_FROM_CHARS } = require('../src/lib/reading.ts');
+const { readingRole, plainText, offersCopy, explanationWords, blockTextStyle, inHeading, COPY_FROM_CHARS } = require('../src/lib/reading.ts');
 
 const src = (p) => fs.readFileSync(path.join(__dirname, '..', 'src', p), 'utf8');
 
-test('a selectable block is a text view on the iPhone only', () => {
-  assert.equal(readingRole('ios', false, true), 'block');
-  assert.equal(readingRole('ios', true, undefined), 'run');
-  assert.equal(readingRole('ios', true, true), 'run', 'a run inside a block never starts a block of its own');
-  assert.equal(readingRole('ios', false, undefined), 'plain', 'a label stays React Native Text');
-  assert.equal(readingRole('ios', false, false), 'plain');
-  for (const os of ['android', 'web']) {
-    assert.equal(readingRole(os, false, true), 'plain');
-    assert.equal(readingRole(os, true, undefined), 'plain');
+test('a selectable block is the native text view on both phones, React Native Text in the browser', () => {
+  for (const os of ['ios', 'android']) {
+    assert.equal(readingRole(os, true), 'block');
+    assert.equal(readingRole(os, undefined), 'plain', 'a label (and a run) stays React Native Text');
+    assert.equal(readingRole(os, false), 'plain');
   }
-  assert.equal(readingRole('ios', false, true, true), 'plain', 'with a screen reader on, React Native Text: the text view has no accessibility');
+  assert.equal(readingRole('web', true), 'plain');
 });
 
 test("a block's text style is where it sits: the body's, a heading's, a list's content", () => {
@@ -46,6 +41,14 @@ test("a block's text style is where it sits: the body's, a heading's, a list's c
   assert.deepEqual(blockTextStyle([{ type: 'list_item' }, { type: 'bullet_list' }, { type: 'body' }], styles),
     { color: 'item', fontSize: 16, lineHeight: 24, fontStyle: 'italic' });
   assert.deepEqual(blockTextStyle(undefined, styles), {});
+});
+
+test('a block is in a heading when a heading1 to heading6 is among its parents', () => {
+  assert.equal(inHeading([{ type: 'heading2' }, { type: 'body' }]), true);
+  assert.equal(inHeading([{ type: 'heading6' }]), true);
+  assert.equal(inHeading([{ type: 'paragraph' }, { type: 'body' }]), false);
+  assert.equal(inHeading([{ type: 'heading7' }]), false);
+  assert.equal(inHeading(undefined), false);
 });
 
 test('Copy takes the words: marks, links and key points as their words, pictures and widgets left out', () => {
@@ -105,10 +108,11 @@ test('only a long text gets its own Copy button', () => {
 
 test('every run inside a selectable block is a ReadingText', () => {
   const md = src('components/Markdown.tsx');
-  assert.match(md, /textgroup: \(node: any, children: any, parent: any, styles: any\) => \(\s*<ReadingText key=\{node\.key\} selectable=\{selectable\} style=\{\[blockTextStyle\(parent, styles\)/, 'a block of words is a selectable ReadingText');
+  assert.match(md, /textgroup: \(node: any, children: any, parent: any, styles: any\) => \(\s*<ReadingText key=\{node\.key\} selectable=\{selectable\} accessibilityRole=\{inHeading\(parent\) \? "header" : undefined\}\s*style=\{\[blockTextStyle\(parent, styles\)/, 'a block of words is a selectable ReadingText');
   assert.match(md, /textcomponent=\{ReadingText\}/, "the library's own runs (bold, italic, code) are ReadingText");
   assert.doesNotMatch(md, /<Pressable/, 'a link is a run of its line, never a pressable box in it');
   const spoken = src('components/listen/SpokenText.tsx');
   assert.doesNotMatch(spoken, /import \{[^}]*\bText\b[^}]*\} from "react-native"/, "Listen's runs never use react-native's Text");
-  assert.match(src('components/AiCite.tsx'), /if \(inBlock\) \{\s*return \(\s*<ReadingText onPress/, 'the citation mark is a run inside a text view');
+  assert.match(spoken, /asRuns: \(props: SpokenProps, env\)/, "Listen's run reads as runs inside a block");
+  assert.match(src('components/AiCite.tsx'), /asRuns: \(props: ChipProps, env\) => chipRuns/, 'the citation mark is a run inside a text view');
 });

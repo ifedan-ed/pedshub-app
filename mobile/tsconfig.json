@@ -10,5 +10,9 @@
         "../frontend/src/lab/*"
       ]
     }
-  }
+  },
+  "exclude": [
+    "node_modules",
+    "modules/rich-text/src/__tests__"
+  ]
 }

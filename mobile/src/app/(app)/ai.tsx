@@ -357,7 +357,7 @@ export default function AiMode() {
           ) : m.role === "user" ? (
             <View key={m.id} style={st.mine}
               onLayout={i === lastAsked ? (e) => setQuestionY(Math.round(threadBox.current + e.nativeEvent.layout.y)) : undefined}>
-              <ReadingText selectable style={st.mineText}>{m.content}</ReadingText>
+              <ReadingText selectable fit style={st.mineText}>{m.content}</ReadingText>
             </View>
           ) : !String(m.content || "").trim() ? (
             <View key={m._key || m.id} style={st.answer}>

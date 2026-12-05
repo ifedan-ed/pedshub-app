@@ -3,6 +3,7 @@
 // react-native) so the tests read it under plain Node.
 //
 // - readingRole: where a piece of reading text draws on each platform.
+// - splitStyle: a block's style as its words' and its box's.
 // - plainText: a PedsHub Markdown text as the words a reader sees, for the
 //   Copy of a whole AI answer or explanation. Pictures, figures and
 //   interactive widgets are left out (words only); a table's words stay, one
@@ -18,14 +19,35 @@ import textStyleProps from "@ronradtke/react-native-markdown-display/dist/lib/vi
 import { linkify } from "./crossRefs";
 import { markdownParser } from "./markdownParser";
 
-/** Where a ReadingText draws: a selectable block's text view (the iPhone), a
- * run inside one, or React Native's own Text. With a screen reader on
- * (`screenReader`) never a text view, which has no accessibility of its own:
- * React Native's Text gives VoiceOver its links. */
-export function readingRole(os: string, insideBlock: boolean, selectable: boolean | undefined, screenReader = false): "block" | "run" | "plain" {
-  if (os !== "ios" || screenReader) return "plain";
-  if (insideBlock) return "run";
-  return selectable === true ? "block" : "plain";
+/** Where a ReadingText draws: the native text view (a selectable block on
+ * a phone) or React Native's own Text (anything else: a run outside a
+ * block, the browser build). */
+export function readingRole(os: string, selectable: boolean | undefined): "block" | "plain" {
+  return (os === "ios" || os === "android") && selectable === true ? "block" : "plain";
+}
+
+/** The keys that style the words themselves (everything a Text has that a
+ * View has not); any other key (margins, padding, flex, a background, a
+ * border) lays out or paints the block's box. */
+const WORD_KEYS: ReadonlySet<string> = new Set([
+  "color", "fontFamily", "fontSize", "fontStyle", "fontWeight", "fontVariant", "letterSpacing", "lineHeight",
+  "textAlign", "textAlignVertical", "textDecorationLine", "textDecorationStyle", "textDecorationColor",
+  "textShadowColor", "textShadowOffset", "textShadowRadius", "textTransform", "writingDirection",
+  "includeFontPadding", "verticalAlign", "userSelect",
+]);
+
+/** A flattened style as the words' part and the box's part (undefined when
+ * the style has nothing for the box). */
+export function splitStyle(style: Record<string, unknown>): { words: Record<string, unknown>; box: Record<string, unknown> | undefined } {
+  const words: Record<string, unknown> = {};
+  const box: Record<string, unknown> = {};
+  let boxed = false;
+  for (const [k, v] of Object.entries(style)) {
+    if (v === undefined) continue;
+    if (WORD_KEYS.has(k)) words[k] = v;
+    else { box[k] = v; boxed = true; }
+  }
+  return { words, box: boxed ? box : undefined };
 }
 
 type Style = Record<string, unknown>;
@@ -45,14 +67,12 @@ function flatten(style: StyleIn): Style {
  * what the markdown library hands each run of text with no children
  * (`inherited`), worked out the same way, for the block itself.
  *
- * Why the block needs it: on the iPhone each run of a selectable block is a
- * piece of one text view (@bsky.app/react-native-uitextview), which takes
- * its style from the block and the runs around it, never from the page's
- * defaults. A run the library draws without `inherited` (a line break inside
- * a paragraph, a named highlight's icon) found the block's empty style and
- * reached the phone with font size 0: invisible, or a line run together.
- * React Native's Text (Android, the browser) inherits from its block too, so
- * there such a run took the default 14 pt in the default ink.
+ * Why the block needs it: each run of a selectable block is a piece of one
+ * native text view (components/ReadingText), which takes its style from the
+ * block and the runs around it, never from the page's defaults. A run the
+ * library draws without `inherited` (a line break inside a paragraph, a
+ * named highlight's icon) takes the block's size and ink this way, not a
+ * default nobody chose (the text view this replaced drew one at size 0).
  */
 export function blockTextStyle(parents: readonly { type: string }[] | undefined, styles: Record<string, StyleIn>): Style {
   const out: Style = {};
@@ -69,6 +89,13 @@ export function blockTextStyle(parents: readonly { type: string }[] | undefined,
     for (const prop of textStyleProps) if (own[prop] !== undefined) out[prop] = own[prop];
   }
   return out;
+}
+
+/** Whether a block of words sits in a heading (the markdown library's
+ * heading1 to heading6 among its parents): its ReadingText then has the
+ * header role, a heading to VoiceOver and TalkBack. */
+export function inHeading(parents: readonly { type: string }[] | undefined): boolean {
+  return (parents || []).some((p) => /^heading[1-6]$/.test(p.type));
 }
 
 /** A text this long (in characters) or longer gets a Copy button: about three sentences. */
