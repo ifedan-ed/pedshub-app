@@ -19,7 +19,7 @@ import { Button, Segmented, tap, useToast } from "@/components/ui";
 import { api } from "@/lib/api";
 import { includesExperimental, loadSettings, saveIncludeExperimental, type Settings } from "@/lib/experimental";
 import { count as countQuestions, sessionTitle, startSession, type Difficulty, type Filters, type State } from "@/lib/sessions";
-import { gutter, makeStyles, useColors } from "@/lib/theme";
+import { gutter, makeStyles, useColors, page } from "@/lib/theme";
 import type { ArticleRow, Category } from "@/lib/types";
 import { LengthHint, tooLong } from "@/components/LengthHint";
 
@@ -158,7 +158,7 @@ export default function NewSession() {
   const diffCount = (d: Difficulty) => (d && counted.data?.difficulties ? counted.data.difficulties[d] : null);
 
   return (
-    <SafeAreaView edges={["top", "bottom"]} style={{ flex: 1, backgroundColor: colors.bg }}>
+    <SafeAreaView edges={["top", "bottom", "left", "right"]} style={{ flex: 1, backgroundColor: colors.bg }}>
       <View style={st.head}>
         <Pressable onPress={() => router.back()} style={st.iconBtn} accessibilityLabel="Back"><Icon name="left" /></Pressable>
         <Text style={st.h1}>New session</Text>
@@ -167,7 +167,7 @@ export default function NewSession() {
         </Pressable>
       </View>
       <KeyboardRoom>
-        <ScrollView ref={scroll} {...fieldInView} contentContainerStyle={{ padding: gutter, gap: 18, paddingBottom: 30 }} keyboardShouldPersistTaps="handled"
+        <ScrollView ref={scroll} {...fieldInView} contentContainerStyle={{ ...page, padding: gutter, gap: 18, paddingBottom: 30 }} keyboardShouldPersistTaps="handled"
           onContentSizeChange={() => { if (showMore.current) { showMore.current = false; scroll.current?.scrollToEnd({ animated: true }); } }}>
           <View style={{ gap: 8 }}>
             <Text style={st.label}>Topics</Text>
@@ -257,7 +257,9 @@ export default function NewSession() {
           </View>
         </ScrollView>
         <View style={st.foot}>
-          <Button kind="primary" icon="play" label={available ? `Create test · ${take} question${take === 1 ? "" : "s"}` : "Create test"} busy={busy} disabled={!available || !title.trim() || tooLong(title, TITLE_MAX)} onPress={create} />
+          <View style={st.footIn}>
+            <Button kind="primary" icon="play" label={available ? `Create test · ${take} question${take === 1 ? "" : "s"}` : "Create test"} busy={busy} disabled={!available || !title.trim() || tooLong(title, TITLE_MAX)} onPress={create} />
+          </View>
         </View>
       </KeyboardRoom>
 
@@ -390,7 +392,8 @@ const useStyles = makeStyles((colors) => StyleSheet.create({
   dchipText: { color: colors.muted, fontWeight: "700", fontSize: 14.5 },
   dchipCount: { color: colors.subtle, fontWeight: "700", fontSize: 12.5 },
   countRow: { flexDirection: "row", alignItems: "center", gap: 12, flexWrap: "wrap" },
-  foot: { padding: 12, backgroundColor: colors.card, borderTopWidth: 1, borderTopColor: colors.border },
+  foot: { backgroundColor: colors.card, borderTopWidth: 1, borderTopColor: colors.border },
+  footIn: { ...page, padding: 12 },
   none: { color: colors.muted, fontSize: 14.5, padding: 14 },
   check: { flexDirection: "row", alignItems: "center", gap: 12, minHeight: 46, paddingRight: 14, paddingVertical: 6 },
   box: { width: 22, height: 22, borderRadius: 6, borderWidth: 2, borderColor: colors.border, alignItems: "center", justifyContent: "center", backgroundColor: colors.card },

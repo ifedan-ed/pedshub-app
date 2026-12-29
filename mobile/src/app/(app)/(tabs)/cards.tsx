@@ -22,7 +22,7 @@ import { deckForest, rollUp, visibleNodes, type DeckNode } from "@/lib/decks";
 import { examLabel } from "@/lib/examDate";
 import { summary } from "@/lib/presets";
 import { todayCounts } from "@/lib/study";
-import { gutter, makeStyles, useColors } from "@/lib/theme";
+import { gutter, makeStyles, useColors, page } from "@/lib/theme";
 import type { Deck } from "@/lib/types";
 import { usePullRefresh } from "@/lib/pullRefresh";
 
@@ -94,8 +94,8 @@ export default function Cards() {
   const upcoming = !!plan?.exam_date && !plan.passed;
 
   return (
-    <SafeAreaView edges={["top"]} style={{ flex: 1, backgroundColor: colors.bg }}>
-      <ScrollView contentContainerStyle={{ paddingBottom: removed ? 90 : 40 }}
+    <SafeAreaView edges={["top", "left", "right"]} style={{ flex: 1, backgroundColor: colors.bg }}>
+      <ScrollView contentContainerStyle={{ ...page, paddingBottom: removed ? 90 : 40 }}
         refreshControl={<RefreshControl refreshing={pull.refreshing}
           onRefresh={pull.onRefresh} tintColor={colors.primary} progressBackgroundColor={colors.card} />}>
         <Text style={st.h1}>Flashcards</Text>

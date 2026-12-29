@@ -15,7 +15,7 @@ import { Card, Empty, ErrorBox, Loading, SectionTitle } from "@/components/ui";
 import { api } from "@/lib/api";
 import { plainLine } from "@/lib/crossRefs";
 import { addSearch, clearSearches, fits, listSearches, removeSearch, type Search as Past } from "@/lib/searchHistory";
-import { gutter, makeStyles, useColors } from "@/lib/theme";
+import { gutter, makeStyles, useColors, page } from "@/lib/theme";
 
 type Results = {
   results: {
@@ -96,7 +96,7 @@ export default function Search() {
   ) : null);
 
   return (
-    <SafeAreaView edges={["top"]} style={{ flex: 1, backgroundColor: colors.bg }}>
+    <SafeAreaView edges={["top", "left", "right"]} style={{ flex: 1, backgroundColor: colors.bg }}>
       <View style={st.head}>
         <Pressable onPress={() => router.back()} style={st.iconBtn} accessibilityLabel="Back"><Icon name="left" /></Pressable>
         <View style={st.search}>
@@ -105,7 +105,7 @@ export default function Search() {
             autoCorrect={false} returnKeyType="search" onSubmitEditing={submit} clearButtonMode="while-editing" />
         </View>
       </View>
-      <ScrollView contentContainerStyle={{ paddingBottom: 40 }} keyboardShouldPersistTaps="handled">
+      <ScrollView contentContainerStyle={{ ...page, paddingBottom: 40 }} keyboardShouldPersistTaps="handled">
         {q.length < 2 ? (history.length ? (
           <View style={st.list}>
             <View style={st.histHead}>

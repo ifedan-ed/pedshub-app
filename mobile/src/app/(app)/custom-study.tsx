@@ -13,7 +13,7 @@ import { Icon } from "@/components/Icon";
 import { ScreenHead } from "@/components/ScreenHead";
 import { Button, Segmented, tap } from "@/components/ui";
 import * as DS from "@/lib/deckStudy";
-import { gutter, makeStyles, useColors } from "@/lib/theme";
+import { gutter, makeStyles, useColors, page } from "@/lib/theme";
 
 const ORDERS: ["due" | "random" | "added", string][] = [["due", "Most overdue"], ["random", "Shuffled"], ["added", "As written"]];
 const same = (a?: string, b?: string) => (a || "").trim() === (b || "").trim();
@@ -48,9 +48,9 @@ export default function CustomStudy() {
   const start = () => router.push({ pathname: "/review", params: { custom: search, order, ...(deckId ? { deck: deckId } : {}) } });
 
   return (
-    <SafeAreaView edges={["top", "bottom"]} style={{ flex: 1, backgroundColor: colors.bg }}>
+    <SafeAreaView edges={["top", "bottom", "left", "right"]} style={{ flex: 1, backgroundColor: colors.bg }}>
       <ScreenHead title="Custom study" />
-      <ScrollView contentContainerStyle={{ padding: gutter, gap: 14, paddingBottom: 30 }} keyboardShouldPersistTaps="handled">
+      <ScrollView contentContainerStyle={{ ...page, padding: gutter, gap: 14, paddingBottom: 30 }} keyboardShouldPersistTaps="handled">
         {shortcuts.length ? (
           <View style={st.grid}>
             {shortcuts.map((s, i) => {
@@ -84,8 +84,10 @@ export default function CustomStudy() {
         {counted.error ? <Text style={st.error}>{(counted.error as Error).message || "That search cannot be read"}</Text> : null}
       </ScrollView>
       <View style={st.foot}>
-        <Text style={st.count}>{count === null ? "" : `${count} card${count === 1 ? "" : "s"}${count > 200 ? " · first 200" : ""}`}</Text>
-        <Button kind="primary" icon="play" label="Start" disabled={!count} onPress={start} style={{ flex: 1 }} />
+        <View style={st.footIn}>
+          <Text style={st.count}>{count === null ? "" : `${count} card${count === 1 ? "" : "s"}${count > 200 ? " · first 200" : ""}`}</Text>
+          <Button kind="primary" icon="play" label="Start" disabled={!count} onPress={start} style={{ flex: 1 }} />
+        </View>
       </View>
     </SafeAreaView>
   );
@@ -102,6 +104,7 @@ const useStyles = makeStyles((colors) => StyleSheet.create({
   search: { flexDirection: "row", alignItems: "center", gap: 8, height: 46, borderRadius: 12, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.card, paddingHorizontal: 12 },
   searchInput: { flex: 1, height: 44, color: colors.text, fontSize: 15 },
   error: { color: colors.danger, fontSize: 14 },
-  foot: { flexDirection: "row", alignItems: "center", gap: 12, padding: 12, backgroundColor: colors.card, borderTopWidth: 1, borderTopColor: colors.border },
+  foot: { backgroundColor: colors.card, borderTopWidth: 1, borderTopColor: colors.border },
+  footIn: { ...page, flexDirection: "row", alignItems: "center", gap: 12, padding: 12 },
   count: { color: colors.muted, fontWeight: "700", fontSize: 14.5, minWidth: 90 },
 }));

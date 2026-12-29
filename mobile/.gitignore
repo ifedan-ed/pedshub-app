@@ -46,3 +46,5 @@ yarn-error.*
 build/
 fastlane/report.xml
 fastlane/README.md
+/e2e/results/
+/e2e/results-shots/

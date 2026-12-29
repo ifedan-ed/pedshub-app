@@ -21,7 +21,7 @@ import { Button, Card } from "@/components/ui";
 import { api } from "@/lib/api";
 import { SERVER } from "@/lib/server";
 import { qrCodeFrom } from "@/lib/signin";
-import { gutter, makeStyles, useColors } from "@/lib/theme";
+import { gutter, makeStyles, useColors, page } from "@/lib/theme";
 
 type Request = { words: string; browser: string; ip: string; same_network: boolean; created_at: string; expires_in: number };
 
@@ -62,13 +62,13 @@ export default function ApproveSignIn() {
   };
 
   return (
-    <SafeAreaView edges={["top"]} style={{ flex: 1, backgroundColor: colors.bg }}>
+    <SafeAreaView edges={["top", "left", "right"]} style={{ flex: 1, backgroundColor: colors.bg }}>
       <View style={st.head}>
         <Pressable onPress={() => router.back()} style={st.iconBtn} accessibilityLabel="Back"><Icon name="left" /></Pressable>
         <Text style={st.h1}>Approve a sign-in</Text>
       </View>
       <KeyboardRoom>
-        <ScrollView contentContainerStyle={{ padding: gutter, gap: 14 }} keyboardShouldPersistTaps="handled">
+        <ScrollView contentContainerStyle={{ ...page, padding: gutter, gap: 14 }} keyboardShouldPersistTaps="handled">
           {error ? <Text style={st.error} accessibilityRole="alert">{error}</Text> : null}
 
           {!req && !done && scanning && (

@@ -26,6 +26,7 @@
 // on an iPhone); mute is in the full player.
 import { useEffect, useRef, useState } from "react";
 import { AccessibilityInfo, Animated, Platform, Pressable, StyleSheet, Text, useWindowDimensions, View, type LayoutChangeEvent } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { Icon, type IconName } from "@/components/Icon";
 import { tap } from "@/components/ui";
@@ -107,7 +108,8 @@ export function ListenDock({ state, title, sections, copy, speeds, actions, bott
 }) {
   const colors = useColors();
   const st = useStyles();
-  const { width } = useWindowDimensions();
+  const insets = useSafeAreaInsets();
+  const width = useWindowDimensions().width - insets.left - insets.right;
   const wide = width >= WIDE;
   const [open, setOpen] = useState(false);
   const [speedsOpen, setSpeedsOpen] = useState(false);

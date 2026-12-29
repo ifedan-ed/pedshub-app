@@ -39,7 +39,7 @@ import {
 } from "@/lib/security";
 import { useSession } from "@/lib/session";
 import { groupedKey } from "@/lib/signin";
-import { gutter, makeStyles, useColors } from "@/lib/theme";
+import { gutter, makeStyles, useColors, page } from "@/lib/theme";
 
 type Problem = { message: string; confirm: boolean } | null;
 
@@ -84,14 +84,14 @@ export default function Security() {
   // route: the settings are on the website there.
   const missing = (info.error as any)?.status === 404;
   return (
-    <SafeAreaView edges={["top"]} style={{ flex: 1, backgroundColor: colors.bg }}>
+    <SafeAreaView edges={["top", "left", "right"]} style={{ flex: 1, backgroundColor: colors.bg }}>
       <View style={st.head}>
         <Pressable onPress={() => router.back()} style={st.iconBtn} accessibilityLabel="Back"><Icon name="left" /></Pressable>
         <Text style={st.h1} accessibilityRole="header">Sign-in & security</Text>
       </View>
       <KeyboardRoom>
         <PasskeyCount.Provider value={info.data?.passkeys?.length ?? 0}>
-        <ScrollView contentContainerStyle={{ paddingBottom: 48 }} keyboardShouldPersistTaps="handled">
+        <ScrollView contentContainerStyle={{ ...page, paddingBottom: 48 }} keyboardShouldPersistTaps="handled">
           {info.isLoading ? <Loading /> : info.data ? (
             <>
               <EmailBlock info={info.data} reload={reload} />

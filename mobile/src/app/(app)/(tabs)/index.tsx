@@ -15,7 +15,7 @@ import { api } from "@/lib/api";
 import { quickSession, type State } from "@/lib/sessions";
 import { STAT_INFO } from "@/lib/statInfo";
 import { todayCounts } from "@/lib/study";
-import { gutter, makeStyles, useColors } from "@/lib/theme";
+import { gutter, makeStyles, useColors, page } from "@/lib/theme";
 import type { ArticleRow, Dashboard, ExamList, Me, SessionRow } from "@/lib/types";
 import { usePullRefresh } from "@/lib/pullRefresh";
 
@@ -71,8 +71,8 @@ export default function Home() {
   };
 
   return (
-    <SafeAreaView edges={["top"]} style={{ flex: 1, backgroundColor: colors.bg }}>
-      <ScrollView contentContainerStyle={{ paddingBottom: 40 }}
+    <SafeAreaView edges={["top", "left", "right"]} style={{ flex: 1, backgroundColor: colors.bg }}>
+      <ScrollView contentContainerStyle={{ ...page, paddingBottom: 40 }}
         refreshControl={<RefreshControl refreshing={pull.refreshing} onRefresh={pull.onRefresh} tintColor={colors.primary} progressBackgroundColor={colors.card} />}>
         <View style={st.head}>
           <Text style={st.hello}>{greeting()}{first ? `, ${first}` : ""}</Text>

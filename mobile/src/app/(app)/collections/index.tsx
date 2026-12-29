@@ -11,7 +11,7 @@ import { Icon } from "@/components/Icon";
 import { ScreenHead } from "@/components/ScreenHead";
 import { Button, Card, Chip, Empty, ErrorBox, Loading, useToast } from "@/components/ui";
 import { api } from "@/lib/api";
-import { gutter, makeStyles, useColors } from "@/lib/theme";
+import { gutter, makeStyles, useColors, page } from "@/lib/theme";
 import type { CollectionRow } from "@/lib/types";
 import { usePullRefresh } from "@/lib/pullRefresh";
 import { LengthHint, tooLong } from "@/components/LengthHint";
@@ -65,9 +65,9 @@ export default function Collections() {
   };
 
   return (
-    <SafeAreaView edges={["top"]} style={{ flex: 1, backgroundColor: colors.bg }}>
+    <SafeAreaView edges={["top", "left", "right"]} style={{ flex: 1, backgroundColor: colors.bg }}>
       <ScreenHead title="Collections" />
-      <ScrollView contentContainerStyle={{ padding: gutter, gap: 12, paddingBottom: 40 }} keyboardShouldPersistTaps="handled"
+      <ScrollView contentContainerStyle={{ ...page, padding: gutter, gap: 12, paddingBottom: 40 }} keyboardShouldPersistTaps="handled"
         refreshControl={<RefreshControl refreshing={pull.refreshing} onRefresh={pull.onRefresh} tintColor={colors.primary} progressBackgroundColor={colors.card} />}>
         <View style={st.new}>
           <TextInput style={st.input} value={name} onChangeText={setName} placeholder="New collection" placeholderTextColor={colors.subtle}

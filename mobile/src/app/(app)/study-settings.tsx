@@ -16,7 +16,7 @@ import { Button, ErrorBox, Loading, tap, useToast } from "@/components/ui";
 import * as DS from "@/lib/deckStudy";
 import { dayName, examLabel, parseDay, todayIso } from "@/lib/examDate";
 import { summary, type StudyConfig } from "@/lib/presets";
-import { gutter, makeStyles, useColors } from "@/lib/theme";
+import { gutter, makeStyles, useColors, page } from "@/lib/theme";
 
 const pct = (v: number | null | undefined) => (v === null || v === undefined ? "—" : `${Math.round(v * 100)}%`);
 
@@ -34,10 +34,10 @@ export default function StudySettings() {
   const scroll = useRef<ScrollView>(null);
   const fieldInView = useFieldInView(scroll);
   return (
-    <SafeAreaView edges={["top"]} style={{ flex: 1, backgroundColor: colors.bg }}>
+    <SafeAreaView edges={["top", "left", "right"]} style={{ flex: 1, backgroundColor: colors.bg }}>
       <ScreenHead title="Study settings" />
       <KeyboardRoom>
-        <ScrollView ref={scroll} {...fieldInView} contentContainerStyle={{ padding: gutter, gap: 14, paddingBottom: 40 }} keyboardShouldPersistTaps="handled">
+        <ScrollView ref={scroll} {...fieldInView} contentContainerStyle={{ ...page, padding: gutter, gap: 14, paddingBottom: 40 }} keyboardShouldPersistTaps="handled">
           <ExamPanel onPrefsChanged={changed} />
           <Limits onSaved={changed} />
           <Presets onApplied={changed} />

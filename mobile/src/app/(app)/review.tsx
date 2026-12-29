@@ -26,7 +26,7 @@ import { useOnline } from "@/lib/net";
 import { attempted, enqueue, flush, onChange, pending, sending, waitingFor, withdraw } from "@/lib/outbox";
 import * as S from "@/lib/sitting";
 import { flagCard, loadStudy, reviewPath, undoRating, type Loaded, type StudyParams } from "@/lib/study";
-import { gutter, makeStyles, shadow, useColors } from "@/lib/theme";
+import { gutter, makeStyles, shadow, useColors, page } from "@/lib/theme";
 
 type Rater = { rating: number; label: string; color: string; when?: string };
 
@@ -342,22 +342,24 @@ function Player({ loaded, custom, cram, tz, onClose }: { loaded: Loaded; custom:
         </View>
 
         <View style={st.foot}>
-          {flipped ? (
-            <View style={{ flexDirection: "row", gap: 6, flex: 1 }}>
-              {buttons.map((b) => (
-                <Pressable key={b.rating} onPress={() => rate(b.rating)} disabled={busy} style={[st.rate, { borderColor: b.color }]}
-                  accessibilityRole="button" accessibilityLabel={when(b) ? `${b.label}, ${when(b)}` : b.label}>
-                  <Text style={st.rateWhen}>{when(b)}</Text>
-                  <Text style={[st.rateLabel, { color: b.color }]}>{b.label}</Text>
-                </Pressable>
-              ))}
-            </View>
-          ) : (
-            <Button kind="primary" label="Show answer" onPress={reveal} style={{ flex: 1 }} />
-          )}
-          <Pressable onPress={() => { tap(); setMenu(true); }} style={st.more} accessibilityRole="button" accessibilityLabel="More actions">
-            <Icon name="more" size={22} color={colors.muted} />
-          </Pressable>
+          <View style={st.footIn}>
+            {flipped ? (
+              <View style={{ flexDirection: "row", gap: 6, flex: 1 }}>
+                {buttons.map((b) => (
+                  <Pressable key={b.rating} onPress={() => rate(b.rating)} disabled={busy} style={[st.rate, { borderColor: b.color }]}
+                    accessibilityRole="button" accessibilityLabel={when(b) ? `${b.label}, ${when(b)}` : b.label}>
+                    <Text style={st.rateWhen}>{when(b)}</Text>
+                    <Text style={[st.rateLabel, { color: b.color }]}>{b.label}</Text>
+                  </Pressable>
+                ))}
+              </View>
+            ) : (
+              <Button kind="primary" label="Show answer" onPress={reveal} style={{ flex: 1 }} />
+            )}
+            <Pressable onPress={() => { tap(); setMenu(true); }} style={st.more} accessibilityRole="button" accessibilityLabel="More actions">
+              <Icon name="more" size={22} color={colors.muted} />
+            </Pressable>
+          </View>
         </View>
       </KeyboardRoom>
 
@@ -435,7 +437,7 @@ const useStyles = makeStyles((colors) => StyleSheet.create({
   undoText: { color: colors.primary, fontWeight: "700", fontSize: 15 },
   offline: { marginHorizontal: gutter, marginBottom: 6, paddingVertical: 8, paddingHorizontal: 12, borderRadius: 10, backgroundColor: colors.warnBg },
   offlineText: { color: colors.warnFg, fontSize: 13.5 },
-  stage: { flex: 1, paddingHorizontal: gutter, paddingBottom: 8 },
+  stage: { ...page, flex: 1, paddingHorizontal: gutter, paddingBottom: 8 },
   card: { flex: 1, backgroundColor: colors.card, borderRadius: 16, ...shadow(colors) },
   floating: { position: "absolute", top: 10, left: gutter + 10, right: gutter + 10, flexDirection: "row", alignItems: "center", gap: 10, padding: 10, borderRadius: 10, backgroundColor: colors.navy },
   floatingText: { flex: 1, color: colors.onNavy, fontSize: 14 },
@@ -447,7 +449,8 @@ const useStyles = makeStyles((colors) => StyleSheet.create({
   extra: { marginTop: 12, paddingTop: 10, borderTopWidth: 1, borderTopColor: colors.border },
   score: { marginTop: 10, color: colors.text, fontWeight: "700", fontSize: 14.5 },
   typeIn: { height: 46, borderRadius: 10, borderWidth: 1, borderColor: colors.border, paddingHorizontal: 12, fontSize: 16, color: colors.text, backgroundColor: colors.card },
-  foot: { flexDirection: "row", alignItems: "center", gap: 6, padding: 10, backgroundColor: colors.card, borderTopWidth: 1, borderTopColor: colors.border },
+  foot: { backgroundColor: colors.card, borderTopWidth: 1, borderTopColor: colors.border },
+  footIn: { ...page, flexDirection: "row", alignItems: "center", gap: 6, padding: 10 },
   rate: { flex: 1, height: 60, borderRadius: 12, borderWidth: 1.5, alignItems: "center", justifyContent: "center", backgroundColor: colors.card },
   rateWhen: { color: colors.muted, fontSize: 12, fontWeight: "600" },
   rateLabel: { fontWeight: "800", fontSize: 15 },

@@ -21,7 +21,7 @@ import { Button, Card, ErrorBox, Loading, Segmented, tap, useToast } from "@/com
 import { api } from "@/lib/api";
 import { questionTime, totalTime } from "@/lib/duration";
 import { pageOf } from "@/lib/paging";
-import { gutter, makeStyles, useColors } from "@/lib/theme";
+import { gutter, makeStyles, useColors, page } from "@/lib/theme";
 import { DEMO_ANALYSIS, demoRecs, STORE_DEMO } from "@/lib/storeDemo";
 import type { SessionAnalysis, SessionRecs } from "@/lib/types";
 
@@ -42,10 +42,10 @@ export default function SessionAnalysisScreen() {
   const d = demo ? DEMO_ANALYSIS : q.data;
 
   return (
-    <SafeAreaView edges={["top"]} style={{ flex: 1, backgroundColor: colors.bg }}>
+    <SafeAreaView edges={["top", "left", "right"]} style={{ flex: 1, backgroundColor: colors.bg }}>
       <ScreenHead title="Your performance" />
       {!d ? (q.error ? <ErrorBox message="Could not load this session" onRetry={() => q.refetch()} /> : <Loading />) : (
-        <ScrollView contentContainerStyle={{ padding: gutter, gap: 14, paddingBottom: 40 }}>
+        <ScrollView contentContainerStyle={{ ...page, padding: gutter, gap: 14, paddingBottom: 40 }}>
           <Text style={st.h1}>{d.title}</Text>
           {d.plan ? <PlanBar plan={d.plan} /> : null}
           <Result d={d} onRepeat={() => setRepeating(true)} />
@@ -88,14 +88,17 @@ function Result({ d, onRepeat }: { d: SessionAnalysis; onRepeat: () => void }) {
       {!finished ? (
         <Text style={st.note}>{d.not_started ? "Nothing answered yet." : `${d.total - d.answered} of ${d.total} questions still unanswered.`}</Text>
       ) : null}
-      <View style={st.figures}>
-        {figures.map(([value, label]) => (
-          <View key={label} style={st.figure}>
-            <Text style={st.figureValue}>{finished ? value : "—"}</Text>
-            <Text style={st.figureLabel}>{label}</Text>
-          </View>
-        ))}
-      </View>
+      {/* Two to a row, set out as rows: left to wrap, they stood one to a row on a narrow iPhone. */}
+      {[figures.slice(0, 2), figures.slice(2)].filter((row) => row.length).map((row) => (
+        <View key={row[0][1]} style={st.figures}>
+          {row.map(([value, label]) => (
+            <View key={label} style={st.figure}>
+              <Text style={st.figureValue}>{finished ? value : "—"}</Text>
+              <Text style={st.figureLabel}>{label}</Text>
+            </View>
+          ))}
+        </View>
+      ))}
       <View style={st.donutRow}>
         <Donut correct={marked ? d.score : 0} incorrect={marked ? d.answered - d.score : 0} skipped={marked ? skipped : d.total} />
         <View style={{ gap: 6, flex: 1 }}>
@@ -249,8 +252,8 @@ const useStyles = makeStyles((colors) => StyleSheet.create({
   body: { color: colors.text, fontSize: 15, lineHeight: 21 },
   note: { color: colors.muted, fontSize: 13.5, lineHeight: 19 },
   plan: { gap: 10, backgroundColor: colors.primarySoft, borderColor: colors.primaryBd },
-  figures: { flexDirection: "row", flexWrap: "wrap", gap: 10 },
-  figure: { flexGrow: 1, flexBasis: "45%", gap: 2 },
+  figures: { flexDirection: "row", gap: 10 },
+  figure: { flex: 1, gap: 2 },
   figureValue: { color: colors.text, fontSize: 24, fontWeight: "800", fontVariant: ["tabular-nums"] },
   figureLabel: { color: colors.muted, fontSize: 13 },
   donutRow: { flexDirection: "row", alignItems: "center", gap: 16 },

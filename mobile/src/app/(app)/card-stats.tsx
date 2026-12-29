@@ -14,7 +14,7 @@ import { ScreenHead } from "@/components/ScreenHead";
 import { Button, ErrorBox, Loading, Segmented } from "@/components/ui";
 import * as DS from "@/lib/deckStudy";
 import { countAxis } from "@/lib/countAxis";
-import { gutter, makeStyles, useColors } from "@/lib/theme";
+import { gutter, makeStyles, useColors, page } from "@/lib/theme";
 
 // The website's palette: the chart's first four categorical colours, the
 // same in both themes (mid-tones that read on the white card and the navy
@@ -52,9 +52,9 @@ export default function CardStats() {
   const reviewTotal = KINDS.reduce((n, k) => n + totals[k.key], 0);
 
   return (
-    <SafeAreaView edges={["top"]} style={{ flex: 1, backgroundColor: colors.bg }}>
+    <SafeAreaView edges={["top", "left", "right"]} style={{ flex: 1, backgroundColor: colors.bg }}>
       <ScreenHead title="Statistics" />
-      <ScrollView contentContainerStyle={{ padding: gutter, gap: 12, paddingBottom: 40 }}>
+      <ScrollView contentContainerStyle={{ ...page, padding: gutter, gap: 12, paddingBottom: 40 }}>
         <DeckPicker value={deckId} onChange={setDeckId} />
         <Segmented value={days} onChange={setDays} options={RANGES} />
         {stats.error && !s ? <ErrorBox message={(stats.error as Error).message || "Could not load your statistics"} onRetry={() => stats.refetch()} /> : null}

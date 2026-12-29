@@ -24,7 +24,7 @@ import {
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import * as Haptics from "expo-haptics";
 import { router } from "expo-router";
-import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
+import { SafeAreaProvider, SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { api } from "@/lib/api";
 import { groupThreads, searchThreads, sortThreads, type AiThread } from "@/lib/chatGroups";
@@ -70,7 +70,9 @@ export function AiChatDrawer({ open, current, onClose, onPick, onNew, onDeleted,
 }) {
   const st = useStyles();
   const { width: screen } = useWindowDimensions();
-  const width = drawerWidth(screen);
+  // A folding iPhone's clock strip can be on the left (beside another app).
+  const { left } = useSafeAreaInsets();
+  const width = drawerWidth(screen) + left;
   const reduce = useReduceMotion();
   const [shown, setShown] = useState(open);
   const [x] = useState(() => new Animated.Value(open ? 0 : -width));
@@ -103,7 +105,7 @@ export function AiChatDrawer({ open, current, onClose, onPick, onNew, onDeleted,
           <Animated.View style={[StyleSheet.absoluteFill, st.scrim, { opacity: scrim }]}>
             <Pressable style={{ flex: 1 }} onPress={onClose} accessibilityLabel="Close chats" testID="ai-drawer-scrim" />
           </Animated.View>
-          <Animated.View {...pan.panHandlers} style={[st.panel, { width, transform: [{ translateX: x }] }]}
+          <Animated.View {...pan.panHandlers} style={[st.panel, { width, paddingLeft: left, transform: [{ translateX: x }] }]}
             accessibilityViewIsModal onAccessibilityEscape={onClose} testID="ai-chats-drawer">
             <DrawerBody current={current} onPick={onPick} onNew={onNew} onDeleted={onDeleted} onError={onError} />
           </Animated.View>

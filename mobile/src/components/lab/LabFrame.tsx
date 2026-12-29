@@ -10,7 +10,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { ScreenHead } from "@/components/ScreenHead";
 import { ErrorBox, Loading } from "@/components/ui";
 import { SECTIONS, sectionOf } from "@/lib/lab/links";
-import { gutter, makeStyles, useColors } from "@/lib/theme";
+import { gutter, makeStyles, useColors, page } from "@/lib/theme";
 import { LabChip } from "./LabParts";
 
 export function LabFrame({ title, loading, failed, children, scroll = true }: {
@@ -26,7 +26,7 @@ export function LabFrame({ title, loading, failed, children, scroll = true }: {
   const current = sectionOf(usePathname());
   const body = failed ? <ErrorBox message="The lab could not load." /> : loading ? <Loading /> : children;
   return (
-    <SafeAreaView edges={["top"]} style={{ flex: 1, backgroundColor: colors.bg }}>
+    <SafeAreaView edges={["top", "left", "right"]} style={{ flex: 1, backgroundColor: colors.bg }}>
       <ScreenHead title={title} />
       <ScrollView horizontal showsHorizontalScrollIndicator={false} style={st.sectionsBox}
         contentContainerStyle={st.sections} accessibilityRole="tablist" accessibilityLabel="Lab">
@@ -46,6 +46,6 @@ export function LabFrame({ title, loading, failed, children, scroll = true }: {
 const useStyles = makeStyles((colors) => StyleSheet.create({
   // Its own height: a horizontal scroll view in a column is otherwise squeezed.
   sectionsBox: { flexGrow: 0, flexShrink: 0 },
-  sections: { gap: 8, paddingHorizontal: gutter, paddingBottom: 8 },
-  body: { padding: gutter, paddingTop: 4, gap: 12, paddingBottom: 48 },
+  sections: { ...page, gap: 8, paddingHorizontal: gutter, paddingBottom: 8 },
+  body: { ...page, padding: gutter, paddingTop: 4, gap: 12, paddingBottom: 48 },
 }));

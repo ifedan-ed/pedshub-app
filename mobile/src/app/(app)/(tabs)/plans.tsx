@@ -10,7 +10,7 @@ import { Card, Empty, ErrorBox } from "@/components/ui";
 import { Waiting } from "@/components/Skeleton";
 import { api } from "@/lib/api";
 import { countOf } from "@/lib/plural";
-import { gutter, makeStyles, useColors } from "@/lib/theme";
+import { gutter, makeStyles, useColors, page } from "@/lib/theme";
 import type { StudyPlanRow } from "@/lib/types";
 import { usePullRefresh } from "@/lib/pullRefresh";
 
@@ -20,8 +20,8 @@ export default function Plans() {
   const q = useQuery({ queryKey: ["plans"], queryFn: () => api.get<StudyPlanRow[]>("/study-plans/") });
   const pull = usePullRefresh(() => q.refetch());
   return (
-    <SafeAreaView edges={["top"]} style={{ flex: 1, backgroundColor: colors.bg }}>
-      <ScrollView contentContainerStyle={{ paddingBottom: 40 }}
+    <SafeAreaView edges={["top", "left", "right"]} style={{ flex: 1, backgroundColor: colors.bg }}>
+      <ScrollView contentContainerStyle={{ ...page, paddingBottom: 40 }}
         refreshControl={<RefreshControl refreshing={pull.refreshing} onRefresh={pull.onRefresh} tintColor={colors.primary} progressBackgroundColor={colors.card} />}>
         <Text style={st.h1}>Study plans</Text>
         {!q.data ? (q.error ? <ErrorBox message="Could not load study plans" onRetry={() => q.refetch()} /> : <Waiting query={q} />)

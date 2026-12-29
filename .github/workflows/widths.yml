@@ -1,0 +1,43 @@
+# The app's screens in a browser with sample data, their width changed with
+# work open (a folding iPhone opened and closed): mobile/e2e/width.spec.js.
+# Nothing is uploaded to a store or published, and no secret is used.
+name: Widths
+
+on:
+  push:
+    branches: ["iphone-duo", "**/iphone-duo"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: widths
+  cancel-in-progress: true
+
+env:
+  EXPO_NO_TELEMETRY: "1"
+  EXPO_PUBLIC_E2E: "1"
+
+jobs:
+  widths:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22, cache: npm, cache-dependency-path: mobile/package-lock.json }
+      - run: npm ci && npm install --no-save @playwright/test@1.63
+      - run: npx expo export -p web
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test -c e2e
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: widths
+          path: |
+            mobile/e2e/results-shots
+            mobile/e2e/results
+          retention-days: 7

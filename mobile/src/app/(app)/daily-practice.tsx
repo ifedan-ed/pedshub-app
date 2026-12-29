@@ -32,7 +32,7 @@ export default function DailyPracticeScreen() {
     start();
   }, []);
   return (
-    <SafeAreaView edges={["top"]} style={{ flex: 1, backgroundColor: colors.bg }}>
+    <SafeAreaView edges={["top", "left", "right"]} style={{ flex: 1, backgroundColor: colors.bg }}>
       <ScreenHead title="Daily practice" />
       {error ? (
         <View style={{ padding: gutter, gap: 12 }}>

@@ -11,7 +11,7 @@ import { Icon } from "@/components/Icon";
 import { Button, Empty, ErrorBox, Loading, tap, useToast } from "@/components/ui";
 import { api } from "@/lib/api";
 import { deckForest, rollUp, visibleNodes, type DeckNode } from "@/lib/decks";
-import { gutter, makeStyles, useColors } from "@/lib/theme";
+import { gutter, makeStyles, useColors, page } from "@/lib/theme";
 import type { Deck } from "@/lib/types";
 
 const plural = (n: number, one: string) => `${n} ${one}${n === 1 ? "" : "s"}`;
@@ -52,7 +52,7 @@ export default function AddDecks() {
   };
 
   return (
-    <SafeAreaView edges={["top"]} style={{ flex: 1, backgroundColor: colors.bg }}>
+    <SafeAreaView edges={["top", "left", "right"]} style={{ flex: 1, backgroundColor: colors.bg }}>
       <View style={st.head}>
         <Pressable onPress={() => router.back()} style={st.iconBtn} accessibilityLabel="Back"><Icon name="left" /></Pressable>
         <Text style={st.h1}>Decks available</Text>
@@ -60,7 +60,7 @@ export default function AddDecks() {
       {decks.isLoading && !decks.data ? <Loading /> : decks.error && !decks.data ? (
         <ErrorBox message={(decks.error as Error).message} onRetry={() => decks.refetch()} />
       ) : !rows.length ? <Empty icon="cards" title="No decks have been published yet." /> : (
-        <ScrollView contentContainerStyle={{ padding: gutter, gap: 8, paddingBottom: 40 }}>
+        <ScrollView contentContainerStyle={{ ...page, padding: gutter, gap: 8, paddingBottom: 40 }}>
           {rows.map((node) => {
             const d = node.deck;
             const kids = node.children.length;

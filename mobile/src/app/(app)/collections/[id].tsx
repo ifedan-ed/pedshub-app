@@ -14,7 +14,7 @@ import { itemPath } from "@/components/SaveToCollection";
 import { Sheet, SheetAction, useAfterClose } from "@/components/Sheet";
 import { Button, Card, ErrorBox, Loading, tap, useToast } from "@/components/ui";
 import { api } from "@/lib/api";
-import { gutter, makeStyles, useColors } from "@/lib/theme";
+import { gutter, makeStyles, useColors, page } from "@/lib/theme";
 import type { CollectionArticle, CollectionImage, CollectionRow } from "@/lib/types";
 import { usePullRefresh } from "@/lib/pullRefresh";
 import { LengthHint, tooLong } from "@/components/LengthHint";
@@ -77,12 +77,12 @@ export default function CollectionScreen() {
   const loading = !articles.data || !images.data;
   const empty = !loading && !articles.data!.length && !images.data!.length;
   return (
-    <SafeAreaView edges={["top"]} style={{ flex: 1, backgroundColor: colors.bg }}>
+    <SafeAreaView edges={["top", "left", "right"]} style={{ flex: 1, backgroundColor: colors.bg }}>
       <ScreenHead title={row?.title || "Collection"} right={
         <Pressable onPress={() => { tap(); setMenu(true); }} style={st.iconBtn} accessibilityLabel="More actions"><Icon name="more" /></Pressable>
       } />
       {articles.error || images.error ? <ErrorBox message="Could not open this collection" onRetry={refresh} /> : loading ? <Loading /> : (
-        <ScrollView contentContainerStyle={{ padding: gutter, gap: 12, paddingBottom: 40 }}
+        <ScrollView contentContainerStyle={{ ...page, padding: gutter, gap: 12, paddingBottom: 40 }}
           refreshControl={<RefreshControl refreshing={pull.refreshing} onRefresh={pull.onRefresh} tintColor={colors.primary} progressBackgroundColor={colors.card} />}>
           {empty ? <Text style={st.meta}>Nothing saved here yet.</Text> : null}
           {articles.data!.length ? (

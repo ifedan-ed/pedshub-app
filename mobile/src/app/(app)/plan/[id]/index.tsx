@@ -11,7 +11,7 @@ import { usePlan } from "@/components/PlanReading";
 import { ScreenHead } from "@/components/ScreenHead";
 import { Card, ErrorBox, Loading } from "@/components/ui";
 import { blockState } from "@/lib/plans";
-import { gutter, makeStyles, useColors } from "@/lib/theme";
+import { gutter, makeStyles, useColors, page } from "@/lib/theme";
 import { usePullRefresh } from "@/lib/pullRefresh";
 
 export default function PlanScreen() {
@@ -24,10 +24,10 @@ export default function PlanScreen() {
   useFocusEffect(useCallback(() => { q.refetch(); }, [q.refetch])); // eslint-disable-line react-hooks/exhaustive-deps
   const plan = q.data;
   return (
-    <SafeAreaView edges={["top"]} style={{ flex: 1, backgroundColor: colors.bg }}>
+    <SafeAreaView edges={["top", "left", "right"]} style={{ flex: 1, backgroundColor: colors.bg }}>
       <ScreenHead title={plan?.name || "Study plan"} />
       {!plan ? (q.error ? <ErrorBox message="Could not load this plan" onRetry={() => q.refetch()} /> : <Loading />) : (
-        <ScrollView contentContainerStyle={{ padding: gutter, gap: 12, paddingBottom: 40 }}
+        <ScrollView contentContainerStyle={{ ...page, padding: gutter, gap: 12, paddingBottom: 40 }}
           refreshControl={<RefreshControl refreshing={pull.refreshing} onRefresh={pull.onRefresh} tintColor={colors.primary} progressBackgroundColor={colors.card} />}>
           {plan.description ? <Text style={st.desc}>{plan.description}</Text> : null}
           {!plan.blocks.length ? <Text style={st.meta}>This plan has no blocks yet.</Text> : plan.blocks.map((b) => {

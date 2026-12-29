@@ -14,7 +14,7 @@ import { ScreenHead } from "@/components/ScreenHead";
 import { Button, Card, ErrorBox, Loading, Segmented, useToast } from "@/components/ui";
 import { api } from "@/lib/api";
 import { markReading } from "@/lib/plans";
-import { gutter, makeStyles, useColors } from "@/lib/theme";
+import { gutter, makeStyles, useColors, page } from "@/lib/theme";
 import type { SessionRow } from "@/lib/types";
 import { usePullRefresh } from "@/lib/pullRefresh";
 
@@ -63,7 +63,7 @@ export default function BlockScreen() {
 
   if (!plan.data || !block) {
     return (
-      <SafeAreaView edges={["top"]} style={{ flex: 1, backgroundColor: colors.bg }}>
+      <SafeAreaView edges={["top", "left", "right"]} style={{ flex: 1, backgroundColor: colors.bg }}>
         <ScreenHead title="Block" />
         {plan.error ? <ErrorBox message="Could not load this plan" onRetry={() => plan.refetch()} />
           : plan.data ? <ErrorBox message="This block is not part of the plan." /> : <Loading />}
@@ -75,9 +75,9 @@ export default function BlockScreen() {
   const answered = session?.answered || 0;
 
   return (
-    <SafeAreaView edges={["top", "bottom"]} style={{ flex: 1, backgroundColor: colors.bg }}>
+    <SafeAreaView edges={["top", "bottom", "left", "right"]} style={{ flex: 1, backgroundColor: colors.bg }}>
       <ScreenHead title={block.title} />
-      <ScrollView contentContainerStyle={{ padding: gutter, gap: 14, paddingBottom: 30 }}
+      <ScrollView contentContainerStyle={{ ...page, padding: gutter, gap: 14, paddingBottom: 30 }}
         refreshControl={<RefreshControl refreshing={pull.refreshing} onRefresh={pull.onRefresh} tintColor={colors.primary} progressBackgroundColor={colors.card} />}>
         <Text style={st.crumb}>{plan.data.name} · Block {index + 1} of {blocks.length}</Text>
 
@@ -131,8 +131,10 @@ export default function BlockScreen() {
         </Card>
       </ScrollView>
       <View style={st.foot}>
-        <Button small icon="left" label="Previous" disabled={!prev} onPress={() => prev && toBlock(prev)} style={{ flex: 1 }} />
-        <Button small label="Next block" disabled={!next} onPress={() => next && toBlock(next)} style={{ flex: 1 }} testID="next-block" />
+        <View style={st.footIn}>
+          <Button small icon="left" label="Previous" disabled={!prev} onPress={() => prev && toBlock(prev)} style={{ flex: 1 }} />
+          <Button small label="Next block" disabled={!next} onPress={() => next && toBlock(next)} style={{ flex: 1 }} testID="next-block" />
+        </View>
       </View>
     </SafeAreaView>
   );
@@ -147,5 +149,6 @@ const useStyles = makeStyles((colors) => StyleSheet.create({
   track: { height: 6, borderRadius: 3, backgroundColor: colors.strong, overflow: "hidden" },
   fill: { height: 6, backgroundColor: colors.primary },
   actions: { flexDirection: "row", gap: 10 },
-  foot: { flexDirection: "row", gap: 10, padding: 12, backgroundColor: colors.card, borderTopWidth: 1, borderTopColor: colors.border },
+  foot: { backgroundColor: colors.card, borderTopWidth: 1, borderTopColor: colors.border },
+  footIn: { ...page, flexDirection: "row", gap: 10, padding: 12 },
 }));

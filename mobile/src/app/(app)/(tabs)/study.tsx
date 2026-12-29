@@ -10,7 +10,7 @@ import { Waiting } from "@/components/Skeleton";
 import { api } from "@/lib/api";
 import { countOf } from "@/lib/plural";
 import { quickSession, type State } from "@/lib/sessions";
-import { gutter, makeStyles, useColors } from "@/lib/theme";
+import { gutter, makeStyles, useColors, page } from "@/lib/theme";
 import type { SessionRow } from "@/lib/types";
 import { usePullRefresh } from "@/lib/pullRefresh";
 
@@ -39,8 +39,8 @@ export default function Study() {
   };
 
   return (
-    <SafeAreaView edges={["top"]} style={{ flex: 1, backgroundColor: colors.bg }}>
-      <ScrollView contentContainerStyle={{ paddingBottom: 40 }}
+    <SafeAreaView edges={["top", "left", "right"]} style={{ flex: 1, backgroundColor: colors.bg }}>
+      <ScrollView contentContainerStyle={{ ...page, paddingBottom: 40 }}
         refreshControl={<RefreshControl refreshing={pull.refreshing} onRefresh={pull.onRefresh} tintColor={colors.primary} progressBackgroundColor={colors.card} />}>
         <Text style={st.h1}>Study</Text>
         <View style={{ paddingHorizontal: gutter, gap: 10 }}>

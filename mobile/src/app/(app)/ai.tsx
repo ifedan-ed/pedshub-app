@@ -54,7 +54,7 @@ import { useSteadyText } from "@/lib/steadyText";
 import { FadeIn } from "@/components/FadeIn";
 import { stripPictureMarkers, tailRoom } from "@/lib/aiReading";
 import { offersCopy, plainText } from "@/lib/reading";
-import { gutter, makeStyles, useColors } from "@/lib/theme";
+import { gutter, makeStyles, useColors, page } from "@/lib/theme";
 
 // A PubMed source carries its paper (reference, passage, link); the rest are the library's own.
 type Citation = { marker: string; kind: string; id: number | string; section_id?: string | null; title: string; paper?: Paper };
@@ -315,7 +315,7 @@ export default function AiMode() {
   let lastAsked = -1;
   drawn.forEach((m, i) => { if (m.role === "user") lastAsked = i; });
   return (
-    <SafeAreaView edges={["top", "bottom"]} style={{ flex: 1, backgroundColor: colors.bg }}>
+    <SafeAreaView edges={["top", "bottom", "left", "right"]} style={{ flex: 1, backgroundColor: colors.bg }}>
       <ScreenHead title="AI Mode" right={
         <View style={{ flexDirection: "row" }}>
           <Pressable onPress={() => { tap(); startThread(); }} style={st.iconBtn} accessibilityLabel="New chat"><Icon name="edit" size={22} /></Pressable>
@@ -323,7 +323,7 @@ export default function AiMode() {
         </View>
       } />
       <KeyboardRoom>
-        <ScrollView ref={scroll} contentContainerStyle={{ padding: gutter, gap: 14, paddingBottom: 24 }} keyboardShouldPersistTaps="handled" {...fieldInView}
+        <ScrollView ref={scroll} contentContainerStyle={{ ...page, padding: gutter, gap: 14, paddingBottom: 24 }} keyboardShouldPersistTaps="handled" {...fieldInView}
           onScroll={onScroll} scrollEventThrottle={32}
           onLayout={(e) => setViewH(Math.round(e.nativeEvent.layout.height))}>
           {opening ? (
@@ -388,9 +388,11 @@ export default function AiMode() {
           </View>
         ) : null}
         <View style={st.composer}>
-          <TextInput style={st.input} value={draft} onChangeText={(text) => { setDraft(text); setFull(false); }} multiline placeholder="Ask about anything in your library…"
-            placeholderTextColor={colors.subtle} accessibilityLabel="Ask AI Mode" testID="ai-ask-box" />
-          <Button kind="primary" label={sending ? "Asking…" : "Ask"} small disabled={sending || opening || !draft.trim() || blocked} onPress={() => ask(draft)} />
+          <View style={st.composerIn}>
+            <TextInput style={st.input} value={draft} onChangeText={(text) => { setDraft(text); setFull(false); }} multiline placeholder="Ask about anything in your library…"
+              placeholderTextColor={colors.subtle} accessibilityLabel="Ask AI Mode" testID="ai-ask-box" />
+            <Button kind="primary" label={sending ? "Asking…" : "Ask"} small disabled={sending || opening || !draft.trim() || blocked} onPress={() => ask(draft)} />
+          </View>
         </View>
       </KeyboardRoom>
 
@@ -571,6 +573,7 @@ const useStyles = makeStyles((colors) => StyleSheet.create({
   builtTitle: { color: colors.correctFg, fontWeight: "800", fontSize: 15 },
   // Under the answer's last line, its icon on the words' left edge.
   copy: { marginTop: 4, marginLeft: -8, marginBottom: -8 },
-  composer: { flexDirection: "row", alignItems: "flex-end", gap: 10, padding: 12, backgroundColor: colors.card, borderTopWidth: 1, borderTopColor: colors.border },
+  composer: { backgroundColor: colors.card, borderTopWidth: 1, borderTopColor: colors.border },
+  composerIn: { ...page, flexDirection: "row", alignItems: "flex-end", gap: 10, padding: 12 },
   input: { flex: 1, minHeight: 44, maxHeight: 140, borderRadius: 12, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.bg, paddingHorizontal: 12, paddingVertical: 10, fontSize: 15.5, color: colors.text },
 }));

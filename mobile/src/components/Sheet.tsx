@@ -38,7 +38,7 @@ export function Sheet({ open, title, onClose, onClosed, children, tall }: {
     <Modal visible={open} transparent animationType="slide" onRequestClose={onClose} onDismiss={onClosed} statusBarTranslucent>
       <KeyboardRoom>
         <Pressable style={st.backdrop} onPress={onClose} accessibilityLabel={`Close ${title}`} />
-        <View style={[st.panel, tall && st.tall, { paddingBottom: Math.max(insets.bottom, 14) }]}>
+        <View style={[st.panel, tall && st.tall, { paddingBottom: Math.max(insets.bottom, 14), paddingLeft: insets.left, paddingRight: insets.right }]}>
           <View style={st.head}>
             <Text style={st.title} numberOfLines={1}>{title}</Text>
             <Pressable onPress={onClose} style={st.close} accessibilityRole="button" accessibilityLabel={`Close ${title}`}>

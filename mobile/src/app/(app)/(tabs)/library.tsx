@@ -17,7 +17,7 @@ import { SkeletonList, Waiting } from "@/components/Skeleton";
 import { api } from "@/lib/api";
 // A summary inside an article's row: its cross-references as their words.
 import { plainLine as plain } from "@/lib/crossRefs";
-import { gutter, makeStyles, useColors } from "@/lib/theme";
+import { gutter, makeStyles, useColors, page } from "@/lib/theme";
 import type { ArticleRow, Category } from "@/lib/types";
 import { LABS_SHELF } from "@lab/labs";
 
@@ -97,19 +97,21 @@ export default function Library() {
   const openArticle = (a: ArticleRow) => router.push({ pathname: "/article/[ref]", params: term ? { ref: String(a.id), q: term } : { ref: String(a.id) } });
 
   return (
-    <SafeAreaView edges={["top"]} style={{ flex: 1, backgroundColor: colors.bg }}>
-      <Text style={st.h1}>Library</Text>
-      <View style={st.search}>
-        <Icon name="search" size={18} color={colors.subtle} />
-        <TextInput style={st.input} value={text} onChangeText={setText} placeholder="Search articles" placeholderTextColor={colors.subtle}
-          autoCorrect={false} clearButtonMode="while-editing" returnKeyType="search" accessibilityLabel="Search articles" />
+    <SafeAreaView edges={["top", "left", "right"]} style={{ flex: 1, backgroundColor: colors.bg }}>
+      <View style={page}>
+        <Text style={st.h1}>Library</Text>
+        <View style={st.search}>
+          <Icon name="search" size={18} color={colors.subtle} />
+          <TextInput style={st.input} value={text} onChangeText={setText} placeholder="Search articles" placeholderTextColor={colors.subtle}
+            autoCorrect={false} clearButtonMode="while-editing" returnKeyType="search" accessibilityLabel="Search articles" />
+        </View>
       </View>
       {/* Offline with no article list saved, the folders still show: Labs works offline. */}
       {!list.data && !list.error && list.fetchStatus !== "paused" ? <SkeletonList /> : list.error && !list.data ? <ErrorBox message={(list.error as Error).message} onRetry={() => list.refetch()} /> : term ? (
         <FlatList
           data={matches}
           keyExtractor={(a) => String(a.id)}
-          contentContainerStyle={{ padding: gutter, gap: 8, paddingBottom: 40 }}
+          contentContainerStyle={{ ...page, padding: gutter, gap: 8, paddingBottom: 40 }}
           keyboardShouldPersistTaps="handled"
           ListEmptyComponent={debounced === term && !ranked.isFetching ? <Empty icon="book" title={`Nothing matches “${term}”.`} /> : <Loading />}
           renderItem={({ item: a }) => (
@@ -123,7 +125,7 @@ export default function Library() {
         <FlatList
           data={rows}
           keyExtractor={(r) => (r.kind === "folder" ? `c${r.cat.id}` : r.kind === "article" ? `a${r.article.id}` : r.kind === "lab" ? `l${r.lab.id}` : SHELF)}
-          contentContainerStyle={{ padding: gutter, paddingTop: 10, gap: 8, paddingBottom: 40 }}
+          contentContainerStyle={{ ...page, padding: gutter, paddingTop: 10, gap: 8, paddingBottom: 40 }}
           ListHeaderComponent={path.length ? (
             <View style={{ gap: 6, marginBottom: 4 }}>
               <Pressable onPress={() => { tap(); setPath((p) => p.slice(0, -1)); }} style={st.back} accessibilityRole="button"

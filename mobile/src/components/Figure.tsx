@@ -112,7 +112,7 @@ export function FigureViewer({ path, alt, aspect, attemptId, onClose }: {
 
   return (
     <Modal visible animationType="fade" onRequestClose={onClose} statusBarTranslucent supportedOrientations={["portrait", "landscape"]}>
-      <GestureHandlerRootView style={[st.root, { paddingTop: insets.top, paddingBottom: insets.bottom }]}>
+      <GestureHandlerRootView style={[st.root, { paddingTop: insets.top, paddingBottom: insets.bottom, paddingLeft: insets.left, paddingRight: insets.right }]}>
         <View style={st.bar}>
           {hasPanel ? (
             <Pressable onPress={() => setDescribed((v) => !v)} style={[st.tool, described && st.toolOn]} accessibilityRole="button" accessibilityState={{ selected: described }}>
@@ -198,7 +198,7 @@ export function DrawnFigureViewer({ src, title, alt, aspect, onClose }: {
   const figure: Figure = { path: "", src, title: heading };
   return (
     <Modal visible animationType="fade" onRequestClose={onClose} statusBarTranslucent supportedOrientations={["portrait", "landscape"]}>
-      <GestureHandlerRootView style={[st.root, { paddingTop: insets.top, paddingBottom: insets.bottom }]}>
+      <GestureHandlerRootView style={[st.root, { paddingTop: insets.top, paddingBottom: insets.bottom, paddingLeft: insets.left, paddingRight: insets.right }]}>
         <View style={st.bar}>
           {heading || said ? (
             <Pressable onPress={() => setDescribed((v) => !v)} style={[st.tool, described && st.toolOn]} accessibilityRole="button" accessibilityState={{ selected: described }}>

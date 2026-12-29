@@ -14,7 +14,7 @@
 // there. The introduction (the article's own text above its sections) is
 // drawn under the summary, as on the website, so it is lit when it is read.
 import { memo, useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
-import { FlatList, Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from "react-native";
+import { FlatList, Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View, type ViewToken } from "react-native";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { router, useLocalSearchParams } from "expo-router";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
@@ -37,7 +37,7 @@ import { INTRO } from "@/lib/listen/plan";
 import { send } from "@/lib/outbox";
 import { learnPictureSizes } from "@/lib/pictureShape";
 import { hitPattern } from "@/lib/searchHit";
-import { gutter, makeStyles, useColors } from "@/lib/theme";
+import { gutter, makeStyles, useColors, page } from "@/lib/theme";
 import type { Section } from "@/lib/types";
 
 const VIEWS: [string, string][] = [["short", "Summary"], ["long", "Long"], ["clinical", "Clinical"]];
@@ -57,6 +57,9 @@ const SETTLE_UNDRAWN = 12;
 type Row = { key: string; section: string; title: string; sub: boolean } | { key: string; section: string; text: string; last: boolean };
 
 /** A section's title row: lit when Listen reads it, with a bar beside it while its section is being read. */
+/** A paragraph on the screen: its row, its anchor, and how far its top is below the list's. */
+type Place = { index: number; id: string; off: number; height: number };
+
 const TitleRow = memo(function TitleRow({ rowKey, section, title, sub }: { rowKey: string; section: string; title: string; sub: boolean }) {
   const reading = useSyncExternalStore(
     useCallback((fn: () => void) => paint.subscribe("*", fn), []),
@@ -81,7 +84,8 @@ export default function ArticleScreen() {
   const qc = useQueryClient();
   const toast = useToast();
   const insets = useSafeAreaInsets();
-  const { width } = useWindowDimensions();
+  // The room between the screen's sides: a folding iPhone keeps a strip down one side for the clock.
+  const width = useWindowDimensions().width - insets.left - insets.right;
   // The library list names the articles this one links to (the text picks
   // the names up itself), so its loading never redraws this screen.
   useQuery({ queryKey: ["articles"], queryFn: () => api.get<{ id: number; slug: string; title: string }[]>("/articles/").then((l) => { learnArticleTitles(l); return l; }), staleTime: 600_000, notifyOnChangeProps: [] });
@@ -155,11 +159,15 @@ export default function ArticleScreen() {
   const goTo = useCallback((index: number) => list.current?.scrollToIndex({ index, animated: true, viewOffset: 8 }), []);
   // Where the list is scrolled to, for settle().
   const scrollY = useRef(0);
+  const headerHeight = useRef(0);
+  const listeningNow = useRef(false);
   const rowsNow = useRef(rows);
   useEffect(() => { rowsNow.current = rows; }, [rows]);
   const settling = useRef<ReturnType<typeof setTimeout> | null>(null);
   // The row a jump (not Listen) is going to, until it lands or the reader scrolls.
   const jumping = useRef<number | null>(null);
+  // The paragraph a change of width is putting back at the top.
+  const holding = useRef<Place | null>(null);
   // A jump lands on its row. scrollToIndex aims by the rows' sizes as they
   // are known when it starts, and the rows drawn on the way change them, so
   // it can stop short or go past (by half a screen and more in the web
@@ -175,16 +183,19 @@ export default function ArticleScreen() {
     settling.current = setTimeout(() => {
       settling.current = null;
       const key = rowsNow.current[index]?.key;
-      const node = key ? anchor(`${key}:row`) : null;
+      // The paragraph being kept at the top (below), or the row itself.
+      const kept = holding.current?.index === index ? holding.current : null;
+      const node = key ? (kept && anchor(kept.id)) || anchor(`${key}:row`) : null;
       const wrap = listWrap.current;
       if (!node || !wrap) {
         if (undrawn > 1) { goTo(index); settleOn(index, left, undrawn - 1); }
         return;
       }
-      wrap.measureInWindow((_x, top) => node.measureInWindow((_x2, y) => {
-        const off = y - top - 8;
+      wrap.measureInWindow((_x, top) => node.measureInWindow((_x2, y, _w, h) => {
+        // As far into the paragraph as it was: its height has changed with the width.
+        const off = y - top - (kept ? (kept.off < 0 ? kept.off * h / kept.height : kept.off) : 8);
         // On its row: the jump is over.
-        if (Math.abs(off) <= 4) { if (jumping.current === index) jumping.current = null; return; }
+        if (Math.abs(off) <= 4) { if (jumping.current === index) jumping.current = null; holding.current = null; return; }
         list.current?.scrollToOffset({ offset: Math.max(0, scrollY.current + off), animated: false });
         if (left > 1) settleOn(index, left - 1, undrawn);
       }));
@@ -194,16 +205,65 @@ export default function ArticleScreen() {
     if (settling.current) clearTimeout(settling.current);
     settling.current = null;
     jumping.current = null;
+    holding.current = null;
   };
   useEffect(() => stopSettling, []);
 
+  // A window that changes width (a folding iPhone opened or closed) wraps the
+  // text anew, and the same offset is then another paragraph. So the
+  // paragraph at the top is noted once a scroll has come to rest (a row holds
+  // several: the blocks Listen anchors), and put back there when the width
+  // changes. Nothing to do at the article's top, and Listen keeps the spoken
+  // line in sight itself.
+  const topRow = useRef<number | null>(null);
+  const onViewable = useCallback(({ viewableItems }: { viewableItems: ViewToken[] }) => { topRow.current = viewableItems[0]?.index ?? null; }, []);
+  const place = useRef<Place | null>(null);
+  const noting = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const notePlace = () => {
+    if (noting.current) clearTimeout(noting.current);
+    noting.current = setTimeout(() => {
+      const wrap = listWrap.current;
+      const first = topRow.current;
+      if (!wrap || first == null || jumping.current != null) return;
+      wrap.measureInWindow((_x, top) => {
+        let found = false;
+        for (let index = first; index < Math.min(first + 3, rowsNow.current.length); index++) {
+          for (let b = 0; ; b++) {
+            const id = `${rowsNow.current[index].key}:b${b}`;
+            const node = anchor(id);
+            if (!node) break;
+            node.measureInWindow((_x2, y, _w, h) => {
+              if (found || y + h <= top + 1) return;
+              found = true;
+              place.current = { index, id, off: y - top, height: h };
+            });
+          }
+        }
+      });
+    }, 300);
+  };
+  useEffect(() => () => { if (noting.current) clearTimeout(noting.current); }, []);
+  const widthWas = useRef(width);
+  useEffect(() => {
+    if (widthWas.current === width) return;
+    widthWas.current = width;
+    if (noting.current) clearTimeout(noting.current);
+    const at = place.current;
+    if (!at || scrollY.current <= headerHeight.current || listeningNow.current) return;
+    tries.current = 0;
+    jumping.current = at.index;
+    holding.current = at;
+    list.current?.scrollToIndex({ index: at.index, animated: false, viewOffset: 8 });
+    settle(at.index);
+  }, [width, settle]);
+
   // Listen (components/listen/useArticleListen).
-  const headerHeight = useRef(0);
   const listenRows: ListenRow[] = useMemo(() => rows.map((r) => ("title" in r
     ? { key: r.key, section: r.section, title: r.title } : { key: r.key, section: r.section, text: r.text })), [rows]);
   const listWrap = useRef<View>(null);
   const listen = useArticleListen({ article: a, sections: shown, rows: listenRows, rowIndex, list, listWrap, view: current, headerHeight });
   const listening = !!listen.engine && !!listen.state;
+  useEffect(() => { listeningNow.current = listening; }, [listening]);
   const copy = listen.config?.copy;
   const measureList = () => listWrap.current?.measureInWindow((_x, y, _w, h) => listen.setListBox(y, h));
 
@@ -215,6 +275,7 @@ export default function ArticleScreen() {
     const index = rowOf[id];
     tries.current = 0;
     jumping.current = index ?? null;
+    holding.current = null;
     if (index != null) setTimeout(() => { goTo(index); settle(index); }, 250);
   };
 
@@ -251,7 +312,7 @@ export default function ArticleScreen() {
   const dockBottom = inPlan ? 8 : 8 + insets.bottom;
 
   return (
-    <SafeAreaView edges={["top"]} style={{ flex: 1, backgroundColor: colors.card }}>
+    <SafeAreaView edges={["top", "left", "right"]} style={{ flex: 1, backgroundColor: colors.card }}>
       <View style={st.head}>
         <Pressable onPress={() => router.back()} style={st.iconBtn} accessibilityLabel="Back"><Icon name="left" /></Pressable>
         <Text style={st.headTitle} numberOfLines={1}>{a?.title || "Article"}</Text>
@@ -282,15 +343,17 @@ export default function ArticleScreen() {
                   <Markdown size={16.5} highlight={searched} section={item.section} row={item.key}>{item.text}</Markdown>
                 </View>
               ))}
-            contentContainerStyle={{ padding: gutter, paddingBottom: 50 + (listening ? listen.dockHeight + 24 : 0) }}
+            contentContainerStyle={{ ...page, padding: gutter, paddingBottom: 50 + (listening ? listen.dockHeight + 24 : 0) }}
             initialNumToRender={6}
             maxToRenderPerBatch={6}
             windowSize={7}
             scrollEventThrottle={32}
+            onViewableItemsChanged={onViewable}
             onScroll={(e) => {
               const y = e.nativeEvent.contentOffset.y;
               scrollY.current = y;
               listen.onScroll(y);
+              notePlace();
               const gone = y > headerHeight.current - 20;
               if (gone !== headerGone) setHeaderGone(gone);
             }}

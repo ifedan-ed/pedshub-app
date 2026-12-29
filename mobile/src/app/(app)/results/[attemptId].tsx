@@ -22,7 +22,7 @@ import { Sheet } from "@/components/Sheet";
 import { Button, ErrorBox, Loading, tap } from "@/components/ui";
 import { api } from "@/lib/api";
 import { explanationWords, offersCopy } from "@/lib/reading";
-import { gutter, makeStyles, useColors } from "@/lib/theme";
+import { gutter, makeStyles, useColors, page } from "@/lib/theme";
 import type { AttemptAnswer, AttemptDetail } from "@/lib/types";
 
 type Responses = { sample_size: number; options: { option: string; percentage: number }[] };
@@ -73,7 +73,7 @@ export default function Review() {
 
   if (!d || !a) {
     return (
-      <SafeAreaView edges={["top"]} style={{ flex: 1, backgroundColor: colors.bg }}>
+      <SafeAreaView edges={["top", "left", "right"]} style={{ flex: 1, backgroundColor: colors.bg }}>
         <Header title="Review" onClose={close} />
         {query.error ? <ErrorBox message={(query.error as Error).message || "Not found"} onRetry={() => query.refetch()} />
           : d ? <ErrorBox message="This session has no questions." /> : <Loading />}
@@ -84,7 +84,7 @@ export default function Review() {
   const last = at === answers.length - 1;
 
   return (
-    <SafeAreaView edges={["top", "bottom"]} style={{ flex: 1, backgroundColor: colors.bg }}>
+    <SafeAreaView edges={["top", "bottom", "left", "right"]} style={{ flex: 1, backgroundColor: colors.bg }}>
       <Header title="Review" sub={`${at + 1} of ${answers.length} · ${d.mode === "study" ? "Learning" : "Exam"}`} onClose={close}
         right={
           <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
@@ -94,7 +94,7 @@ export default function Review() {
         } />
       <View style={st.progress}><View style={[st.progressFill, { width: `${(100 * (at + 1)) / answers.length}%` }]} /></View>
 
-      <ScrollView ref={scroll} contentContainerStyle={{ padding: gutter, paddingBottom: 30 }}>
+      <ScrollView ref={scroll} contentContainerStyle={{ ...page, padding: gutter, paddingBottom: 30 }}>
         <View style={[st.verdict, state === "right" ? st.verdictRight : state === "wrong" ? st.verdictWrong : null]} testID="review-verdict">
           <Icon name={state === "right" ? "tickFill" : state === "wrong" ? "x" : "info"} size={16}
             color={state === "right" ? colors.ok : state === "wrong" ? colors.danger : colors.muted} />
@@ -175,10 +175,12 @@ export default function Review() {
       </ScrollView>
 
       <View style={st.foot}>
-        <Pressable onPress={() => at > 0 && go(at - 1)} disabled={at === 0} style={[st.prev, at === 0 && { opacity: 0.4 }]} accessibilityLabel="Previous question">
-          <Icon name="left" />
-        </Pressable>
-        <Button kind="primary" label={last ? "Done" : "Next"} small onPress={() => (last ? close() : go(at + 1))} style={{ flex: 1 }} testID="review-next" />
+        <View style={st.footIn}>
+          <Pressable onPress={() => at > 0 && go(at - 1)} disabled={at === 0} style={[st.prev, at === 0 && { opacity: 0.4 }]} accessibilityLabel="Previous question">
+            <Icon name="left" />
+          </Pressable>
+          <Button kind="primary" label={last ? "Done" : "Next"} small onPress={() => (last ? close() : go(at + 1))} style={{ flex: 1 }} testID="review-next" />
+        </View>
       </View>
 
       <Modal visible={mapOpen} transparent animationType="fade" onRequestClose={() => setMapOpen(false)}>
@@ -261,7 +263,8 @@ const useStyles = makeStyles((colors) => StyleSheet.create({
   explCopy: { marginTop: -8, marginRight: -8 },
   keyTitle: { color: colors.text, fontWeight: "800", marginBottom: 4 },
   key: { color: colors.text, fontSize: 15, lineHeight: 21, marginBottom: 3 },
-  foot: { flexDirection: "row", gap: 10, padding: 12, backgroundColor: colors.card, borderTopWidth: 1, borderTopColor: colors.border },
+  foot: { backgroundColor: colors.card, borderTopWidth: 1, borderTopColor: colors.border },
+  footIn: { ...page, flexDirection: "row", gap: 10, padding: 12 },
   prev: { width: 44, height: 40, borderRadius: 10, borderWidth: 1, borderColor: colors.border, alignItems: "center", justifyContent: "center" },
   backdrop: { flex: 1, backgroundColor: colors.scrim, justifyContent: "flex-end" },
   map: { backgroundColor: colors.card, borderTopLeftRadius: 20, borderTopRightRadius: 20, padding: 18, paddingBottom: 34 },

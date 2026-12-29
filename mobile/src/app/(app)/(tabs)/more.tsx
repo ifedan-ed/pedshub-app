@@ -10,7 +10,7 @@ import { Button, Card, SectionTitle } from "@/components/ui";
 import { api } from "@/lib/api";
 import { flush, pending } from "@/lib/outbox";
 import { useSession } from "@/lib/session";
-import { gutter, makeStyles, useColors } from "@/lib/theme";
+import { gutter, makeStyles, useColors, page } from "@/lib/theme";
 import type { ExamList, Me } from "@/lib/types";
 
 function Row({ icon, title, sub, onPress }: { icon: IconName; title: string; sub?: string; onPress: () => void }) {
@@ -46,8 +46,8 @@ export default function More() {
   const me = useQuery({ queryKey: ["me"], queryFn: () => api.get<Me>("/auth/me") });
   const exams = useQuery({ queryKey: ["exams"], queryFn: () => api.get<ExamList>("/exams/") });
   return (
-    <SafeAreaView edges={["top"]} style={{ flex: 1, backgroundColor: colors.bg }}>
-      <ScrollView contentContainerStyle={{ paddingBottom: 40 }}>
+    <SafeAreaView edges={["top", "left", "right"]} style={{ flex: 1, backgroundColor: colors.bg }}>
+      <ScrollView contentContainerStyle={{ ...page, paddingBottom: 40 }}>
         <Text style={st.h1}>More</Text>
         <View style={{ paddingHorizontal: gutter }}>
           <Card style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>

@@ -14,7 +14,7 @@ import { ScreenHead } from "@/components/ScreenHead";
 import { Button, ErrorBox, Loading, tap, useToast } from "@/components/ui";
 import * as DS from "@/lib/deckStudy";
 import { plainWikiText } from "@/lib/highlights";
-import { gutter, makeStyles, useColors } from "@/lib/theme";
+import { gutter, makeStyles, useColors, page } from "@/lib/theme";
 
 const LIMIT = 50;
 
@@ -80,7 +80,7 @@ export default function MyCards() {
   const n = chosen.size;
 
   return (
-    <SafeAreaView edges={["top", "bottom"]} style={{ flex: 1, backgroundColor: colors.bg }}>
+    <SafeAreaView edges={["top", "bottom", "left", "right"]} style={{ flex: 1, backgroundColor: colors.bg }}>
       <ScreenHead title="Your cards" />
       <View style={{ paddingHorizontal: gutter, gap: 8, paddingBottom: 8 }}>
         <View style={st.search}>
@@ -123,7 +123,7 @@ export default function MyCards() {
         <FlatList
           data={cards}
           keyExtractor={(c) => String(c.id)}
-          contentContainerStyle={{ paddingHorizontal: gutter, paddingBottom: 30, gap: 6 }}
+          contentContainerStyle={{ ...page, paddingHorizontal: gutter, paddingBottom: 30, gap: 6 }}
           onEndReached={() => { if (list.hasNextPage && !list.isFetchingNextPage) list.fetchNextPage(); }}
           onEndReachedThreshold={0.5}
           ListEmptyComponent={list.isLoading ? <Loading /> : <Text style={st.none}>No cards match.</Text>}

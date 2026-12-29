@@ -10,7 +10,7 @@ import { Icon } from "@/components/Icon";
 import { Card, Loading, useToast } from "@/components/ui";
 import { api } from "@/lib/api";
 import { flush } from "@/lib/outbox";
-import { gutter, makeStyles, useColors } from "@/lib/theme";
+import { gutter, makeStyles, useColors, page } from "@/lib/theme";
 import type { ExamList } from "@/lib/types";
 
 export default function ExamPicker() {
@@ -39,12 +39,12 @@ export default function ExamPicker() {
   };
 
   return (
-    <SafeAreaView edges={["top"]} style={{ flex: 1, backgroundColor: colors.bg }}>
+    <SafeAreaView edges={["top", "left", "right"]} style={{ flex: 1, backgroundColor: colors.bg }}>
       <View style={st.head}>
         <Pressable onPress={() => router.back()} style={st.iconBtn} accessibilityLabel="Back"><Icon name="left" /></Pressable>
         <Text style={st.h1}>Studying for</Text>
       </View>
-      <ScrollView contentContainerStyle={{ padding: gutter, gap: 10 }}>
+      <ScrollView contentContainerStyle={{ ...page, padding: gutter, gap: 10 }}>
         {q.isLoading ? <Loading /> : (q.data?.exams || []).map((e) => {
           const current = e.id === q.data?.active_exam_id;
           const empty = !e.question_count;

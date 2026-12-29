@@ -20,7 +20,7 @@ import { Button, Card, ErrorBox, Loading, Segmented, tap } from "@/components/ui
 import { api } from "@/lib/api";
 import { questionTime, totalTime } from "@/lib/duration";
 import { pageOf } from "@/lib/paging";
-import { gutter, makeStyles, useColors } from "@/lib/theme";
+import { gutter, makeStyles, useColors, page } from "@/lib/theme";
 import type { AnswerSplit, CategoryScores, Completion, FocusArea, OverTime, Readiness, Recommendations, SessionRow } from "@/lib/types";
 
 type Tab = "performance" | "recommendations" | "session";
@@ -53,9 +53,9 @@ export default function Analysis() {
   const d = rec.data;
 
   return (
-    <SafeAreaView edges={["top"]} style={{ flex: 1, backgroundColor: colors.bg }}>
+    <SafeAreaView edges={["top", "left", "right"]} style={{ flex: 1, backgroundColor: colors.bg }}>
       <ScreenHead title="Analysis" />
-      <ScrollView contentContainerStyle={{ padding: gutter, gap: 14, paddingBottom: 40 }}>
+      <ScrollView contentContainerStyle={{ ...page, padding: gutter, gap: 14, paddingBottom: 40 }}>
         <Text style={st.h1}>Your performance analysis{d?.exam_name ? <Text style={{ color: colors.primary }}> for {d.exam_name}</Text> : null}</Text>
         <Segmented value={tab} onChange={setTab} options={[["performance", "Performance"], ["recommendations", "Topics"], ["session", "Sessions"]]} />
         {rec.error && !d ? <ErrorBox message="Could not load your analysis" onRetry={() => rec.refetch()} />

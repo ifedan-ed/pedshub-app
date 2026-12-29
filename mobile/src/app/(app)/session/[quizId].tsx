@@ -32,7 +32,7 @@ import { askOnceAfterFinish } from "@/lib/push";
 import { enqueue, flush, pending, send } from "@/lib/outbox";
 import { demoSnapshot, STORE_DEMO } from "@/lib/storeDemo";
 import { explanationWords, offersCopy } from "@/lib/reading";
-import { gutter, makeStyles, shadow, useColors } from "@/lib/theme";
+import { gutter, makeStyles, shadow, useColors, page } from "@/lib/theme";
 import type { Progress, QuizDetail } from "@/lib/types";
 
 const SESSION_ID = `app-${Math.random().toString(36).slice(2, 10)}`;
@@ -493,7 +493,7 @@ function Player({ id, start }: { id: number; start: Snapshot }) {
   const last = idx === questions.length - 1;
 
   return (
-    <SafeAreaView edges={["top", "bottom"]} style={{ flex: 1, backgroundColor: colors.bg }} onTouchStart={away.seen}>
+    <SafeAreaView edges={["top", "bottom", "left", "right"]} style={{ flex: 1, backgroundColor: colors.bg }} onTouchStart={away.seen}>
       <Header
         title={quiz.title}
         sub={`${idx + 1} of ${questions.length}${isStudy ? " · Learning" : " · Exam"}`}
@@ -532,7 +532,7 @@ function Player({ id, start }: { id: number; start: Snapshot }) {
         </View>
       ) : null}
 
-      <ScrollView ref={scroll} contentContainerStyle={{ padding: gutter, paddingBottom: 30 }}>
+      <ScrollView ref={scroll} contentContainerStyle={{ ...page, padding: gutter, paddingBottom: 30 }}>
         {q.category_breadcrumbs?.length ? (
           <Text style={st.crumbs} numberOfLines={1}>{q.category_breadcrumbs.map((b) => b.name).join(" › ")}</Text>
         ) : null}
@@ -628,21 +628,23 @@ function Player({ id, start }: { id: number; start: Snapshot }) {
       </ScrollView>
 
       <View style={st.foot}>
-        <Pressable onPress={() => { if (idx > 0) { tap(); setIdx((i) => Math.max(0, i - 1)); } }} disabled={idx === 0}
-          style={[st.prev, idx === 0 && { opacity: 0.4 }]} accessibilityLabel="Previous question">
-          <Icon name="left" />
-        </Pressable>
-        {isStudy && !shown && !closed ? (
-          <Button label="Show answer" icon="eye" small onPress={showAnswer} style={{ flex: 1 }} />
-        ) : isStudy && shown && !closed && mine != null ? (
-          <Button label="Try again" icon="reset" small onPress={resetQuestion} style={{ flex: 1 }} />
-        ) : null}
-        {!isStudy && last && !closed ? (
-          <Button kind="primary" label="End block" icon="check" small busy={submitting} onPress={confirmHandIn} style={{ flex: 1 }} testID="end-block" />
-        ) : (
-          // At the end Next leaves, to the session's page, as on the website.
-          <Button kind="primary" label="Next" small onPress={() => (last ? leave() : setIdx((i) => Math.min(questions.length - 1, i + 1)))} style={{ flex: 1 }} />
-        )}
+        <View style={st.footIn}>
+          <Pressable onPress={() => { if (idx > 0) { tap(); setIdx((i) => Math.max(0, i - 1)); } }} disabled={idx === 0}
+            style={[st.prev, idx === 0 && { opacity: 0.4 }]} accessibilityLabel="Previous question">
+            <Icon name="left" />
+          </Pressable>
+          {isStudy && !shown && !closed ? (
+            <Button label="Show answer" icon="eye" small onPress={showAnswer} style={{ flex: 1 }} />
+          ) : isStudy && shown && !closed && mine != null ? (
+            <Button label="Try again" icon="reset" small onPress={resetQuestion} style={{ flex: 1 }} />
+          ) : null}
+          {!isStudy && last && !closed ? (
+            <Button kind="primary" label="End block" icon="check" small busy={submitting} onPress={confirmHandIn} style={{ flex: 1 }} testID="end-block" />
+          ) : (
+            // At the end Next leaves, to the session's page, as on the website.
+            <Button kind="primary" label="Next" small onPress={() => (last ? leave() : setIdx((i) => Math.min(questions.length - 1, i + 1)))} style={{ flex: 1 }} />
+          )}
+        </View>
       </View>
 
       <Sheet open={tool != null} onClose={() => setTool(null)} onClosed={after.closed} tall={tool === "labs" || tool === "feedback"}
@@ -774,7 +776,8 @@ const useStyles = makeStyles((colors) => StyleSheet.create({
   done: { marginTop: 20, padding: 18, borderRadius: 14, backgroundColor: colors.card, alignItems: "center", ...shadow(colors) },
   doneTitle: { color: colors.text, fontSize: 20, fontWeight: "800", marginTop: 8 },
   doneText: { color: colors.muted, fontSize: 15.5, marginTop: 4 },
-  foot: { flexDirection: "row", gap: 10, padding: 12, backgroundColor: colors.card, borderTopWidth: 1, borderTopColor: colors.border },
+  foot: { backgroundColor: colors.card, borderTopWidth: 1, borderTopColor: colors.border },
+  footIn: { ...page, flexDirection: "row", gap: 10, padding: 12 },
   prev: { width: 44, height: 40, borderRadius: 10, borderWidth: 1, borderColor: colors.border, alignItems: "center", justifyContent: "center" },
   backdrop: { flex: 1, backgroundColor: colors.scrim, justifyContent: "flex-end" },
   map: { backgroundColor: colors.card, borderTopLeftRadius: 20, borderTopRightRadius: 20, padding: 18, paddingBottom: 34 },
